@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "job-search-os",
+  "description": "Job Search OS: tools that give a person an edge in their job search.",
+  "owner": {
+    "name": "Artyom Pivovarov"
+  },
+  "plugins": [
+    {
+      "name": "job-search-os",
+      "source": "./products/skills",
+      "description": "Find jobs, never lose a reply, answer recruiters fast and keep one tracker and task list. Works from a personal knowledge base in Google Drive; dry-run mode by default.",
+      "category": "productivity"
+    }
+  ]
+}
