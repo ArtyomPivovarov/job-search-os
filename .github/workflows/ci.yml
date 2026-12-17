@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code CLI (for claude plugin validate)
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate manifests and skills
+        env:
+          REQUIRE_CLAUDE: "1"
+        run: python3 scripts/validate
+
+      - name: Check skills are platform-neutral
+        run: python3 scripts/check-neutral
+
+      - name: PII scan (patterns only; the denylist stays local)
+        run: |
+          python3 scripts/pii-scan
+          python3 scripts/pii-scan --history
