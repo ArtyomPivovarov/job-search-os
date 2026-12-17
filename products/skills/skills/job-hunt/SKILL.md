@@ -5,12 +5,12 @@ description: Find well-fitting jobs on LinkedIn, hh.ru, YC Work at a Startup and
 
 # Job hunt: from search to a submitted application
 
-Start: load the `knowledge` skill and follow its sections 1-3. This run needs `doc_positioning`, `doc_profile`, `doc_voice`, `doc_answers`. Platform mechanics live in `references/`: read the file for each platform in `platforms` that this run touches (`linkedin.md`, `hh.md`, `yc.md`, `telegram-channels.md`), plus `cv.md` and `forms.md` when you reach those steps.
+Start: load the `knowledge` skill and follow its sections 0-3. This run needs `doc_positioning`, `doc_profile`, `doc_voice`, `doc_answers`. Platform mechanics live in `references/`: read the file for each platform in `platforms` that this run touches (`linkedin.md`, `hh.md`, `yc.md`, `telegram-channels.md`), plus `cv.md` and `forms.md` when you reach those steps.
 
 ## 0. Rules
 - Nothing is submitted or sent without the user's explicit ok for that exact batch; show the exact text, the CV version and the recipient first. An ok for one batch doesn't carry to the next. In DRY mode nothing is submitted at all.
 - No invented facts, metrics or contacts. A missing number → answer qualitatively and list it under open questions.
-- Personal answers (pay, notice, relocation, authorization) come from the docs; if missing, ask (up to 4 questions at once) and offer to save the answer to `doc_answers`.
+- Personal answers (pay, notice, relocation, authorization) come from the docs; if missing, ask (`ask.structured`) and offer to save the answer to `doc_answers`.
 - Every claim about a job traces to the posting, with a link. Unknown → say "not stated".
 - If a form says not to use AI, warn once, offer an outline from real facts, and let the user write that answer.
 - Never sign in, never solve a captcha; if a site asks, stop and ask the user.
@@ -22,7 +22,7 @@ Run `job-inbox` before searching unless it ran today in this chat or by schedule
 ## 2. Search
 - Brief in one line from `doc_positioning`: roles, format, region, pay floor, freshness (default 14 days). Ask only for what's missing.
 - 6-10 keyword variants per platform, from the doc.
-- Per platform follow its reference file. Run web lookups for company facts (site, product, size, founders) in parallel.
+- Per platform follow its reference file. Look up company facts (site, product, size, founders) with `web.search` and `web.fetch`, in parallel.
 - Confirm each job is still open before it goes on the shortlist.
 
 ## 3. Dedupe against the tracker (before opening a job in detail)
@@ -73,7 +73,7 @@ Open questions: <...>
 
 ## 8. Submit (DRAFTS or AUTOPILOT mode, after the ok)
 Follow the platform file and `references/forms.md`. Re-read every field from the page before submitting; verify the platform's own confirmation afterwards.
-The browser can't upload files: send the CV to the user and ask them to attach it (that becomes a task if they aren't there).
+Attaching a file needs `browser.upload`; where the adapter says it isn't available, give the CV to the user (`files.deliver`) and ask them to attach it (that becomes a task if they aren't there).
 
 ## 9. Record
 - Right after each verified submit or message: add or update the Applications row (date, company, role, source, link, channel, CV version, contact, status, follow-up date = today + `followup_days` working days), before moving to the next job. Read it back. Log row.
@@ -84,4 +84,4 @@ The browser can't upload files: send the CV to the user and ask them to attach i
 Found → duplicates → stop-factors → shortlisted; submitted (which CV); messages sent; rows added or updated; tasks added; open questions.
 
 ## 11. Scheduled daily search (no user present)
-Read-only on every site, no sign-in: job-alert emails in Gmail from the last day, public job pages and public Telegram channels through web fetch. Apply sections 3-4. Add up to 10 new jobs to Applications with status Found; for the best 5 put the matching CV version and a draft note in Notes. Never apply or message. One short message: how many were added and the best 2-3 with a reason each; nothing new → no message. In DRY mode: Log rows only.
+Read-only on every site, no sign-in: job-alert emails in Gmail from the last day, public job pages and public Telegram channels through `web.fetch`. Apply sections 3-4. Add up to 10 new jobs to Applications with status Found; for the best 5 put the matching CV version and a draft note in Notes. Never apply or message. One short message: how many were added and the best 2-3 with a reason each; nothing new → no message. In DRY mode: Log rows only.

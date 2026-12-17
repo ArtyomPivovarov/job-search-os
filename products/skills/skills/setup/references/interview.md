@@ -1,6 +1,6 @@
 # Setup interview
 
-Four rounds. Before each, pull what the CV and earlier messages already answer and ask only for the gaps. Use AskUserQuestion for choices; open questions (results, stories) are asked in plain text. Keep each round to one or two messages.
+Four rounds. Before each, pull what the CV and earlier messages already answer and ask only for the gaps. Use `ask.structured` for choices; open questions (results, stories) are asked in plain text. Keep each round to one or two messages.
 
 ## Round 1: profile and facts → profile doc
 - Name, title line, location, time zone, working hours.

@@ -7,12 +7,12 @@ description: Check replies to the user's job applications and outreach on every 
 
 The single owner of "what happened with what I already sent". Other skills don't re-implement this; they run it.
 
-Start: load the `knowledge` skill and follow its sections 1-3. This run needs `doc_profile` (approved facts) and `doc_voice`. Channel mechanics (URLs, how to read and send on each site) are in `references/channels.md`; read the part for each channel this run touches.
+Start: load the `knowledge` skill and follow its sections 0-3. This run needs `doc_profile` (approved facts) and `doc_voice`. Channel mechanics (URLs, how to read and send on each site) are in `references/channels.md`; read the part for each channel this run touches.
 
 ## 0. Run types and hard rules
 - **Chat** (user present): collect → classify → report → approval card → send what's approved → update tracker and tasks.
 - **Scheduled cloud run**: owns the **Gmail** channel (queue and send). Sees other platforms only through their notification emails.
-- **Scheduled device run** (browser on the user's computer): owns **LinkedIn, hh.ru, YC, Telegram Web** as listed in `platforms`. Reads Gmail for context only and never queues or sends email, so the two runs can't double-send.
+- **Scheduled device run** (`browser.session` on the user's computer): owns **LinkedIn, hh.ru, YC, Telegram Web** as listed in `platforms`. Reads Gmail for context only and never queues or sends email, so the two runs can't double-send.
 - Mode decides what may change (knowledge section 3). In DRY: Log and Queue rows only.
 - Never sign in, never solve a captcha. A sign-in, captcha or rate-limit page → skip that channel and report it.
 - Nothing outside section 7's list is ever sent without the user's explicit ok for that message.

@@ -1,6 +1,6 @@
 # LinkedIn
 
-The user's own LinkedIn session in the browser. There is no official connector for search or messaging; don't look for one.
+The user's own LinkedIn session in `browser.session`. There is no official API for search or messaging; LinkedIn is reached only through the browser. Don't look for another way.
 
 ## Search
 - URL: `https://www.linkedin.com/jobs/search/?keywords=<q>&f_WT=2&f_TPR=r1209600&geoId=<id>` (`f_WT=2` remote; `r1209600` last 14 days; `geoId` is the country: pick the user's country once in the location filter and reuse the ID from the URL).

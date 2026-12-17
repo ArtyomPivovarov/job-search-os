@@ -1,16 +1,16 @@
 # Channels: how to read and send on each
 
-Browser channels use the user's own signed-in session in the Claude desktop app's browser. Read page text, not screenshots. Lines marked [verify] have not been confirmed on the live site: check them on first use and tell the user what you found.
+Browser channels use `browser.session`: the user's own signed-in session (the adapter says which browser). Read page text, not screenshots. Lines marked [verify] have not been confirmed on the live site: check them on first use and tell the user what you found.
 
-## Gmail (connector)
-- Read: `search_threads`, then `get_thread` for every thread you act on. Copy addresses only from `get_thread`.
+## Gmail
+- Read: `mail.search`, then `mail.read` for every thread you act on. Copy addresses only from the full thread.
 - ATS senders: `from:(greenhouse.io OR lever.co OR ashbyhq.com OR workablemail.com OR smartrecruiters.com OR myworkday.com)`. Platforms: `from:(hh.ru OR workatastartup.com OR ycombinator.com OR linkedin.com)`.
-- Send: reply inside the existing thread; never start a new thread to someone who is already answering. Check the Sent label afterwards.
+- Send (`mail.send`): reply inside the existing thread; never start a new thread to someone who is already answering. Check the Sent label afterwards.
 - A bounce marks that address bad: note it in the row and move the contact to another channel.
 
-## Google Calendar (connector)
-- Free slots: `suggest_time` inside `work_hours`; propose only free time; write each slot in both time zones.
-- Create an event only for a slot the other side picked (or after the user's ok in chat). Title "Call: <company> — <name>", meeting link and thread link in the description.
+## Google Calendar
+- Free slots: `calendar.read` inside `work_hours`; propose only free time; write each slot in both time zones.
+- Create an event (`calendar.create`) only for a slot the other side picked (or after the user's ok in chat). Title "Call: <company> — <name>", meeting link and thread link in the description.
 
 ## LinkedIn
 - Messages: `linkedin.com/messaging/`. Scroll the list incrementally (`li.msg-conversation-listitem`); check the "Other" folder too, recruiters often land there. Read a thread through the page's main text.

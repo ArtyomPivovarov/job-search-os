@@ -1,9 +1,12 @@
 {
   "name": "job-search-os",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Job Search OS: find jobs, never lose a reply, answer recruiters fast and keep one tracker and task list. Works from a personal knowledge base in Google Drive; dry-run mode by default.",
   "author": {
     "name": "Artyom Pivovarov"
   },
+  "homepage": "https://github.com/ArtyomPivovarov/job-search-os",
+  "repository": "https://github.com/ArtyomPivovarov/job-search-os",
+  "license": "MIT",
   "keywords": ["job search", "recruiting", "outreach", "gmail", "linkedin", "hh.ru", "telegram"]
 }

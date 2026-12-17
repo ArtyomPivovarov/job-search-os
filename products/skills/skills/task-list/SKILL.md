@@ -5,7 +5,7 @@ description: Keep the user's single job-search task list in the workbook's Tasks
 
 # Task list: everything the user has to do themselves
 
-Start: load the `knowledge` skill and follow its sections 1-3 (skip if the calling skill already did). The Tasks tab is `tab_tasks`, in `tasks_spreadsheet_id` if that key is set, otherwise in the workbook. Columns and dropdown values: the `setup` skill's `references/workbook.md`; the sheet's own wording wins. In DRY mode nothing is written to the Tasks tab: each task that would be added, updated or closed becomes a Log row.
+Start: load the `knowledge` skill and follow its sections 0-3 (skip if the calling skill already did). The Tasks tab is `tab_tasks`, in `tasks_spreadsheet_id` if that key is set, otherwise in the workbook. Columns and dropdown values: the `setup` skill's `references/workbook.md`; the sheet's own wording wins. In DRY mode nothing is written to the Tasks tab: each task that would be added, updated or closed becomes a Log row.
 
 ## 1. What becomes a task
 Only things that need the user personally:

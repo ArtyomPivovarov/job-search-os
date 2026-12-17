@@ -1,6 +1,6 @@
 # YC Work at a Startup (workatastartup.com)
 
-The user's own signed-in session. No connector or public API.
+The user's own signed-in session in `browser.session`. No public API.
 
 How it works: one candidate profile is shared with all YC companies, and founders read it themselves. Applying sends the profile plus a short note straight to a person at the company: that note is the outreach message.
 
