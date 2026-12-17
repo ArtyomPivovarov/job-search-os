@@ -1,0 +1,15 @@
+# Build output
+dist/
+
+# Local PII denylist: personal words to block from commits. Never commit it.
+.pii-denylist
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
