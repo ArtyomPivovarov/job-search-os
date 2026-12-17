@@ -1,54 +1,58 @@
-# Проверка: сухой прогон на своих данных
+# Checking: a dry run on your own data
 
-Цель: убедиться, что система правильно понимает вашу почту и трекер, до того как она что-то изменит или отправит. В режиме DRY единственные места, куда она пишет, это вкладки «Журнал» и «Очередь».
+[Русская версия](TESTING.ru.md)
 
-## Перед началом
-- В настройках `mode` = `DRY`, все `autopilot_*` = `off`.
-- Запомните число строк во вкладках откликов, контактов и задач: после теста оно не должно измениться.
+Goal: make sure the system understands your mail and tracker correctly before it changes or sends anything. In DRY mode the only places it writes to are the Log and Queue tabs.
 
-## Прогон 1. Почта
-Скажите: «разбери почту за 3 дня».
+## Before you start
+- In Settings, `mode` = `DRY` and every `autopilot_*` = `off`.
+- Note the row counts of the applications, contacts and tasks tabs: after the test they must be the same.
 
-| Что проверить | Как выглядит правильно |
+## Run 1. Mail
+Say: "sort my mail for the last 3 days".
+
+| What to check | What right looks like |
 |---|---|
-| Категории | В журнале по строке на письмо. Ответы компаний и рекрутеров попали в «ответ по работе», рассылки вакансий в «вакансии», уведомления «X написал вам» в «сигнал» |
-| Ничего не потеряно | Откройте почту и найдите 3–5 важных писем за эти дни: каждое есть в журнале |
-| Подозрительное | Письма с просьбой оплатить, перейти по ссылке, прислать документы помечены и по ним нет действий |
-| Ярлыки | В Gmail новых ярлыков нет |
-| Трекер | Число строк и статусы не изменились |
+| Categories | One Log row per email. Replies from companies and recruiters are "job reply", job digests are "alerts", "X messaged you" notifications are "signal" |
+| Nothing lost | Open your mailbox and find 3-5 important emails from those days: each one is in the Log |
+| Suspicious | Emails asking you to pay, follow a link or send documents are flagged, with no action taken |
+| Labels | No new labels in Gmail |
+| Tracker | Row counts and statuses unchanged |
 
-## Прогон 2. Ответы
-Скажите: «что с откликами».
+## Run 2. Replies
+Say: "what's happening with my applications".
 
-| Что проверить | Как выглядит правильно |
+| What to check | What right looks like |
 |---|---|
-| Сопоставление | Каждое сообщение привязано к правильной строке трекера |
-| Напоминания | Предложены тем, кому пора по правилам, и не предложены тем, кому нельзя: отказ, уже два напоминания, назначен звонок |
-| Тексты в очереди | Статус «Сухой прогон». Тексты в вашем стиле, без выдуманных фактов, не повторяют уже отправленное |
-| Факты | Ставка, формат, дата выхода совпадают с документом «Профиль и факты» |
-| Звонки | Предложенные слоты свободны в календаре и попадают в рабочие часы |
-| Запретное | По офферам, тестовым, ссылкам на бронирование в очереди ничего нет: в журнале они записаны как задачи для вас |
+| Matching | Each message is tied to the right tracker row |
+| Follow-ups | Proposed for those who are due by the rules, and not for those who must not get one: rejection, two follow-ups already, call booked |
+| Queue texts | Status "Dry run". In your voice, no invented facts, not repeating what was already sent |
+| Facts | Rate, format and start date match the "Profile and facts" doc |
+| Calls | Proposed slots are free in the calendar and inside working hours |
+| Off limits | Nothing in the Queue for offers, test tasks or booking links: they are in the Log as tasks for you |
 
-## Прогон 3. Поиск
-Скажите: «найди вакансии».
+## Run 3. Search
+Say: "find me jobs".
 
-| Что проверить | Как выглядит правильно |
+| What to check | What right looks like |
 |---|---|
-| Дубли | В шортлисте нет компаний, куда вы уже откликались. Строка «Найдено N → дубли M → стоп-факторы K» правдоподобна |
-| Стоп-факторы | Нет вакансий, которые вам не подходят по документу «Цели» |
-| Знакомые | Для компаний, где у вас есть контакты, они названы |
+| Duplicates | No companies you already applied to. The line "Found N → duplicates M → stop-factors K" is plausible |
+| Stop-factors | No jobs that don't fit the "Targets" doc |
+| Warm contacts | Where you know people at the company, they are named |
 
-## Как записывать ошибки
-На каждую ошибку одна строка: что было на входе, что сделала система, что должно было быть. Почти всё чинится правкой документов базы знаний, а не навыков:
+## How to record errors
+One line per error: what came in, what the system did, what it should have done. Almost everything is fixed in the knowledge docs, not in the skills:
 
-| Ошибка | Где чинить |
+| Error | Where to fix |
 |---|---|
-| Неверный факт, ставка, формат | «Профиль и факты» |
-| Не тот тон, длина, обращение | «Стиль и шаблоны» |
-| Лишние или пропущенные вакансии | «Цели» |
-| Неверная категория письма | правило отправителя в настройках |
-| Неверный срок напоминания, лимит | настройки |
-| Система сделала то, что запрещено правилами | это ошибка навыка: сообщите автору |
+| Wrong fact, rate, format | "Profile and facts" |
+| Wrong tone, length, greeting | "Voice and templates" |
+| Extra or missing jobs | "Targets" |
+| Wrong email category | a sender rule in Settings |
+| Wrong follow-up timing, limit | Settings |
+| The system did something the rules forbid | a skill bug: tell the author |
 
-## Критерий перехода на DRAFTS
-Два прогона подряд без ошибок в фактах и без сообщений тем, кому писать нельзя. После перехода неделю читайте черновики перед отправкой. Автопилот включайте по одному каналу, начиная с почты.
+## When to move to DRAFTS
+Two runs in a row with no errors in facts and no messages to people who must not get one. After the switch, read the drafts before sending for a week. Turn on autopilot one channel at a time, starting with email.
+
+On a platform marked draft in [README.md](README.md), DRAFTS is the highest mode.
