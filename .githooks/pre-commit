@@ -1,0 +1,5 @@
+#!/bin/sh
+# Block commits that add personal data. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Uses .pii-denylist (git-ignored) if present, plus the built-in patterns.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/pii-scan" --staged

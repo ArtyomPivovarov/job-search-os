@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Validate manifests and skills.
+
+- `claude plugin validate --strict` for the marketplace and the plugin, if the
+  `claude` CLI is installed (set REQUIRE_CLAUDE=1 to fail when it is not).
+- Own checks: marketplace sources exist and names match plugin.json; every
+  skills/* folder has a SKILL.md that follows the Agent Skills spec; the Codex
+  and Gemini CLI manifests and the Codex catalog are valid JSON with their
+  required fields; versions agree and CHANGELOG has an entry.
+
+Usage: scripts/validate
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+errors, warnings = [], []
+NAME_RX = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SEMVER_RX = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def load_json(path):
+    rel = path.relative_to(ROOT)
+    if not path.is_file():
+        err("%s: missing" % rel)
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        err("%s: invalid JSON: %s" % (rel, e))
+        return None
+
+
+def need(obj, keys, where):
+    for k in keys:
+        cur = obj
+        for part in k.split("."):
+            cur = cur.get(part) if isinstance(cur, dict) else None
+        if cur in (None, "", []):
+            err("%s: missing required field `%s`" % (where, k))
+
+
+def parse_front_matter(text, where):
+    if not text.startswith("---\n"):
+        err("%s: no YAML front matter" % where)
+        return {}
+    end = text.find("\n---", 4)
+    if end < 0:
+        err("%s: front matter not closed" % where)
+        return {}
+    out = {}
+    for line in text[4:end].splitlines():
+        if not line.strip() or line.startswith((" ", "\t", "#")):
+            continue
+        if ":" not in line:
+            err("%s: cannot parse front matter line: %s" % (where, line[:60]))
+            continue
+        k, v = line.split(":", 1)
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+            v = v[1:-1]
+        out[k.strip()] = v
+    return out
+
+
+def check_skill(folder):
+    where = str(folder.relative_to(ROOT))
+    skill = folder / "SKILL.md"
+    if not skill.is_file():
+        err("%s: no SKILL.md" % where)
+        return
+    text = skill.read_text(encoding="utf-8")
+    fm = parse_front_matter(text, where + "/SKILL.md")
+    name, desc = fm.get("name", ""), fm.get("description", "")
+    if not name:
+        err("%s/SKILL.md: missing name" % where)
+    else:
+        if not (1 <= len(name) <= 64) or not NAME_RX.match(name):
+            err("%s/SKILL.md: name '%s' must be 1-64 chars of a-z, 0-9 and single hyphens" % (where, name))
+        if name != folder.name:
+            err("%s/SKILL.md: name '%s' must match the folder name '%s'" % (where, name, folder.name))
+    if not desc:
+        err("%s/SKILL.md: missing description" % where)
+    elif len(desc) > 1024:
+        err("%s/SKILL.md: description is %d chars (max 1024)" % (where, len(desc)))
+    if "compatibility" in fm and not (1 <= len(fm["compatibility"]) <= 500):
+        err("%s/SKILL.md: compatibility must be 1-500 chars" % where)
+    lines = text.count("\n") + 1
+    words = len(text.split())
+    if lines > 500:
+        warnings.append("%s/SKILL.md: %d lines (spec recommends < 500)" % (where, lines))
+    if words > 3000:
+        warnings.append("%s/SKILL.md: %d words (project limit ~3000; move details to references/)" % (where, words))
+
+
+def run_claude_validate(paths):
+    if not shutil.which("claude"):
+        msg = "claude CLI not found: skipped `claude plugin validate`"
+        (err if os.environ.get("REQUIRE_CLAUDE") == "1" else warnings.append)(msg)
+        return
+    for p in paths:
+        r = subprocess.run(["claude", "plugin", "validate", str(p), "--strict"],
+                           cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           universal_newlines=True)
+        if r.returncode != 0:
+            err("claude plugin validate %s failed:\n%s" % (p, r.stdout.strip()))
+        else:
+            print("claude plugin validate %s: passed" % p)
+
+
+def main():
+    versions = {}
+
+    # Claude marketplace.
+    mkt = load_json(ROOT / ".claude-plugin" / "marketplace.json")
+    plugin_dirs = []
+    if mkt:
+        need(mkt, ["name", "owner.name", "plugins"], ".claude-plugin/marketplace.json")
+        for i, entry in enumerate(mkt.get("plugins") or []):
+            where = ".claude-plugin/marketplace.json plugins[%d]" % i
+            need(entry, ["name", "source"], where)
+            src = entry.get("source")
+            if not isinstance(src, str):
+                continue
+            if not src.startswith("./") or ".." in src.split("/"):
+                err("%s: relative source must start with ./ and contain no .." % where)
+                continue
+            d = (ROOT / src).resolve()
+            if not d.is_dir():
+                err("%s: source %s does not exist" % (where, src))
+                continue
+            plugin_dirs.append(d)
+            pj = load_json(d / ".claude-plugin" / "plugin.json")
+            if pj:
+                need(pj, ["name", "version"], str((d / ".claude-plugin/plugin.json").relative_to(ROOT)))
+                if pj.get("name") != entry.get("name"):
+                    err("%s: name '%s' differs from plugin.json name '%s'" % (where, entry.get("name"), pj.get("name")))
+                versions["claude plugin.json"] = pj.get("version")
+
+    for d in plugin_dirs:
+        rel = d.relative_to(ROOT)
+        # Skills.
+        skills_root = d / "skills"
+        folders = sorted(p for p in skills_root.iterdir() if p.is_dir()) if skills_root.is_dir() else []
+        if not folders:
+            err("%s/skills: no skills" % rel)
+        for f in folders:
+            check_skill(f)
+
+        # Codex manifest.
+        cx = load_json(d / ".codex-plugin" / "plugin.json")
+        if cx:
+            where = "%s/.codex-plugin/plugin.json" % rel
+            need(cx, ["name", "version", "description"], where)
+            if cx.get("name") and not NAME_RX.match(cx["name"]):
+                err("%s: name must be kebab-case" % where)
+            sp = cx.get("skills")
+            if sp and not (d / sp).is_dir():
+                err("%s: skills path %s does not exist" % (where, sp))
+            versions["codex plugin.json"] = cx.get("version")
+
+        # Gemini CLI manifest.
+        gx = load_json(d / "gemini-extension.json")
+        if gx:
+            where = "%s/gemini-extension.json" % rel
+            need(gx, ["name", "version"], where)
+            if gx.get("name") and not NAME_RX.match(gx["name"]):
+                err("%s: name should be lowercase with dashes" % where)
+            versions["gemini-extension.json"] = gx.get("version")
+
+        names = {x.get("name") for x in (cx, gx) if x}
+        pj = json.loads((d / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        if names - {pj.get("name")}:
+            err("%s: manifest names differ: %s vs %s" % (rel, sorted(names), pj.get("name")))
+
+        # CHANGELOG.
+        v = pj.get("version")
+        cl = d / "CHANGELOG.md"
+        if not cl.is_file() or not re.search(r"^## %s\b" % re.escape(v or "?"), cl.read_text(encoding="utf-8"), re.M):
+            err("%s/CHANGELOG.md: no '## %s' entry" % (rel, v))
+
+    # Codex catalog.
+    cat = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
+    if cat:
+        need(cat, ["name", "plugins"], ".agents/plugins/marketplace.json")
+        for i, entry in enumerate(cat.get("plugins") or []):
+            where = ".agents/plugins/marketplace.json plugins[%d]" % i
+            need(entry, ["name", "source.source", "policy.installation", "policy.authentication", "category"], where)
+            src = entry.get("source") or {}
+            if src.get("source") == "local":
+                p = src.get("path", "")
+                if not p.startswith("./") or ".." in p.split("/") or not (ROOT / p).is_dir():
+                    err("%s: local path %s must start with ./ and exist" % (where, p))
+
+    # Versions.
+    for k, v in versions.items():
+        if v and not SEMVER_RX.match(v):
+            err("%s: version '%s' is not semver" % (k, v))
+    if len(set(versions.values())) > 1:
+        err("versions differ: %s" % versions)
+
+    run_claude_validate(["."] + [str(d.relative_to(ROOT)) for d in plugin_dirs])
+
+    for w in warnings:
+        print("warning: " + w)
+    if errors:
+        print("\n".join("error: " + e for e in errors))
+        print("validate: %d error(s)" % len(errors))
+        return 1
+    print("validate: ok (version %s)" % ", ".join(sorted(set(v for v in versions.values() if v))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

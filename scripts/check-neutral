@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Fail if platform-specific names appear in the skills outside the adapters,
+or if an adapter lacks a row for a capability from the vocabulary.
+
+Usage: scripts/check-neutral
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "products" / "skills" / "skills"
+PLATFORMS = SKILLS / "knowledge" / "references" / "platforms"
+VOCAB = SKILLS / "knowledge" / "references" / "capabilities.md"
+NOT_ADAPTERS = {"detect.md"}
+STATUSES = {"tested", "draft"}
+
+# Tokens that must not appear in skills outside references/platforms/.
+# Agent platforms, their apps and UI elements.
+PLATFORM_WORDS = [
+    "Claude", "Anthropic", "ChatGPT", "OpenAI", "Codex", "Gemini", "Antigravity",
+    "Cowork", "Copilot", "AskUserQuestion", "desktop app", "browser pane",
+    "approval setting", "connector", "connectors",
+]
+# Tool names of connectors and agent runtimes.
+TOOL_NAMES = [
+    # Gmail
+    "search_threads", "get_thread", "list_labels", "create_label", "label_thread",
+    "label_message", "unlabel_thread", "unlabel_message", "mark_thread_spam",
+    "create_draft", "update_draft", "send_message", "list_drafts",
+    # Drive / Docs / Sheets
+    "read_file_content", "download_file_content", "create_file", "copy_file",
+    "update_file", "search_files", "get_file_metadata", "read_doc", "update_doc",
+    "get_values", "update_values", "append_values", "update_spreadsheet",
+    "get_spreadsheet", "insert_dimension", "batch_clear_values",
+    # Calendar
+    "list_events", "suggest_time", "create_event", "update_event",
+    # Scheduling, agent runtimes
+    "create_scheduled_task", "activate_skill", "run_shell_command",
+    "google_web_search", "web_fetch", "ask_user", "write_file", "apply_patch",
+    "save_memory", "WebFetch", "WebSearch",
+]
+PATTERNS = [(w, re.compile(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", re.I)) for w in PLATFORM_WORDS]
+PATTERNS += [(w, re.compile(r"(?<![\w.])" + re.escape(w) + r"(?![\w])")) for w in TOOL_NAMES]
+PATTERNS += [
+    ("mcp prefix", re.compile(r"\bmcp__", re.I)),
+    ("plugin namespace job-search-os:<skill>", re.compile(r"job-search-os:[a-z]")),
+]
+
+ID_ROW = re.compile(r"^\|\s*`([a-z][a-z0-9_]*(?:\.[a-z0-9_*]+)?)`\s*\|")
+
+
+def vocabulary():
+    ids, in_table = [], False
+    for line in VOCAB.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## Vocabulary"):
+            in_table = True
+            continue
+        if in_table and line.startswith("## "):
+            break
+        m = ID_ROW.match(line) if in_table else None
+        if m:
+            ids.append(m.group(1))
+    return ids
+
+
+def front_matter(text):
+    if not text.startswith("---\n"):
+        return {}
+    end = text.find("\n---", 4)
+    if end < 0:
+        return {}
+    out = {}
+    for line in text[4:end].splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def main():
+    errors = []
+
+    # 1. Neutral skills.
+    for path in sorted(SKILLS.rglob("*")):
+        if not path.is_file() or PLATFORMS in path.parents:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            for name, rx in PATTERNS:
+                if rx.search(line):
+                    errors.append("%s:%d: platform-specific token '%s' (move it to an adapter)"
+                                  % (path.relative_to(ROOT), n, name))
+
+    # 2. Adapters complete.
+    ids = vocabulary()
+    if not ids:
+        errors.append("%s: no capability IDs found under '## Vocabulary'" % VOCAB.relative_to(ROOT))
+    adapters = sorted(p for p in PLATFORMS.glob("*.md") if p.name not in NOT_ADAPTERS)
+    if not adapters:
+        errors.append("no adapters in %s" % PLATFORMS.relative_to(ROOT))
+    for a in adapters:
+        text = a.read_text(encoding="utf-8")
+        fm = front_matter(text)
+        rel = a.relative_to(ROOT)
+        if fm.get("status") not in STATUSES:
+            errors.append("%s: front matter needs status: tested or draft" % rel)
+        if not fm.get("platform"):
+            errors.append("%s: front matter needs platform:" % rel)
+        rows = {m.group(1) for m in (ID_ROW.match(l) for l in text.splitlines()) if m}
+        for cid in ids:
+            if cid not in rows:
+                errors.append("%s: no row for capability `%s`" % (rel, cid))
+        for extra in sorted(rows - set(ids)):
+            errors.append("%s: row for unknown capability `%s` (add it to capabilities.md first)" % (rel, extra))
+
+    # 3. detect.md lists every adapter and nothing else.
+    detect = (PLATFORMS / "detect.md").read_text(encoding="utf-8")
+    named = set(re.findall(r"`([a-z0-9-]+\.md)`", detect))
+    for a in adapters:
+        if a.name not in named:
+            errors.append("platforms/detect.md: adapter %s is not listed" % a.name)
+    for n in sorted(named - {a.name for a in adapters}):
+        errors.append("platforms/detect.md: lists %s, which does not exist" % n)
+
+    if errors:
+        print("\n".join(errors))
+        print("check-neutral: %d problem(s)" % len(errors))
+        return 1
+    print("check-neutral: ok (%d capabilities, %d adapters)" % (len(ids), len(adapters)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

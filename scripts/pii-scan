@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Scan for personal data before it reaches a public repository.
+
+Checks: email addresses, phone numbers, Telegram-style @handles, Google
+Docs/Drive/Sheets links with file IDs, values of *_id / *_folder / doc_* keys,
+and the words in .pii-denylist (a local, git-ignored file: one word or phrase
+per line, # for comments).
+
+Allowed: example.com/.org/.net addresses, GitHub and Anthropic noreply
+addresses, placeholder handles, the owner name in manifest author/owner
+fields and the LICENSE copyright line, and the repository slug.
+
+Usage:
+  scripts/pii-scan              working tree (tracked + untracked, not ignored)
+  scripts/pii-scan --staged     added lines in the index (pre-commit hook)
+  scripts/pii-scan --history    added lines and messages of every commit, plus
+                                author and committer emails
+Exit code 1 when something is found.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
+                                    universal_newlines=True).strip())
+DENYLIST = ROOT / ".pii-denylist"
+
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+ALLOWED_EMAIL = re.compile(
+    r"@(?:example\.(?:com|org|net)|[a-z0-9-]+\.example\.com)$"
+    r"|@users\.noreply\.github\.com$|^noreply@github\.com$|^noreply@anthropic\.com$",
+    re.I)
+PHONE = re.compile(r"(?<![\w.+])(?:\+|\(\d|8[\s-]\(?9)[\d\s().-]{8,}\d")
+HANDLE = re.compile(r"(?<![\w@./:-])@([A-Za-z][A-Za-z0-9_]{4,31})\b")
+ALLOWED_HANDLES = {"handle", "username", "example", "channel", "anthropic", "types",
+                   "mention", "someone", "company", "handles", "users"}
+GOOGLE_LINK = re.compile(
+    r"(?:docs|drive|sheets)\.google\.com/[^\s)\"'>]*?(?:/d/|/folders/|[?&]id=)[A-Za-z0-9_-]{15,}")
+KEY_VALUE = re.compile(
+    r"\b([a-z][a-z0-9_]*(?:_id|_folder)|doc_[a-z]+)\b`?\s*(?:\||:|=)\s*[`\"']?([A-Za-z0-9_-]{15,})")
+REPO_SLUG = re.compile(r"\b[\w.-]+/job-search-os\b")
+OWNER_FILES = re.compile(r"(?:^|/)(?:plugin\.json|marketplace\.json|gemini-extension\.json|LICENSE)$")
+OWNER_LINE = re.compile(r"\"name\"\s*:|^\s*Copyright\b")
+
+
+def denylist():
+    if not DENYLIST.is_file():
+        return []
+    words = []
+    for line in DENYLIST.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            words.append((line, re.compile(r"(?<!\w)" + re.escape(line) + r"(?!\w)", re.I)))
+    return words
+
+
+def mask(s):
+    return s if len(s) <= 4 else s[:2] + "*" * (len(s) - 4) + s[-2:]
+
+
+def scan_line(path, line, deny):
+    found = []
+    for m in EMAIL.finditer(line):
+        if not ALLOWED_EMAIL.search(m.group(0)):
+            found.append(("email", m.group(0)))
+    for m in PHONE.finditer(line):
+        digits = re.sub(r"\D", "", m.group(0))
+        if 10 <= len(digits) <= 15:
+            found.append(("phone", m.group(0).strip()))
+    for m in HANDLE.finditer(line):
+        if m.group(1).lower() not in ALLOWED_HANDLES:
+            found.append(("@handle", m.group(0)))
+    for m in GOOGLE_LINK.finditer(line):
+        found.append(("google link with ID", m.group(0)))
+    for m in KEY_VALUE.finditer(line):
+        found.append(("%s value" % m.group(1), m.group(2)))
+    if deny:
+        owner_ok = bool(OWNER_FILES.search(path or "")) and OWNER_LINE.search(line)
+        clean = REPO_SLUG.sub("", line)
+        for word, rx in deny:
+            if rx.search(clean) and not owner_ok:
+                found.append(("denylist", word))
+    return found
+
+
+def git(*args):
+    return subprocess.check_output(["git"] + list(args), cwd=str(ROOT), universal_newlines=True,
+                                   errors="replace")
+
+
+def scan_files(deny):
+    hits = []
+    files = [f for f in git("ls-files", "-co", "--exclude-standard", "-z").split("\0") if f]
+    for f in files:
+        p = ROOT / f
+        if not p.is_file():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            for kind, value in scan_line(f, line, deny):
+                hits.append("%s:%d: %s: %s" % (f, n, kind, mask(value)))
+    return hits
+
+
+def scan_diff(diff, deny, label):
+    hits, path, line_no = [], None, 0
+    for line in diff.splitlines():
+        if line.startswith("+++ "):
+            path = line[6:] if line.startswith("+++ b/") else None
+        elif line.startswith("@@"):
+            m = re.search(r"\+(\d+)", line)
+            line_no = int(m.group(1)) if m else 0
+        elif line.startswith("+") and path:
+            for kind, value in scan_line(path, line[1:], deny):
+                hits.append("%s%s:%d: %s: %s" % (label, path, line_no, kind, mask(value)))
+            line_no += 1
+    return hits
+
+
+def scan_history(deny):
+    hits = []
+    for rev in [r for r in git("rev-list", "--all").split() if r]:
+        meta = git("show", "-s", "--format=%ae%n%ce%n%B", rev)
+        lines = meta.splitlines()
+        for who, addr in (("author", lines[0]), ("committer", lines[1])):
+            if not ALLOWED_EMAIL.search(addr):
+                hits.append("%s: %s email is not a noreply address: %s" % (rev[:8], who, mask(addr)))
+        for n, line in enumerate(lines[2:], 1):
+            for kind, value in scan_line("", line, deny):
+                hits.append("%s: commit message line %d: %s: %s" % (rev[:8], n, kind, mask(value)))
+        diff = git("show", "--format=", "-U0", "--no-color", "--no-ext-diff", rev)
+        hits += scan_diff(diff, deny, rev[:8] + " ")
+    return hits
+
+
+def main(argv):
+    deny = denylist()
+    mode = argv[1] if len(argv) > 1 else ""
+    if mode == "--staged":
+        hits = scan_diff(git("diff", "--cached", "-U0", "--no-color", "--no-ext-diff"), deny, "")
+    elif mode == "--history":
+        hits = scan_history(deny)
+    elif mode in ("", "--tree"):
+        hits = scan_files(deny)
+    else:
+        print(__doc__)
+        return 2
+    scope = {"--staged": "staged changes", "--history": "history"}.get(mode, "working tree")
+    denied = "with %d denylist entries" % len(deny) if deny else "without .pii-denylist (patterns only)"
+    if hits:
+        print("\n".join(hits))
+        print("pii-scan: %d finding(s) in %s, %s" % (len(hits), scope, denied))
+        return 1
+    print("pii-scan: clean (%s, %s)" % (scope, denied))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
