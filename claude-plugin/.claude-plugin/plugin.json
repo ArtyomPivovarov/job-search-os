@@ -1,0 +1,9 @@
+{
+  "name": "job-search-os",
+  "version": "0.1.2",
+  "description": "Job Search OS: find jobs, never lose a reply, answer recruiters fast and keep one tracker and task list. Works from a personal knowledge base in Google Drive; dry-run mode by default.",
+  "author": {
+    "name": "Artyom Pivovarov"
+  },
+  "keywords": ["job search", "recruiting", "outreach", "gmail", "linkedin", "hh.ru", "telegram"]
+}
