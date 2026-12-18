@@ -18,13 +18,16 @@ Not verified by the build; details and symptoms in `products/skills/KNOWN_LIMITA
 - [ ] Run the scenarios in `tests/scenarios/` per channel on live test accounts, recording date and model; mark a channel `tested` in `tools.md` only when all its scenarios pass. Order: gmail, hh, yc, telegram, linkedin last.
 - [ ] CI: confirm `npm install -g @anthropic-ai/claude-code` and `claude plugin validate` run without sign-in on GitHub runners.
 
-## Next release: 0.4.0 — interviews
-Preparation, practice and debrief. Draft spec: `docs/v0.4/SPEC.md`, waiting for the owner's review.
+## Next release: 0.4.0 — migrating 0.1.x workbooks
+A workbook with the user's own statuses (`status_*` keys) is migrated in place instead of refused. Spec: `docs/v0.4/SPEC.md`; statuses, extra tabs and version decided by the owner, the rest waiting for review.
+
+## Then: 0.5.0 — interviews
+Preparation, practice and debrief. Draft spec: `docs/v0.5/SPEC.md`, waiting for the owner's review.
 
 ## Later
 - Enforce send rules in code instead of instructions only.
 - Other platforms (Codex, ChatGPT, Gemini, generic Agent Skills clients), from scratch when reopened.
-- Adopting an existing tracker spreadsheet; a separate tasks spreadsheet.
+- Adopting a spreadsheet that was never a Job Search OS workbook; a separate tasks spreadsheet.
 - Sorting the whole inbox (money, accounts, personal, newsletters); Gmail labels and sender rules.
 - CV rebuild to PDF; a "second touch" on another channel; a scheduled daily search.
 - Autopilot follow-ups.
