@@ -21,7 +21,7 @@ Start: `knowledge` sections 1-3 (Settings, all four docs, mode). Read `setup/ref
 Sources come from `platforms`; email alerts are always read. Read `references/forms.md` when you reach an application form.
 
 ## 1. Rules
-- Nothing is submitted or sent without the user's explicit ok for that exact batch. Show the exact text, CV version and recipient first. An ok does not carry to the next batch. In DRY nothing is submitted or sent.
+- Nothing is submitted or sent without the user's explicit ok for that exact batch. Show the exact text, CV version and recipient first. An ok does not carry to the next batch. In DRY nothing is submitted, sent or changed on a site (profile or resume edits included).
 - No invented facts, numbers or contacts. A missing fact → ask, or list it under open questions.
 - Personal answers (pay, notice, relocation, work permit) come from the docs; missing → ask and offer to save the answer to `doc_answers`.
 - Every claim about a job traces to the posting, with a link. Unknown → "not stated".

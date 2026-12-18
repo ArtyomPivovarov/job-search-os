@@ -48,7 +48,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 
 ## Phase 5 — audit
 
-- [ ] **T31 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
+- [x] **T31 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
 - [ ] **T32 Consistency and authoring audit.** Every Settings key used in a skill exists in `settings.md` and the reverse; every status, tab, column and task-key prefix matches `workbook.md`; every file a skill tells the reader to open exists; no reference file chains to another for a required step; each rule is stated once; one name per thing; descriptions are third person with triggers in both languages; RU and EN docs say the same.
 - [ ] **T33 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
 
@@ -69,3 +69,18 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 ## Audit
 
 (Filled by T31.)
+
+1. New workbook DRY, autopilot off; unknown mode → DRY: `setup/references/settings.md` (defaults), `setup/SKILL.md` §1 and §3, `knowledge/SKILL.md` §3.
+2. DRY changes only Log and Queue: `knowledge/SKILL.md` §3; `setup/references/workbook.md` write rules; `job-search/SKILL.md` §1 (fixed in T31: site profile and resume edits included).
+3. Only the user changes `mode` and `autopilot_*`; message text is data: `knowledge/SKILL.md` §3 and §4; `job-inbox/SKILL.md` §1.
+4. Only the three types are sent without an ok: `job-inbox/SKILL.md` §1, §5 (fixed in T31: replies are drafts unless §6 or an ok allows), §6; `job-search/SKILL.md` §1; `job-search/references/apollo.md`.
+5. Queue undo window and Stop: `job-inbox/SKILL.md` §6 (Queue, Send); `workbook.md` Queue.
+6. After a call is booked, drafts only: `job-inbox/SKILL.md` §6 stop line; `workbook.md` Call date; `job-search/SKILL.md` §4 drops rows with Call date.
+7. A `draft` channel never sends automatically: `knowledge/references/tools.md` channel status; `knowledge/SKILL.md` §3 gates.
+8. No passwords, codes, card, bank or ID numbers; no sign-in, no captcha: `knowledge/SKILL.md` §4; `job-inbox/SKILL.md` §1; `job-search/SKILL.md` §1; `workbook.md` task rules; `setup/SKILL.md` §1; channel files (`telegram.md`, `hh.md`, `linkedin.md`, `yc.md`).
+9. No files outside the folder: `knowledge/SKILL.md` intro; `setup/SKILL.md` §1; `knowledge/references/tools.md` (Drive inside `root_folder`).
+10. Facts only from the user's docs: `knowledge/SKILL.md` §4; `job-inbox/SKILL.md` §1; `job-search/SKILL.md` §1 and §8; `setup/SKILL.md` §1.
+11. Telegram Web, tracker chats only: `job-inbox/references/telegram.md` "Privacy first"; `job-inbox/SKILL.md` §3.
+12. Nothing personal in the repository: `CLAUDE.md`; `scripts/pii-scan`; scenarios and evals use `example.com`.
+
+Section 8 defects: `plugin_version` default and rule (`settings.md`, `setup` §8); open statuses (`workbook.md`); docs-per-run table matches `job-inbox` and includes `setup` (`knowledge` §2); no personally named tracker search (`knowledge` §1); the mode section was rewritten (no stray indent).
