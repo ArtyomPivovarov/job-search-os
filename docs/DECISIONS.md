@@ -39,3 +39,7 @@ Newest last. Each entry: date, decision, why.
 17. **Version 0.2.0 for every manifest**, with `plugin.json` as the source of truth; `scripts/validate` fails if versions differ or CHANGELOG lacks the entry. The Claude marketplace entry carries no version (plugin.json wins anyway).
 
 18. **Inconsistencies found in skill logic are recorded, not fixed** (see ROADMAP, "Audit key and status consistency"), to keep 0.2.0 behaviour on Claude equal to 0.1.2.
+
+## 2026-12-18 — Focus on Claude
+
+19. **Only Claude is developed for now; the other platforms' groundwork stays as is.** Owner's choice. The neutral skills, the capability vocabulary and `anthropic-claude.md` cost nothing on Claude, so they stay. The Codex and Gemini manifests, the Codex catalog and the draft adapters `chatgpt.md` and `gemini-cli.md` stay in the repo, unmaintained and marked draft, until the owner reopens other platforms. Skill and adapter changes are checked on Claude only; `scripts/check-neutral` still requires a row per capability in every adapter, so a new capability gets a "Not confirmed" row in the draft adapters.

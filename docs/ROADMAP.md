@@ -3,6 +3,8 @@
 Nothing here is done yet. Each item becomes its own change with a version bump where behaviour changes.
 
 ## Platforms
+On hold: only Claude is developed for now (DECISIONS 19). The items below wait until other platforms are reopened.
+
 - [ ] Run the test scenarios on ChatGPT / Codex; move `chatgpt.md` to `status: tested` only after they pass.
 - [ ] Run the test scenarios on Gemini CLI; move `gemini-cli.md` to `status: tested` only after they pass.
 - [ ] Check Antigravity CLI (the Gemini CLI docs say it replaced Gemini CLI for unpaid-tier and Google One users): extension format, skills, install.
