@@ -44,7 +44,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - [x] **T27 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
 - [x] **T28 Write `products/skills/KNOWN_LIMITATIONS.md`:** every `[verify]` mark left in the reference files (file and what is unverified) and every item of SPEC section 12, each with what the user notices if it fails.
 - [x] **T29 `CLAUDE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`** per SPEC sections 11 and 13: CLAUDE.md gets the practices of section 13 as short working rules and the commands; DECISIONS gets dated entries (scope cuts, rename, channel status, no hooks and why); ROADMAP is rewritten (owner checks, running evals and scenarios, 0.4.0 interviews as the next release, the "Later" list).
-- [ ] **T30 Version 0.3.0:** `plugin.json`, `CHANGELOG.md` entry, `plugin_version` default in `settings.md`.
+- [x] **T30 Version 0.3.0:** `plugin.json`, `CHANGELOG.md` entry, `plugin_version` default in `settings.md`.
 
 ## Phase 5 — audit
 
