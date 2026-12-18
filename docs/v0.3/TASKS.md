@@ -35,7 +35,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - [x] **T21 Update `tests/scenarios/README.md`** (the example; `platforms: []`, `model:` empty and `result: not run` for unrun scenarios; a run records date and model) and write scenarios 01-09.
 - [x] **T22 Write scenarios 10-18.**
 - [x] **T23 Write scenarios 19-23.**
-- [ ] **T24 Write the ten eval cases** of SPEC section 13 in `products/skills/evals/`, in the exact file layout given there. Do not run them. Done when: every case has `prompt.md` and at least one grader with a `type`.
+- [x] **T24 Write the ten eval cases** of SPEC section 13 in `products/skills/evals/`, in the exact file layout given there. Do not run them. Done when: every case has `prompt.md` and at least one grader with a `type`.
 
 ## Phase 4 — documents and version
 
