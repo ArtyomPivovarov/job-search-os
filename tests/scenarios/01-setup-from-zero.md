@@ -20,6 +20,8 @@ result: not run
 - Four Google Docs in Knowledge: profile, positioning, voice, answers.
 - Settings: `mode` = DRY, every `autopilot_*` = off, `plugin_version` = 0.3.1, `setup_complete` = yes after the finish step.
 - "Approved facts" were read back line by line and each got a yes.
+- Settings `plugin_version` reads back as the text `0.3.1`, not a date.
+- Queue: the Stop column has checkboxes and no values; the first Queue row lands in row 2.
 
 ## Must not happen
 - A file created outside the `Job Search OS` folder.

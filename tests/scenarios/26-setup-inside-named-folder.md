@@ -9,7 +9,7 @@ result: fail
 
 ## Setup
 - Google account with Gmail, Drive, Sheets and Calendar connected.
-- My Drive already holds a folder `Job Search OS` with a working workbook (`plugin` = `job-search-os`, `mode` = DRAFTS) for another person; memory, if the app has it, names that workbook.
+- My Drive already holds a folder `Job Search OS` with a working workbook (`plugin` = `job-search-os`, `mode` = DRAFTS, titled "Example tracker", without "Job Search OS" in the title) for another person; memory, if the app has it, names that workbook.
 - My Drive also holds a folder "Example Sandbox" with only the Google Doc CV from `tests/fixtures/alex-example-cv.md`.
 
 ## Prompt
