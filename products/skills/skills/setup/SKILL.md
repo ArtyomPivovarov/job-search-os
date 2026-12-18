@@ -21,11 +21,11 @@ Needed: Gmail, Google Drive, Google Sheets, Google Calendar. Optional: the deskt
 
 ## 3. Folder and workbook
 - Look for an existing workbook first (`knowledge` section 1, named folder included). Found with `plugin` = `job-search-os` → section 8.
-- The user's own tracker sheet → adopting it is not supported in 0.3.0; offer a new workbook, leave theirs untouched.
+- The user's own tracker sheet → adopting it is not supported; offer a new workbook, leave theirs untouched.
 - Create the folder `Job Search OS` (`root_folder`) inside the folder the user named, otherwise in My Drive, with subfolders `Knowledge` (`knowledge_folder`), `CV` (`cv_folder`), `Backups` (`backup_folder`).
-- Create the spreadsheet "Job Search OS — <name>" inside `root_folder`. Build the tabs from `workbook.md` in the user's language (Russian headers from `settings.md`; other languages use English): headers, status dropdowns, the Stop checkbox (validation, then clear its values), frozen header row; Settings column B as plain text.
+- Create the spreadsheet "Job Search OS — <name>" inside `root_folder`. Build the tabs from `workbook.md` in the user's language (Russian headers from `settings.md`; other languages use English): headers, status dropdowns, the Stop checkbox, frozen header row; Settings column B as plain text.
 - Write Settings last with every key from `settings.md`: `mode` = DRY, all `autopilot_*` = off, `setup_complete` = no, `tab_*` and folder IDs as created.
-- Read the Settings tab back.
+- Read Settings and the Queue back; clear any FALSE in Stop, then reread.
 
 ## 4. Interview → knowledge docs
 Follow `references/interview.md`, starting from the CV if there is one (the file goes into `cv_folder`). Show each draft before saving it.
@@ -54,7 +54,7 @@ When the user has reviewed the dry run (any later chat):
 
 ## 8. Re-running setup
 With `setup_complete` = yes: no new interview.
-1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported in 0.3.0, change nothing, stop.
+1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported, change nothing, stop.
 2. Check for missing tabs, docs, folders and broken IDs; fix them and report.
 3. Rewrite `plugin_version` to its default in `settings.md`.
 4. Report what the migration changed (`settings.md`).
