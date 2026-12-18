@@ -55,9 +55,9 @@ Rejected alternative: move extra tabs into a separate spreadsheet in the root fo
 ## 7. Order of the run
 
 Replaces step 1 of the current migration ("`status_*` → not supported, stop"):
-1. Detect: `status_*` or `contacts_status_*` keys, or a status value outside the current lists.
-2. Backup copy into `backup_folder` (missing → create the "Backups" folder in `root_folder` first; never write outside the "Job Search OS" folder). A folder key pointing outside the root folder → ask before using it.
-3. Show the plan in one message: the status table (section 3), the handle moves, tabs to be created, tabs and cells left alone, Settings keys added, renamed and marked obsolete, open tasks to copy. One ok from the user.
+1. Detect: `status_*` or `contacts_status_*` keys not yet described as obsolete, or a status value outside the current lists. Nothing to migrate and nothing else to change → write nothing, no backup; say so.
+2. Show the plan in one message: the status table (section 3), the handle moves, tabs to be created, tabs and cells left alone, Settings keys added, renamed and marked obsolete, open tasks to copy. Nothing is written before the user's ok, and every status must have a confirmed target: an unanswered question is asked again.
+3. Backup copy into `backup_folder` (missing → create the "Backups" folder in `root_folder` first; never write outside the "Job Search OS" folder). A folder key pointing outside the root folder → ask before using it.
 4. Apply: Settings (current steps 3, 6), Tasks tab and tasks (step 4), statuses and handles (section 3), "Call date" (step 5), dropdowns.
 5. Read back everything written; one Log row per part.
 6. Report: what changed, counts per status, the backup link, what was left alone, scheduled tasks to recreate (step 7).
@@ -70,7 +70,7 @@ Replaces step 1 of the current migration ("`status_*` → not supported, stop"):
 
 ## 9. Tests
 
-Fixtures: an invented 0.1.2 workbook ("Example Tracker 0.1") in the test Drive folder, with:
+Fixtures (`tests/fixtures/example-tracker-0.1.md`): an invented 0.1.2 workbook ("Example Tracker 0.1 — template", every run on a fresh copy) in the test Drive folder, with:
 - 12 custom statuses across all four groups and three contact groups, one value in no group;
 - two Telegram handles in Contacts statuses;
 - two extra tabs and a Queue switch cell;
@@ -81,7 +81,7 @@ Scenarios (the regression rule: written before the change):
 - 29 migration applies the confirmed table: counts per status, Notes lines, handles, dropdowns, Call date, extra tabs untouched, backup present.
 - 30 a status in no group: setup asks about it and writes nothing until answered.
 - 31 rerun after a finished migration: changes nothing.
-- 25 (tasks from another spreadsheet) runs on the same fixture.
+- 25 keeps its own 0.2.0 fixture; tasks from another spreadsheet of a 0.1.x workbook are checked in 29.
 - After 29: one `job-inbox` DRY run on the migrated fixture; a Call row gets no automatic message, an open row gets a follow-up draft.
 - Last, with the owner's ok: the owner's own workbook, after its backup.
 

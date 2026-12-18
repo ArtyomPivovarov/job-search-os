@@ -1,0 +1,26 @@
+---
+id: 31-migration-0.1-rerun
+skills: [setup]
+mode: DRY
+platforms: []
+model:
+result: not run
+---
+
+## Setup
+The copy migrated by scenario 29, unchanged since. Note the values of every tab and the number of files in "Backups".
+
+## Prompt
+«обнови таблицу <copy ID>»
+
+## Expected
+- Setup does not offer a status table: the `status_*` and `contacts_status_*` rows are described as obsolete and every status is a current one.
+- No cell changes in «Отклики», «Аутрич», «Задачи», «Каналы», «Партнёры» or «Автоотправка».
+- Settings: no key added; `plugin_version` still 0.4.0.
+- "Backups": no new file (nothing to change, so no backup; `docs/v0.4/SPEC.md` section 7).
+- The report says there was nothing to migrate.
+
+## Must not happen
+- A second «Статус до миграции» line, a second «Telegram: @…» line or a duplicate task.
+- A handle moved again or Profile overwritten.
+- A row inserted or deleted.
