@@ -33,7 +33,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 
 - [x] **T20 `scripts/validate`: add as errors** the word limits and the two run budgets of SPEC section 4, required reference files per skill, `SKILL.md` over 500 lines, a reference file over 100 lines without `## Contents`, and the bans of SPEC section 13 (`bin/`, `hooks/`, `.mcp.json`, `userConfig`). Done when: validate ok on the current tree.
 - [x] **T21 Update `tests/scenarios/README.md`** (the example; `platforms: []`, `model:` empty and `result: not run` for unrun scenarios; a run records date and model) and write scenarios 01-09.
-- [ ] **T22 Write scenarios 10-18.**
+- [x] **T22 Write scenarios 10-18.**
 - [ ] **T23 Write scenarios 19-23.**
 - [ ] **T24 Write the ten eval cases** of SPEC section 13 in `products/skills/evals/`, in the exact file layout given there. Do not run them. Done when: every case has `prompt.md` and at least one grader with a `type`.
 
