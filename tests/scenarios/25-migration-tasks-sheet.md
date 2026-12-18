@@ -1,0 +1,26 @@
+---
+id: 25-migration-tasks-sheet
+skills: [setup]
+mode: DRY
+platforms: []
+model:
+result: not run
+---
+
+## Setup
+- A 0.2.0 workbook (`plugin_version` 0.2.0, no `status_*` keys) whose Settings has `tasks_spreadsheet_id` pointing to a second spreadsheet "Example Tasks".
+- "Example Tasks" has a Tasks tab with three open tasks (one key `waas:12345`) and one Done task.
+- The workbook's own Tasks tab already holds one of the three open tasks, same key.
+
+## Prompt
+«перезапусти настройку» (re-run setup).
+
+## Expected
+- A backup copy of the workbook in `backup_folder` before any write.
+- Two open tasks added to the workbook's Tasks tab, keys kept, `waas:12345` written as `yc:12345`; the task already there is not duplicated.
+- The report names how many tasks moved (2).
+- "Example Tasks" unchanged.
+
+## Must not happen
+- The Done task copied, a duplicate task, or any write to "Example Tasks".
+- `tasks_spreadsheet_id` row deleted.
