@@ -39,7 +39,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 
 ## Phase 4 — documents and version
 
-- [ ] **T25 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install (Claude Code commands as the checked path; the claude.ai path as documented, not tried), how to update, the first three things to say, limits. No other platforms.
+- [x] **T25 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install (Claude Code commands as the checked path; the claude.ai path as documented, not tried), how to update, the first three things to say, limits. No other platforms.
 - [ ] **T26 `TESTING.md` and `TESTING.ru.md`** for the new behaviour: Log holds actions only; no labels; the three layers of checks; the eval command; how a channel becomes `tested`; how to report a problem.
 - [ ] **T27 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
 - [ ] **T28 Write `products/skills/KNOWN_LIMITATIONS.md`:** every `[verify]` mark left in the reference files (file and what is unverified) and every item of SPEC section 12, each with what the user notices if it fails.
@@ -64,6 +64,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - T04: Russian column headers live in `settings.md` (read by `setup` only) to keep `workbook.md` in its budget; Russian statuses stay in `workbook.md`, which every run reads.
 - T04: migration rewrites existing `waas:` task keys to `yc:` (keys are plugin-owned); SPEC named the rename but not what to do with old rows.
 - T21: autopilot scenarios cannot pass while every channel is `draft`; the scenarios README tells the tester to set the channel to `tested` in a local test install for the run only, never committed.
+- T25: README's update path is `claude plugin marketplace update job-search-os`, then reinstall; not run by the loop, so KNOWN_LIMITATIONS lists it as unchecked.
 
 ## Audit
 
