@@ -15,14 +15,14 @@ Stop at the first hit:
 1. A spreadsheet ID in the prompt or from the user.
 2. A folder the user named: search only inside it, skip memory; not found or several → ask, create nothing.
 3. Memory, if present.
-4. Drive search: a spreadsheet in a folder titled `Job Search OS`, then a title containing `Job Search OS`.
-5. None → offer `setup`. Several → name each and ask.
+4. Drive search, both queries, every result: spreadsheets inside any folder titled `Job Search OS`, and titles containing `Job Search OS`.
+5. None → offer `setup`. Several → name each and ask; never pick one yourself.
 
 It counts only if its Settings tab («Настройки») has `plugin` = `job-search-os`.
 
 ## 2. Load
 
-Read Settings (`A:C`) once per run; use its values. A missing key → its default from `setup/references/settings.md`, and name it. Tabs, statuses, write and task rules: `setup/references/workbook.md`.
+Read Settings (`A:C`) once per run. A missing key → its default from `setup/references/settings.md`, and name it. Tabs, statuses, write and task rules: `setup/references/workbook.md`.
 
 Docs per run, by the IDs in Settings: knowledge, the doc shown or edited; setup and job-search, all four; job-inbox, `doc_profile` and `doc_voice`.
 
@@ -61,4 +61,4 @@ On a new or changed fact, offer the edit; after a yes, change:
 
 Edit in place and read back, or give the exact text to paste. Offer to add good new answers to `doc_answers`.
 
-"Show my settings" → mode, autopilot and status per channel, limits, links to the four docs.
+"Show my settings" → mode, autopilot and status per channel, limits, doc links.
