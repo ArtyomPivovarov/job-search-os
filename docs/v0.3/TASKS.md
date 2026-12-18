@@ -1,0 +1,63 @@
+# Skills 0.3.0 — tasks
+
+One task per loop iteration, top to bottom. Spec: `SPEC.md` in this folder. After each task: `scripts/validate` and `scripts/pii-scan` pass, the box is ticked, one commit.
+
+Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "Needs owner").
+
+## Phase 1 — foundation
+
+- [ ] **T01 Remove the other platforms' manifests.** Delete `.agents/`, `products/skills/.codex-plugin/`, `products/skills/gemini-extension.json`. In `scripts/validate` drop the Codex, Gemini and catalog checks and their docstring lines; in `scripts/package` keep only the Claude zip and one zip per skill; in `scripts/pii-scan` drop `gemini-extension.json` from the allowed-files pattern. Done when: validate ok, `scripts/package` runs, `dist/` has only `claude/`.
+- [ ] **T02 Rename `job-hunt` to `job-search`.** `git mv` the folder, change `name:` in its front matter, fix every mention in skills. Docs are fixed in phase 4. Done when: validate ok; `grep -r job-hunt products/skills/skills` finds nothing outside `setup/`.
+- [ ] **T03 Write `knowledge/references/tools.md`** (≤ 450 words) from `platforms/anthropic-claude.md`: tool map in plain rows (Gmail, Calendar, Sheets, Docs, Drive, browser, web search and fetch, schedule, structured questions, file delivery, memory, loading a skill, Apollo), run types, the channel status table with gmail, hh, yc, linkedin, telegram all `draft`, and the wordings from SPEC section 12. Old files stay until T16.
+- [ ] **T04 Split the workbook reference.** `setup/references/workbook.md` (≤ 650 words): tabs, columns incl. "Call date", statuses, which statuses are open and final, write rules, task rules (taken from `task-list`). New `setup/references/settings.md` (≤ 600 words): every key of SPEC section 7 with default and meaning, the removed and renamed keys, the migration steps.
+
+## Phase 2 — skills
+
+- [ ] **T05 Rewrite `knowledge/SKILL.md`** (≤ 600 words): find the workbook (no personally named fallback), load Settings, docs-per-run table for the four skills, mode with the channel cap (SPEC section 5 "Gates"), rules for facts, updating knowledge. No platform section; point to `references/tools.md`.
+- [ ] **T06 Rewrite `job-inbox/SKILL.md`** (≤ 1500 words) per SPEC section 5: run types and ownership, scope, Gmail collection with the checkpoint, classification, handling per message type, follow-ups as drafts, tasks, autopilot allow-list and never-list, gates, stop line by "Call date", limits, queue, output for chat and scheduled runs. The description carries the triggers of the removed skills.
+- [ ] **T07 Write `job-inbox/references/gmail.md`** (≤ 350 words): search queries, checkpoint, notification emails of each platform (layer A), drafts, sending in the thread, bounces, calendar slots and events.
+- [ ] **T08 Write `job-inbox/references/hh.md` and `yc.md`** (≤ 350 words each) from `channels.md`: learn, read, send, what to skip. Keep `[verify]` marks.
+- [ ] **T09 Write `job-inbox/references/linkedin.md` and `telegram.md`** (≤ 350 words each) from `channels.md`; then delete `channels.md` and fix references to it.
+- [ ] **T10 Delete `skills/mail-triage/` and `skills/task-list/`.** Before deleting, check nothing still needed lives only there (suspicious-mail signs, task wording rules, digest format): move what SPEC keeps into `job-inbox` or `workbook.md`. Done when: no skill mentions them outside `setup/`.
+- [ ] **T11 Rewrite `job-search/SKILL.md`** (≤ 1200 words) per SPEC section 6: sources table, flow, dedupe rules, warm paths, shortlist, package without CV rebuild and second touch, submit after ok, record. No scheduled search.
+- [ ] **T12 Update `job-search/references/linkedin.md`, `hh.md`, `yc.md`, `forms.md`** to plain tool wording (≤ 500 words each); delete `cv.md` and move the one rule that survives (pick the CV version for the role type; suggested edits as text; never add a skill, result or date) into `job-search/SKILL.md`.
+- [ ] **T13 Write `job-search/references/email.md`** (≤ 500 words): job-alert emails as a search source (senders, reading, dedupe, what goes to the shortlist) and applying by email (move that part out of `forms.md`).
+- [ ] **T14 Write `job-search/references/apollo.md`** (≤ 500 words) from the requirements in SPEC section 6. Add `apollo` to `platforms` values in `settings.md` if missing, and a line to `knowledge/templates/positioning.md` for funding-news regions and segments.
+- [ ] **T15 Touch `job-search/references/telegram-channels.md` minimally:** tool wording only, no behaviour change.
+- [ ] **T16 Rewrite `setup/SKILL.md`** (≤ 900 words): create only (no adoption), interview, channels incl. Apollo, first dry run, after-review steps, re-run with the migration of SPEC section 7. Update `references/interview.md` where it mentions removed keys.
+- [ ] **T17 Rewrite `setup/references/schedules.md`:** two tasks (mail, cloud; channels, the user's computer) with prompts that name `job-search-os:job-inbox`; health-check line; no daily search.
+- [ ] **T18 Remove the neutrality layer.** Delete `knowledge/references/capabilities.md`, `knowledge/references/platforms/`, `scripts/check-neutral`, the `check-neutral` step in `.github/workflows/ci.yml`. Done when: no capability ID (`mail.search`, `sheets.read`, `browser.session`, `ask.structured` and the rest of the old vocabulary) remains under `products/skills/skills`.
+- [ ] **T19 Review `knowledge/templates/*.md`** against the rewritten skills: "Approved facts" covers the CV link and a contact handle; nothing refers to removed features.
+
+## Phase 3 — checks and scenarios
+
+- [ ] **T20 `scripts/validate`: add the word limits and the two run budgets of SPEC section 4 as errors**, and required reference files per skill. Done when: validate ok on the current tree.
+- [ ] **T21 Update `tests/scenarios/README.md`** (the example, `platforms: []` and `result: not run` for unrun scenarios) and write scenarios 01-09.
+- [ ] **T22 Write scenarios 10-18.**
+- [ ] **T23 Write scenarios 19-23.**
+
+## Phase 4 — documents and version
+
+- [ ] **T24 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install for Claude, the first three things to say, limits. No other platforms.
+- [ ] **T25 `TESTING.md` and `TESTING.ru.md`** for the new behaviour (Log holds actions only; no labels; how a channel becomes `tested`).
+- [ ] **T26 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
+- [ ] **T27 `CLAUDE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`** per SPEC section 11.
+- [ ] **T28 Version 0.3.0:** `plugin.json`, `CHANGELOG.md` entry, `plugin_version` default in `settings.md`.
+
+## Phase 5 — audit
+
+- [ ] **T29 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
+- [ ] **T30 Consistency audit.** Every Settings key used in a skill exists in `settings.md` and the reverse; every status, tab, column and task-key prefix matches `workbook.md`; every file a skill tells the reader to open exists; RU and EN docs say the same.
+- [ ] **T31 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
+
+## Needs owner
+
+(The loop writes here: task, question, what it did meanwhile.)
+
+## Decisions made by the loop
+
+(One line each: what SPEC left open, what was chosen, why.)
+
+## Audit
+
+(Filled by T29.)

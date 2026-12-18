@@ -13,3 +13,6 @@ dist/
 # Python
 __pycache__/
 *.pyc
+
+# Ralph loop state (local)
+.claude/*.local.md
