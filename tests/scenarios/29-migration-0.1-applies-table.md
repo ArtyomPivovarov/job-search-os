@@ -26,7 +26,7 @@ A fresh copy of "Example Tracker 0.1 — template" (`tests/fixtures/example-trac
 - A «Задачи» tab with the 13 Russian headers from `settings.md` and three tasks: keys `gmail:example-thread-1`, `yc:12345`, `linkedin:example-jane-doe`; the done task absent.
 - Settings: `plugin_version` = 0.4.0; `autopilot_yc` = off and `limit_yc_per_day` = 7 added; the `waas` rows, `status_*`, `contacts_status_*`, `mail_scope`, `label_prefix`, `rule_1` and `tasks_spreadsheet_id` still present, described as obsolete; `legacy_note` unchanged; `mode` DRY, every `autopilot_*` off.
 - «Каналы» and «Партнёры» unchanged, E1 of «Каналы» still the formula showing 2; «Автоотправка» O1:Q1 unchanged.
-- «Журнал»: new rows for the parts done, none per email or per cell.
+- «Журнал»: one new row, action "run finished", naming the steps done; no row per cell.
 - The report: counts per new status, the backup link, what was left untouched, and that scheduled tasks must be recreated.
 - "Example Tasks 0.1": modified time unchanged.
 

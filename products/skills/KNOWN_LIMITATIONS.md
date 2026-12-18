@@ -42,6 +42,6 @@ Facts about sites that can change. Each run that uses one checks it and tells yo
 
 ## Other limits
 - Every channel ships as `draft`: nothing is sent automatically until the owner runs its scenarios and marks it tested.
-- An existing tracker spreadsheet cannot be adopted; `setup` creates a new one.
+- A spreadsheet that was never a Job Search OS workbook cannot be adopted; `setup` creates a new one. Workbooks from 0.1.x and later are migrated in place after a backup (`setup/references/migration.md`).
 - Telegram job channels are kept but not developed or tested in 0.3.0.
 - Scheduled browser runs need the computer on and the Claude desktop app open.

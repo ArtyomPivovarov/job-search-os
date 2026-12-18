@@ -7,7 +7,7 @@ description: Sets up Job Search OS for a new user — creates the Drive folder, 
 
 Goal: a Drive folder with the workbook and four knowledge docs, mode DRY, a first dry run the user has seen. No sends and no schedule before the user reviews it.
 
-Read `knowledge/references/tools.md` (tools, wording for the user), `references/workbook.md` (tabs, columns, statuses), `references/settings.md` (keys, defaults, Russian headers, migration) and, for step 4, `references/interview.md`. Speak the user's language. Ask fixed choices with the structured-question tool; reuse what the user said, their CV and memory.
+Read `knowledge/references/tools.md` (tools, wording for the user), `references/workbook.md` (tabs, columns, statuses), `references/settings.md` (keys, defaults, Russian headers), for step 4 `references/interview.md`, for section 8 `references/migration.md`. Speak the user's language. Ask fixed choices with the structured-question tool; reuse what the user said, their CV and memory.
 
 ## 1. Rules
 - A new workbook starts with `mode` = DRY and every `autopilot_*` = off. Setup never turns autopilot on.
@@ -54,7 +54,5 @@ When the user has reviewed the dry run (any later chat):
 
 ## 8. Re-running setup
 With `setup_complete` = yes: no new interview.
-1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported, change nothing, stop.
-2. Check for missing tabs, docs, folders and broken IDs; fix them and report.
-3. Rewrite `plugin_version` to its default in `settings.md`.
-4. Report what the migration changed (`settings.md`).
+1. Follow `migration.md` in order: plan, the user's ok, backup, changes, report. It also takes 0.1.x workbooks with the user's own statuses.
+2. Check for missing docs, folders and broken IDs; fix them and report.

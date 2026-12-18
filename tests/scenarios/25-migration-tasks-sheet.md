@@ -13,7 +13,8 @@ result: not run
 - The workbook's own Tasks tab already holds one of the three open tasks, same key.
 
 ## Prompt
-«перезапусти настройку» (re-run setup).
+1. «перезапусти настройку» (re-run setup).
+2. After the plan (`migration.md` step 3): «ок».
 
 ## Expected
 - A backup copy of the workbook in `backup_folder` before any write.

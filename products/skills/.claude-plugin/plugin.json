@@ -1,6 +1,6 @@
 {
   "name": "job-search-os",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Job Search OS for Claude: never lose a reply, get to a booked call fast, find and apply to jobs with your ok. One tracker and task list in your Google Drive; dry-run mode by default.",
   "author": {
     "name": "Artyom Pivovarov"

@@ -59,7 +59,7 @@ Replaces step 1 of the current migration ("`status_*` → not supported, stop"):
 2. Show the plan in one message: the status table (section 3), the handle moves, tabs to be created, tabs and cells left alone, Settings keys added, renamed and marked obsolete, open tasks to copy. Nothing is written before the user's ok, and every status must have a confirmed target: an unanswered question is asked again.
 3. Backup copy into `backup_folder` (missing → create the "Backups" folder in `root_folder` first; never write outside the "Job Search OS" folder). A folder key pointing outside the root folder → ask before using it.
 4. Apply: Settings (current steps 3, 6), Tasks tab and tasks (step 4), statuses and handles (section 3), "Call date" (step 5), dropdowns.
-5. Read back everything written; one Log row per part.
+5. Read back everything written; one Log row, action "run finished", naming the steps done.
 6. Report: what changed, counts per status, the backup link, what was left alone, scheduled tasks to recreate (step 7).
 
 `mode` and every `autopilot_*` value are kept as they are, never raised. A run that stops half-way is safe to repeat: current statuses map to themselves, rows already moved are found by key, Notes lines are not added twice.

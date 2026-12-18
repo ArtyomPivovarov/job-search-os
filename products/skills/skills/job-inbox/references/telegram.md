@@ -4,7 +4,7 @@ Only when `telegram_web` = on, only in a device or chat run. Lines marked [verif
 
 ## Privacy first
 Telegram holds the user's private life.
-- Open only chats with people in the tracker whose channel is Telegram: match by @handle first, then by exact name.
+- Open only chats with people in the tracker whose channel is Telegram: match by @handle first (Profile `https://t.me/<handle>`, or `Telegram: @<handle>` in Notes), then by exact name.
 - Do not open, read or summarize any other chat, even if its preview is visible; scroll the chat list only as far as needed to find those names.
 - A stranger who wrote first has no tracker row and stays invisible. In chat, the user may name the person: then add the row and read that chat.
 

@@ -77,5 +77,5 @@ How to check that it works: [TESTING.md](TESTING.md). Known limits: [KNOWN_LIMIT
 - Scheduled browser runs work only while the computer is on and the Claude desktop app is open; whether they can use the browser is not verified yet.
 - Sites may restrict accounts for automated actions: the daily limits are low on purpose.
 - Telegram: only chats with people in your tracker are opened; a stranger who wrote first stays invisible until you name them.
-- An existing tracker spreadsheet cannot be adopted in 0.3.0; setup creates a new one.
+- A tracker spreadsheet of your own cannot be adopted; setup creates a new one. A workbook from an older Job Search OS version, even with your own statuses, is migrated in place: setup shows a plan first and makes a backup.
 - Lines marked [verify] in the reference files have not been checked on the live sites.

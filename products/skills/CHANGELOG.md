@@ -2,6 +2,24 @@
 
 Semantic versioning, per product. A behaviour change bumps the version.
 
+## 0.4.0 — 2026-12-18
+
+Workbooks from 0.1.x are migrated instead of refused. Spec: `docs/v0.4/SPEC.md`. Interviews move to 0.5.0.
+
+### Added
+- `setup/references/migration.md` (limit 500 words): the migration for 0.1.x and 0.2.0 workbooks, read only when setup re-runs on an existing workbook. Scenarios 28-31, fixture `tests/fixtures/example-tracker-0.1.md`.
+- A workbook with the user's own statuses (`status_*` keys): setup shows one plan (a status table per column with row counts, handle moves, keys, tasks, what stays untouched) and writes nothing before the user's ok. A value in no group is asked about, never guessed; unsure between an open status and Call or Interview → Call. The old status is kept in Notes; status dropdowns get the current lists.
+- A Telegram handle inside a status moves to Profile (`https://t.me/<handle>`) or Notes; `job-inbox` Telegram matching looks there.
+- A missing Tasks tab is created before open tasks are copied from the old tasks spreadsheet.
+
+### Changed
+- Re-running setup: plan, ok, then backup; nothing to migrate → no backup and no write. Scenario 25 now answers the plan with «ок».
+- The migration moved from `settings.md` to `migration.md`; `settings.md` keeps keys and Russian headers.
+- Tabs not named in `tab_*` and cells right of a tab's last column are left untouched and named in the report.
+
+### Removed
+- Setup's refusal of workbooks with `status_*` keys (0.3.0).
+
 ## 0.3.1 — 2026-12-18
 
 ### Changed

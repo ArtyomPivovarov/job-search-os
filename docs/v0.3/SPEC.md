@@ -58,7 +58,8 @@ Word limits are hard (the acceptance script counts them).
 | `knowledge/references/tools.md` | 450 | Claude tool map (Gmail, Calendar, Sheets, Docs, Drive, browser, web, schedule, questions, Apollo), channel status table, run types |
 | `setup/SKILL.md` | 900 | Create from zero, interview, first dry run, schedule after review, re-run with migration |
 | `setup/references/workbook.md` | 650 | Tabs, columns, statuses, write rules, task rules |
-| `setup/references/settings.md` | 600 | Every key with default and meaning; migration from 0.2.0 |
+| `setup/references/settings.md` | 600 | Every key with default and meaning (migration moved out in 0.4.0) |
+| `setup/references/migration.md` | 500 | Added in 0.4.0: migration from 0.1.x and 0.2.0 (`docs/v0.4/SPEC.md`) |
 | `job-inbox/SKILL.md` | 1500 | Everything about replies: collect, classify, handle, follow-ups, tasks, autopilot, queue, output |
 | `job-inbox/references/<channel>.md` | 350 each | How to learn of, read and send on that channel |
 | `job-search/SKILL.md` | 1200 | Search → dedupe → rank → warm paths → shortlist → package → submit after ok → record |

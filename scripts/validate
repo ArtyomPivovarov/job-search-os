@@ -112,6 +112,7 @@ WORD_LIMITS = {
     "setup/SKILL.md": 900,
     "setup/references/workbook.md": 650,
     "setup/references/settings.md": 600,
+    "setup/references/migration.md": 500,
     "job-inbox/SKILL.md": 1500,
     "job-inbox/references/gmail.md": 350,
     "job-inbox/references/hh.md": 350,

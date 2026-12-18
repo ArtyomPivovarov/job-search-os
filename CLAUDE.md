@@ -13,7 +13,7 @@ Products that give a person an edge in their job search. The user's data lives i
 ## Writing skills
 - English, imperative mood, short. Name tools in plain words ("search Gmail"); exact tool names live only in `skills/knowledge/references/tools.md`. Use only tools listed there.
 - Description: third person, what the skill does and when to use it, trigger phrases in English and Russian, at most 1024 characters. Front matter `name` = folder name.
-- Word limits are hard and checked by `scripts/validate` (SPEC 0.3.0 section 4): `knowledge/SKILL.md` 600, `tools.md` 450, `setup/SKILL.md` 900, `workbook.md` 650, `settings.md` 600, `job-inbox/SKILL.md` 1500, its channel files 350 each, `job-search/SKILL.md` 1200, its source files 500 each. Run budgets: cloud Gmail run 3500 words, device run 4500.
+- Word limits are hard and checked by `scripts/validate` (SPEC 0.3.0 section 4): `knowledge/SKILL.md` 600, `tools.md` 450, `setup/SKILL.md` 900, `workbook.md` 650, `settings.md` 600, `migration.md` 500, `job-inbox/SKILL.md` 1500, its channel files 350 each, `job-search/SKILL.md` 1200, its source files 500 each. Run budgets: cloud Gmail run 3500 words, device run 4500.
 - `SKILL.md` under 500 lines; a reference file over 100 lines starts with `## Contents`.
 - One level of references: `SKILL.md` names every file a run reads; a reference file never sends the reader to another reference file for a required step.
 - One rule, one home: state a rule once, in the file that owns it; elsewhere point to it. One name per thing (workbook, tracker row, call, draft, queue, task).
