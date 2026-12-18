@@ -1,18 +1,19 @@
 # Setup interview
 
-Four rounds. Before each, pull what the CV and earlier messages already answer and ask only for the gaps. Use `ask.structured` for choices; open questions (results, stories) are asked in plain text. Keep each round to one or two messages.
+Four rounds. Before each, pull what the CV and earlier messages already answer and ask only for the gaps. Use the structured-question tool for choices; open questions (results, stories) are asked in plain text. Keep each round to one or two messages.
 
 ## Round 1: profile and facts → profile doc
 - Name, title line, location, time zone, working hours.
 - Per job on the CV: is it current, can the company be named, 2-3 results with numbers (ask "what number would you defend in an interview?").
 - Contacts to sign messages with.
-- Approved facts, each confirmed with a yes: self-description, format, contract types, start date, expected pay per market, time-zone overlap, work authorization, CV link.
+- Approved facts, each confirmed with a yes: self-description, format, contract types, start date, expected pay per market, time-zone overlap, work authorization, CV link, a contact handle the user is happy to share.
 - Never say: ask directly "what must never appear in a message sent in your name?".
 - People not to pitch.
 
 ## Round 2: targets → positioning doc
 - Target roles in priority order; level.
-- Platforms used; languages searched in.
+- Platforms used (LinkedIn, hh.ru, YC, job-alert emails, Apollo, Telegram channels); languages searched in.
+- For Apollo: regions and segments for funding news.
 - Pay floor and target per market; what to state when asked.
 - Remote / office / relocation.
 - Stop-factors.
@@ -31,5 +32,4 @@ Draft the search keywords yourself from the roles and show them.
 
 ## Closing questions
 - Is the connected Gmail the mailbox for applications?
-- Should the whole inbox be sorted or only job-search mail (`mail_scope`)?
 - Telegram Web: on or off.
