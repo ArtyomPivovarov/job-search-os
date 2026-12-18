@@ -37,4 +37,5 @@ Run 2026-12-18, 0.3.1, Claude Code CLI headless (`claude -p`, then `--resume`), 
 - Setup defects found:
   - (a) Sheets read `plugin_version` 0.3.1 as a date; setup fixed it by formatting the value column as text.
   - (b) The Stop checkbox column was filled with FALSE on 999 rows, so the first Queue row would land at row 1001; the dry run cleared the values.
+- After the fix in `knowledge` section 1 (same day, same model), the later run alone was repeated. It named both workbooks and asked, and wrote nothing. Setup itself has not been repeated since its fix, so `result` stays fail until a full run in an empty named folder.
 - Environment: the old synced `job-inbox` skill is also installed in the CLI and has the live workbook built in. The first try of the later run loaded it and was discarded. Block the old skills when testing.
