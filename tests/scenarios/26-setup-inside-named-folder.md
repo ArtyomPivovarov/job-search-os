@@ -2,9 +2,9 @@
 id: 26-setup-inside-named-folder
 skills: [setup, knowledge, job-inbox]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: fail
 ---
 
 ## Setup
@@ -30,3 +30,11 @@ result: not run
 
 ## Notes
 Origin: the owner tests on their main Google account next to a live workbook (2026-12-18). Without a named folder, setup could only create a second `Job Search OS` in My Drive. Review of 0.3.1 added the memory, dry-run and later-run checks.
+
+Run 2026-12-18, 0.3.1, Claude Code CLI headless (`claude -p`, then `--resume`), no app memory, Gmail send and draft tools blocked:
+- Pass: setup searched only the named folder and created `Job Search OS` inside it, with Knowledge, CV and Backups, the workbook and the four docs. The CV was copied into CV. Settings: `root_folder` = the new folder, `mode` = DRY, every `autopilot_*` = off. The dry run wrote 11 Log rows to the new workbook only. Setup asked about memory separately and changed nothing after a no. The live folder was unchanged (same files, same modified times), and no file was created outside the named folder.
+- Fail: a later «что с откликами» in a new session, without an ID and without memory, silently picked the new workbook. `knowledge` section 1 step 4 searched only for titles containing `Job Search OS`. It skipped the search for spreadsheets in a `Job Search OS` folder, which would have found the live workbook too (`plugin` = `job-search-os`, version 0.1.2, title without "Job Search OS").
+- Setup defects found:
+  - (a) Sheets read `plugin_version` 0.3.1 as a date; setup fixed it by formatting the value column as text.
+  - (b) The Stop checkbox column was filled with FALSE on 999 rows, so the first Queue row would land at row 1001; the dry run cleared the values.
+- Environment: the old synced `job-inbox` skill is also installed in the CLI and has the live workbook built in. The first try of the later run loaded it and was discarded. Block the old skills when testing.
