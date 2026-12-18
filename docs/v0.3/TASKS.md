@@ -40,7 +40,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 ## Phase 4 — documents and version
 
 - [x] **T25 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install (Claude Code commands as the checked path; the claude.ai path as documented, not tried), how to update, the first three things to say, limits. No other platforms.
-- [ ] **T26 `TESTING.md` and `TESTING.ru.md`** for the new behaviour: Log holds actions only; no labels; the three layers of checks; the eval command; how a channel becomes `tested`; how to report a problem.
+- [x] **T26 `TESTING.md` and `TESTING.ru.md`** for the new behaviour: Log holds actions only; no labels; the three layers of checks; the eval command; how a channel becomes `tested`; how to report a problem.
 - [ ] **T27 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
 - [ ] **T28 Write `products/skills/KNOWN_LIMITATIONS.md`:** every `[verify]` mark left in the reference files (file and what is unverified) and every item of SPEC section 12, each with what the user notices if it fails.
 - [ ] **T29 `CLAUDE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`** per SPEC sections 11 and 13: CLAUDE.md gets the practices of section 13 as short working rules and the commands; DECISIONS gets dated entries (scope cuts, rename, channel status, no hooks and why); ROADMAP is rewritten (owner checks, running evals and scenarios, 0.4.0 interviews as the next release, the "Later" list).
