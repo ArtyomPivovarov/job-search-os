@@ -31,4 +31,4 @@ Hard no's: stacks, industries, contract forms, locations, working hours.
 Size, stage, product type, team, anything that moves a job up the shortlist.
 
 ## CV versions
-Name of each version, the role type it is for, and where the file lives.
+Name of each version, the role type it is for, and its file in the CV folder. `job-search` picks one of these; it does not build new ones.

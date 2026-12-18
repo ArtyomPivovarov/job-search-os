@@ -27,7 +27,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - [x] **T16 Rewrite `setup/SKILL.md`** (≤ 900 words): create only (no adoption), interview, channels incl. Apollo, first dry run, after-review steps, re-run with the migration of SPEC section 7. Update `references/interview.md` where it mentions removed keys.
 - [x] **T17 Rewrite `setup/references/schedules.md`:** two tasks (mail, cloud; channels, the user's computer) with prompts that name `job-search-os:job-inbox`; health-check line; no daily search.
 - [x] **T18 Remove the neutrality layer.** Delete `knowledge/references/capabilities.md`, `knowledge/references/platforms/`, `scripts/check-neutral`, the `check-neutral` step in `.github/workflows/ci.yml`. Done when: no capability ID (`mail.search`, `sheets.read`, `browser.session`, `ask.structured` and the rest of the old vocabulary) remains under `products/skills/skills`.
-- [ ] **T19 Review `knowledge/templates/*.md`** against the rewritten skills: "Approved facts" covers the CV link and a contact handle; nothing refers to removed features.
+- [x] **T19 Review `knowledge/templates/*.md`** against the rewritten skills: "Approved facts" covers the CV link and a contact handle; nothing refers to removed features.
 
 ## Phase 3 — checks, scenarios, evals
 
