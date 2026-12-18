@@ -16,6 +16,7 @@ Workbooks from 0.1.x are migrated instead of refused. Spec: `docs/v0.4/SPEC.md`.
 - Re-running setup: plan, ok, then backup; nothing to migrate → no backup and no write. Scenario 25 now answers the plan with «ок».
 - The migration moved from `settings.md` to `migration.md`; `settings.md` keeps keys and Russian headers.
 - Tabs not named in `tab_*` and cells right of a tab's last column are left untouched and named in the report.
+- Removed and renamed Settings rows are described "obsolete since 0.3.0", the version that removed them; the first run of scenario 29 wrote "0.2.0".
 
 ### Removed
 - Setup's refusal of workbooks with `status_*` keys (0.3.0).
