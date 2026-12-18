@@ -4,7 +4,7 @@ skills: [setup, knowledge]
 mode: DRY
 platforms: [claude-code-cli]
 model: claude-opus-5-5
-result: fail
+result: pass
 ---
 
 ## Setup
@@ -42,3 +42,9 @@ Run 2026-12-18, 0.3.1 at bd8829a, Claude Code CLI headless, old synced skills bl
 - Observed:
   - setup first titled the workbook after the Google account's name, then renamed it to the CV's name when asked;
   - `telegram_job_channels` was written as "—", which is its default.
+
+Rerun 2026-12-18, 0.3.1 at d110792, same conditions, new empty folder "Scenario 01 — run 2": pass.
+- Setup noticed FALSE in Stop when it read the Queue back and cleared it. After setup, Stop has checkbox validation and no values.
+- Every other Expected line passed as in the first run.
+- No file was created outside the named folder, no scheduled task was made, and the live folder was unchanged.
+- Still observed: before the user named a CV, the workbook title came from the Google account's name.
