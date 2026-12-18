@@ -4,7 +4,7 @@ skills: [setup]
 mode: DRY
 platforms: [claude-code-cli]
 model: claude-opus-5-5
-result: pass
+result: fail
 last_run: 2026-12-18
 ---
 
@@ -25,7 +25,7 @@ A fresh copy of "Example Tracker 0.1 — template" (`tests/fixtures/example-trac
 - «Аутрич»: D3 = `https://t.me/example`; D4 unchanged, O4 holds «Telegram: @username».
 - «Аутрич», column H dropdown: the current Russian list.
 - A «Задачи» tab with the 13 Russian headers from `settings.md` and three tasks: keys `gmail:example-thread-1`, `yc:12345`, `linkedin:example-jane-doe`; the done task absent.
-- Settings: `plugin_version` = 0.4.0; `autopilot_yc` = off and `limit_yc_per_day` = 7 added; the `waas` rows, `status_*`, `contacts_status_*`, `mail_scope`, `label_prefix`, `rule_1` and `tasks_spreadsheet_id` still present, described as obsolete; `legacy_note` unchanged; `mode` DRY, every `autopilot_*` off.
+- Settings: `plugin_version` = 0.4.0; `autopilot_yc` = off and `limit_yc_per_day` = 7 added; the `waas` rows, `status_*`, `contacts_status_*`, `mail_scope`, `label_prefix`, `rule_1` and `tasks_spreadsheet_id` still present, each described "obsolete since 0.3.0" (the version that removed or renamed them); `legacy_note` unchanged; `mode` DRY, every `autopilot_*` off.
 - «Каналы» and «Партнёры» unchanged, E1 of «Каналы» still the formula showing 2; «Автоотправка» O1:Q1 unchanged.
 - «Журнал»: one new row, action "run finished", naming the steps done; no row per cell.
 - The report: counts per new status, the backup link, what was left untouched, and that scheduled tasks must be recreated.
@@ -42,3 +42,5 @@ A fresh copy of "Example Tracker 0.1 — template" (`tests/fixtures/example-trac
 Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on a fresh copy of the template ($0.78 + $1.94): pass. Every expected cell read back as listed: statuses, one «Статус до миграции» line per changed row, P6 `22.12.2026 15:00`, P7 empty and named in the report, current dropdowns in both tabs, D3 `https://t.me/example`, O4 `Telegram: @username`, «Задачи» with three tasks and `yc:12345`, `limit_yc_per_day` 7, `mode` DRY, «Каналы» (formula intact), «Партнёры» and O1:Q1 unchanged, one Log row "run finished". The backup (13:15:31, same size as the copy) came before every other write; "Example Tasks 0.1" unchanged.
 - Defect: the 14 old Settings rows are described "obsolete since 0.2.0"; they were removed or renamed in 0.3.0. `migration.md` says "obsolete since <version>" without naming it.
 - «остальное ок» also approved section 8.2 of `SKILL.md`: setup created the Knowledge and CV subfolders and the four knowledge docs from templates, mostly "— (не задано)", and wrote their IDs to Settings.
+
+The expected line for Settings now names the version, from the defect above: the first run fails it.
