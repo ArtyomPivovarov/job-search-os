@@ -60,6 +60,7 @@ Run-time: `tg_last_<channel>`, last handled post.
 1. `status_*` keys (an adopted tracker): not supported in 0.3.0; say so, change nothing, stop.
 2. Copy the workbook into `backup_folder` before any write.
 3. Add missing keys with defaults. Copy renamed keys' values to the new names; describe the old rows "obsolete since 0.3.0". Rewrite `waas:` task keys to `yc:`. Never delete rows.
-4. Append "Call date" to Applications; for Call or Interview rows fill it only from a date the row states, else leave it empty and say so.
-5. Rewrite `plugin_version`.
-6. Tell the user to recreate 0.2.0 scheduled tasks: their prompts name removed skills.
+4. `tasks_spreadsheet_id` set to another spreadsheet: copy its open tasks into Tasks (keys kept, `waas:` → `yc:`, look before adding), read back, leave the old sheet untouched, say how many moved.
+5. Append "Call date" to Applications; for Call or Interview rows fill it only from a date the row states, else leave it empty and say so.
+6. Rewrite `plugin_version`.
+7. Tell the user to recreate 0.2.0 scheduled tasks: their prompts name removed skills.

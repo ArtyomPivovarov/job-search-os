@@ -27,6 +27,5 @@ When the email holds the message text, draft the reply into the task; otherwise 
 - A bounce marks the address bad: note it in the row, no resend; task "<Company>: find another way to reach <name>".
 
 ## Calendar
-- Free slots: 2-3 inside `work_hours` on the next 2-5 working days, in both time zones.
 - Create an event only for a slot the other side picked, or after the user's ok in chat: "Call: <Company> — <name>", meeting link and thread link in the description.
 - An invite they sent: accept nothing; status Call or Interview, "Call date", task to confirm.

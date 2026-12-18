@@ -57,4 +57,4 @@ With `setup_complete` = yes: no new interview.
 1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported in 0.3.0, change nothing, stop.
 2. Check for missing tabs, docs, folders and broken IDs; fix them and report.
 3. Rewrite `plugin_version` to 0.3.0.
-4. Report: keys added and renamed, the "Call date" column and which rows got a date, and that 0.2.0 scheduled tasks must be recreated from `references/schedules.md`.
+4. Report: keys added and renamed, tasks moved, the "Call date" column and which rows got a date, and that 0.2.0 scheduled tasks must be recreated from `references/schedules.md`.

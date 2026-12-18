@@ -22,11 +22,13 @@ A small Claude-only plugin: fewer instructions per run, every channel `draft` un
 - `knowledge/references/tools.md`: the Claude tool map, run types and the channel status table (gmail, hh, yc, linkedin, telegram, all `draft`).
 - Gates: autopilot needs `mode` = AUTOPILOT, `autopilot_<channel>` = on and a `tested` channel; otherwise DRAFTS and a Log row "mode capped: channel draft".
 - Autopilot sends three message types only: slots for a call, the confirmation of a picked slot, answers covered by approved facts.
-- Applications column "Call date" («Дата звонка»): once filled, nothing more is sent automatically to that company.
-- Gmail collection from a checkpoint (the last "run finished" row); the Log holds actions only.
+- Applications column "Call date" («Дата звонка»): once filled, or once the status is Call or Interview, nothing more is sent automatically to that company; a queued message is re-checked against this stop line, the daily limit and its slots when it is due, and expires 48 hours after its send-after time.
+- Gmail collection from a checkpoint (the last `job-inbox` "run finished" row of the same run type; every run, chat included, writes one); the Log holds actions only.
+- Daily limits count submits and queued messages as well as sends (rule in `workbook.md`).
+- Re-running setup moves open tasks from a 0.2.0 `tasks_spreadsheet_id` into the workbook's Tasks tab.
 - Per-channel references for `job-inbox` (`gmail`, `hh`, `yc`, `linkedin`, `telegram`); search sources `email` and `apollo` for `job-search`.
 - `setup/references/settings.md` (every key with its default, migration); task rules in `workbook.md`.
-- Word limits and run budgets checked by `scripts/validate`; 23 scenarios; 10 eval cases; `KNOWN_LIMITATIONS.md`.
+- Word limits and run budgets checked by `scripts/validate`; 25 scenarios; 10 eval cases; `KNOWN_LIMITATIONS.md`.
 
 ### Fixed
 - `plugin_version` default is 0.3.0 and `setup` rewrites it on every re-run.

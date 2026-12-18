@@ -8,8 +8,6 @@ Tabs (names in the `tab_*` keys): Applications, Contacts, Queue, Tasks, Log, Set
 - Append at the first empty row; never insert or delete rows; read rows back after writing.
 - Dates as text with a leading apostrophe (`'17.12.2026 14:13`).
 - Never add a status, column or dropdown value unasked.
-- In DRY only the Log and Queue change; any other write becomes a Log row "dry run".
-
 ## Applications (A–P)
 Applied on; Company; Role; Format / location; Source; Job link; Applied via; CV version; Contact; Contact profile; Outreach; Status; Next step; Follow-up date; Notes; Call date
 
@@ -17,7 +15,7 @@ Status: Found, Applied, Viewed, In conversation, Call, Interview, Test task, Off
 - Open: Applied, Viewed, In conversation, Test task.
 - Final: Offer, Rejected, Closed, No reply.
 - Found: seen by a search, not applied to.
-- Call date («Дата звонка»): written when a call is booked. Once filled, that company and its Contacts rows get drafts only.
+- Call date («Дата звонка»): written when a call is booked; stop line: `job-inbox` section 6.
 
 Key: job URL, or company + role.
 
@@ -47,9 +45,11 @@ Time; Run; Mode; Channel; Who / what; Company; Action; Text / details; Result; L
 
 Run: chat, cloud, device. Action: status, task, queue, send, calendar, draft, submit, run finished. Result: done, dry run, stopped, error + reason. Actions only, never a row per email read.
 
+Daily limit (`limit_<channel>_per_day`; Gmail `limit_email_per_day`) = today's "send" and "submit" rows on that channel; queuing also counts its Queued rows. Reached → no send, submit or queue.
+
 ## Task rules
 - **A task** is what needs the user: a decision or fact outside the approved facts; a booking link; a call to prepare, a test task or form; a file to attach; a reply or failed send to send by hand; anything they ask. Not: alerts, empty notifications, queued messages, suspicious emails.
-- **Wording:** "<Company>: <verb> …", about 80 characters. Priority High = due within 48 h, invitation, offer; Medium = this week; Low = undated. Status Inbox. Deadline only if the source states it. Link: the thread or tracker row, never a link from an email body. Context: 1-3 sentences incl. where the draft is. Never codes, passwords, card, bank or ID numbers.
+- **Wording:** "<Company>: <verb> …", about 80 characters. Priority High = due within 48 h, invitation, offer; Medium = this week; Low = undated. Status Inbox. Deadline only if the source states it. Link: the thread or tracker row, never a link from an email body. Context: 1-3 sentences incl. where the draft is.
 - **No duplicates:** an open task with the same key, or company and action → update it.
 - Never overwrite the user's Status, Priority or wording.
 - **Close** only when the source shows it done (Done, reason in Outcome); a rejection → Cancelled. Waiting = the other side owes a reply. Autopilot taking over → Owner = Autopilot.

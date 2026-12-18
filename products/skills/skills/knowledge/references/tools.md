@@ -39,9 +39,6 @@ Only the owner changes a status, after the channel's scenarios pass. `draft` nev
 | linkedin | draft |
 | telegram | draft |
 
-## Not verified yet
-- Notification emails: draft a reply only when the email carries the message text; otherwise a task only.
-
 ## Wording for the user
 - Connect: Gmail, Google Drive, Sheets, Calendar; optional: the desktop app's browser for LinkedIn, hh.ru, YC, Telegram Web.
 - Sign-in: "open the site in the Claude desktop app's browser and sign in once yourself".

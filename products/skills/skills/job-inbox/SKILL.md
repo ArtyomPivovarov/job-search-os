@@ -21,7 +21,7 @@ Start: `knowledge` sections 1-3 (Settings, `doc_profile`, `doc_voice`, mode and 
 Applications rows with an open status, Call or Interview; Contacts rows with an open status or Call; anything new since the checkpoint. Tracker unreadable → stop and say so.
 
 ## 3. Collect
-- **Gmail** (`gmail.md`): checkpoint = time of the last "run finished" Log row of the same run type; none → last 3 days; a chat run may take the period the user names. Job mail only. Read whole threads.
+- **Gmail** (`gmail.md`): checkpoint = the last job-inbox "run finished" Log row of the same run type; none → last 3 days; a chat run may take the period the user names. Job mail only. Read whole threads.
 - **Calendar:** events of the last 7 and next 14 days; match by company, attendee domain or link.
 - **hh.ru, YC, LinkedIn:** threads named by notifications, unread threads, threads of rows in scope.
 - **Telegram Web** (only if `telegram_web` = on): only chats with people in the tracker.
@@ -52,19 +52,20 @@ Only on channels that pass the gates (`knowledge` section 3), only in an existin
 
 Never automatic (draft + task instead): follow-ups; any first message; cold emails; offers; pay beyond approved facts; test tasks, forms, NDAs, documents; booking links; replies to rejections; a thread where the user wrote in the last 48 hours; anyone under "People not to pitch"; a message mixing an allowed part with one that is not; suspicious threads. Unsure → draft + task.
 
-**Stop line.** Once "Call date" is filled, nothing more is ever sent automatically to that company or its people (Contacts rows of the same company included), not even the thank-you.
+**Stop line.** Once "Call date" is filled or the status is Call or Interview, nothing more is ever sent automatically to that company or its people (Contacts rows of the same company included), not even the thank-you.
 
-**Limits.** One automatic message per thread per 24 hours (check the Queue). Daily limit per channel (`limit_<channel>_per_day`; Gmail uses `limit_email_per_day`) = today's Log rows with action "send" on that channel, manual and automatic together. Limit reached → keep it a draft.
+**Limits.** One automatic message per thread per 24 hours (check the Queue). Daily limit per channel: `workbook.md`, Log; reached → keep it a draft.
 
 **Queue.** Append: queued at = now, send after = now + `queue_delay_hours`, Stop unchecked, status Queued, key; never a key twice.
 
 **Send** (start of each run, own channels only), for each Queued row past "send after":
-1. Mode and gates no longer hold → leave it.
-2. Stop checked → Stopped.
-3. Re-read the thread: anyone wrote since queuing → "Cancelled: reply arrived", handle it anew. A slot confirmation → re-check the calendar.
-4. Only inside `work_hours`, Monday-Friday in `timezone`; otherwise wait.
-5. Send the exact text in the row; verify it in the thread or Sent; status Sent + time; update the tracker row; Log row "send".
-6. Failed → Error + reason, task "<Company>: send by hand"; no retry.
+1. Stop checked → Stopped.
+2. Stop line applies, or over 48 hours past "send after" → Stopped + reason; draft + task instead.
+3. Mode and gates no longer hold, or the daily limit is reached → leave it.
+4. Re-read the thread: anyone wrote since queuing → "Cancelled: reply arrived", handle it anew. Slots or a confirmation → re-check the calendar; a slot taken or under 24 hours away → Stopped, handle it anew.
+5. Only inside `work_hours`, Monday-Friday in `timezone`; otherwise wait.
+6. Send the exact text in the row; verify it in the thread or Sent; status Sent + time; update the tracker row; Log row "send".
+7. Failed → Error + reason, task "<Company>: send by hand"; no retry.
 
 ## 7. Follow-ups
 Always drafts. Due when: `followup_days` working days without a reply after an application or message; `viewed_followup_days` after "viewed"; after a call, a thank-you draft the same or next working day.
@@ -80,6 +81,6 @@ Per the task rules in `workbook.md`, source "job replies". Chat:
 - "Done with X" → close the matching task.
 
 ## 9. Output
-**Chat:** a table, most urgent first: company or person, channel, what came in (date), status → new, proposed action. Then follow-up drafts, then one approval card: every recipient, channel, exact text, send time, calendar events. Send only what is approved; verify; update rows and tasks.
+**Chat:** a table, most urgent first: company or person, channel, what came in (date), status → new, proposed action. Then follow-up drafts, then one approval card: every recipient, channel, exact text, send time, calendar events. Send only what is approved; verify; Log row "send"; update rows and tasks.
 
-**Scheduled:** one message, only if something is new: (1) needs you: new tasks, most urgent first; (2) calls confirmed; (3) queued: who, channel, first line, send-after time, "to stop it tick Stop in the Queue tab"; (4) sent; (5) suspicious, with the reason; (6) job alerts: count; (7) tasks +N new, M closed, K overdue; (8) channels skipped and why, and "mode capped" if it happened. Add the health-check line (`knowledge/references/tools.md`) when the last device run finished over 2 days ago. End with the "run finished" Log row.
+**Scheduled:** one message, only if something is new: (1) needs you: new tasks, most urgent first; (2) calls confirmed; (3) queued: who, channel, first line, send-after time, "to stop it tick Stop in the Queue tab"; (4) sent; (5) suspicious, with the reason; (6) job alerts: count; (7) tasks +N new, M closed, K overdue; (8) channels skipped and why, and "mode capped" if it happened. Add the health-check line (`knowledge/references/tools.md`) when the last device run finished over 2 days ago.
