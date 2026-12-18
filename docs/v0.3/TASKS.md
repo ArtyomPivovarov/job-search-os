@@ -57,6 +57,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 (The loop writes here: task, question, what it did meanwhile.)
 
 - T32: SPEC section 5 counts the daily limit as every "send" on a channel, while section 7 describes `limit_email_per_day` as emails to people who have not replied yet, cold emails and follow-ups. Do replies in live Gmail threads count toward `limit_email_per_day`? Meanwhile the skills use the stricter reading (every Gmail send counts), so a busy day can turn a reply into a draft; nothing is sent beyond either limit.
+  - Answered by the owner on 2026-12-18: keep it — every Gmail send counts toward `limit_email_per_day`. `settings.md` describes the key that way (DECISIONS 28).
 
 ## Decisions made by the loop
 

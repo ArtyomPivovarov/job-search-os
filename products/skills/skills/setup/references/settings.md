@@ -18,7 +18,7 @@ Columns: key, value, description. A missing key means its default.
 | autopilot_linkedin | off |
 | autopilot_telegram | off |
 | queue_delay_hours | 2 | Undo window, hours |
-| limit_email_per_day | 10 | Unanswered, cold and follow-up emails together |
+| limit_email_per_day | 10 | Every Gmail send: replies, cold emails, follow-ups |
 | limit_linkedin_per_day | 15 | Per channel, manual and automatic |
 | limit_hh_per_day | 10 |
 | limit_yc_per_day | 10 |

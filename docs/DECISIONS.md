@@ -63,3 +63,5 @@ Spec: `docs/v0.3/SPEC.md`.
 26. **No hooks, no bundled MCP servers, no `bin/`, no `userConfig`.** Hooks are ignored in the chat app, and a plugin hook would act on every session of the user, not only on job-search work; `bin/` blocks installation in the Claude apps; the apps show no dialog for `userConfig`. Safety rules live in the skills and are checked by scenarios and evals. Enforcing send rules in code stays on the ROADMAP.
 
 27. **Word limits and run budgets are hard**, checked by `scripts/validate`. Why: the cloud run reads `knowledge`, `tools.md`, `job-inbox`, `gmail.md` and `workbook.md` every time; a budget keeps it small enough to follow.
+
+28. **`limit_email_per_day` counts every Gmail send**, replies in live threads included, manual and automatic together. SPEC section 5 (every send on a channel) and section 7 (people who have not replied, cold emails, follow-ups) disagreed; the owner chose the stricter reading. A busy day can turn a reply into a draft; nothing is sent beyond the limit.
