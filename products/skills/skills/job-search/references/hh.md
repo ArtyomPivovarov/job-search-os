@@ -1,6 +1,6 @@
 # hh.ru
 
-The user's own hh.ru session in `browser.session`. Read page text.
+The user's own hh.ru session in the browser. Read page text.
 
 ## Account check (first run, then when targets change)
 List the resumes: title, visibility, desired pay and currency, remote flag, city. A resume hidden from employers blocks applications: the visibility must include the employer. Propose resume edits only when they change fit, and apply them only after an ok on the exact change.

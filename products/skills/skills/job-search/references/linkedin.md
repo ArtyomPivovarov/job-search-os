@@ -1,6 +1,6 @@
 # LinkedIn
 
-The user's own LinkedIn session in `browser.session`. There is no official API for search or messaging; LinkedIn is reached only through the browser. Don't look for another way.
+The user's own LinkedIn session in the browser; there is no other way in.
 
 ## Search
 - URL: `https://www.linkedin.com/jobs/search/?keywords=<q>&f_WT=2&f_TPR=r1209600&geoId=<id>` (`f_WT=2` remote; `r1209600` last 14 days; `geoId` is the country: pick the user's country once in the location filter and reuse the ID from the URL).
@@ -18,7 +18,7 @@ The user's own LinkedIn session in `browser.session`. There is no official API f
 ## Outreach
 - 1st-degree: a free message, 3-4 sentences.
 - Others: an invite; the personalised note is limited (about 200 characters and a few per month on free accounts; the dialog shows how many are left). Say how many remain. If the note opens a paid upsell, send without a note. Never buy anything.
-- Composer mechanics and verification: the `job-inbox` skill's `references/linkedin.md`, section "Send".
+- Sending: fill the message box (if Send stays disabled, focus the box, press End, type a character and delete it); compare the box text with the approved text, a mismatch → don't send; then Send.
 - After sending: the message is in the thread, or the invite shows Pending.
 
 ## Applying
