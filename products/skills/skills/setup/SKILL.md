@@ -5,7 +5,7 @@ description: Sets up Job Search OS for a new user — creates the Drive folder, 
 
 # Setup: from zero to a reviewed dry run
 
-Goal: a Drive folder with the workbook and four knowledge docs, mode DRY, a first dry run the user has seen. No sends and no schedule before the user reviews it.
+Goal: a Drive folder with the workbook and four knowledge docs, mode DRY, a first dry run the user has reviewed before any send or schedule.
 
 Read `knowledge/references/tools.md` (tools, wording for the user), `references/workbook.md` (tabs, columns, statuses), `references/settings.md` (keys, defaults, Russian headers, migration) and, for step 4, `references/interview.md`. Speak the user's language. Ask fixed choices with the structured-question tool; reuse what the user said, their CV and memory.
 
@@ -20,9 +20,9 @@ Read `knowledge/references/tools.md` (tools, wording for the user), `references/
 Needed: Gmail, Google Drive, Google Sheets, Google Calendar. Optional: the desktop app's browser (LinkedIn, hh.ru, YC, Telegram Web); the Apollo connector. Use the wording in `tools.md`. Missing → name it, say what stops working, continue. Confirm the Google account is the mailbox for applications (`job_mailbox`).
 
 ## 3. Folder and workbook
-- Look for an existing workbook first (`knowledge` section 1). Found with `plugin` = `job-search-os` → section 8.
+- Work only inside the Drive folder the user named, otherwise My Drive. Look for an existing workbook there first (`knowledge` section 1). Found with `plugin` = `job-search-os` → section 8.
 - The user's own tracker sheet → adopting it is not supported in 0.3.0; offer a new workbook, leave theirs untouched.
-- Create in My Drive the folder `Job Search OS` (`root_folder`) with subfolders `Knowledge` (`knowledge_folder`), `CV` (`cv_folder`), `Backups` (`backup_folder`).
+- Create the folder `Job Search OS` (`root_folder`) with subfolders `Knowledge` (`knowledge_folder`), `CV` (`cv_folder`), `Backups` (`backup_folder`).
 - Create the spreadsheet "Job Search OS — <name>" inside `root_folder`. Build the tabs from `workbook.md` in the user's language (Russian headers from `settings.md`; other languages use English): headers, status dropdowns, the Stop checkbox, frozen header row.
 - Write Settings last with every key from `settings.md`: `mode` = DRY, all `autopilot_*` = off, `setup_complete` = no, `tab_*` and folder IDs as created.
 - Read the Settings tab back.
@@ -39,7 +39,7 @@ Read "Approved facts" back line by line: these lines may be sent without a per-m
 - Apollo: needs its connector; a reveal costs a credit; every reveal and email waits for an ok.
 - Telegram Web: `telegram_web` = on only if the user wants it. Only chats with tracker contacts are opened; the user signs in with their own QR code.
 - `telegram_job_channels` stays empty unless the user names channels; this source is untested in 0.3.0.
-- Every channel is `draft` in `tools.md`: autopilot will not send on it until the owner marks it tested.
+- Every channel is `draft` in `tools.md` until the owner marks it tested.
 
 ## 6. Finish and first dry run
 Set `setup_complete` = yes. Five lines: links to the folder and the workbook, mode DRY, what is connected, what is not.
@@ -56,5 +56,5 @@ When the user has reviewed the dry run (any later chat):
 With `setup_complete` = yes: no new interview.
 1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported in 0.3.0, change nothing, stop.
 2. Check for missing tabs, docs, folders and broken IDs; fix them and report.
-3. Rewrite `plugin_version` to 0.3.0.
+3. Rewrite `plugin_version` to its default in `settings.md`.
 4. Report: keys added and renamed, tasks moved, the "Call date" column and which rows got a date, and that 0.2.0 scheduled tasks must be recreated from `references/schedules.md`.
