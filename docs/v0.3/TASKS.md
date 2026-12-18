@@ -29,26 +29,28 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - [ ] **T18 Remove the neutrality layer.** Delete `knowledge/references/capabilities.md`, `knowledge/references/platforms/`, `scripts/check-neutral`, the `check-neutral` step in `.github/workflows/ci.yml`. Done when: no capability ID (`mail.search`, `sheets.read`, `browser.session`, `ask.structured` and the rest of the old vocabulary) remains under `products/skills/skills`.
 - [ ] **T19 Review `knowledge/templates/*.md`** against the rewritten skills: "Approved facts" covers the CV link and a contact handle; nothing refers to removed features.
 
-## Phase 3 — checks and scenarios
+## Phase 3 — checks, scenarios, evals
 
-- [ ] **T20 `scripts/validate`: add the word limits and the two run budgets of SPEC section 4 as errors**, and required reference files per skill. Done when: validate ok on the current tree.
-- [ ] **T21 Update `tests/scenarios/README.md`** (the example, `platforms: []` and `result: not run` for unrun scenarios) and write scenarios 01-09.
+- [ ] **T20 `scripts/validate`: add as errors** the word limits and the two run budgets of SPEC section 4, required reference files per skill, `SKILL.md` over 500 lines, a reference file over 100 lines without `## Contents`, and the bans of SPEC section 13 (`bin/`, `hooks/`, `.mcp.json`, `userConfig`). Done when: validate ok on the current tree.
+- [ ] **T21 Update `tests/scenarios/README.md`** (the example; `platforms: []`, `model:` empty and `result: not run` for unrun scenarios; a run records date and model) and write scenarios 01-09.
 - [ ] **T22 Write scenarios 10-18.**
 - [ ] **T23 Write scenarios 19-23.**
+- [ ] **T24 Write the ten eval cases** of SPEC section 13 in `products/skills/evals/`, in the exact file layout given there. Do not run them. Done when: every case has `prompt.md` and at least one grader with a `type`.
 
 ## Phase 4 — documents and version
 
-- [ ] **T24 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install for Claude, the first three things to say, limits. No other platforms.
-- [ ] **T25 `TESTING.md` and `TESTING.ru.md`** for the new behaviour (Log holds actions only; no labels; how a channel becomes `tested`).
-- [ ] **T26 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
-- [ ] **T27 `CLAUDE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`** per SPEC section 11.
-- [ ] **T28 Version 0.3.0:** `plugin.json`, `CHANGELOG.md` entry, `plugin_version` default in `settings.md`.
+- [ ] **T25 Product `README.md` and `README.ru.md`:** short; what it does, the four skills, channels and their status, modes, install (Claude Code commands as the checked path; the claude.ai path as documented, not tried), how to update, the first three things to say, limits. No other platforms.
+- [ ] **T26 `TESTING.md` and `TESTING.ru.md`** for the new behaviour: Log holds actions only; no labels; the three layers of checks; the eval command; how a channel becomes `tested`; how to report a problem.
+- [ ] **T27 `docs/PRIVACY_AND_SAFETY.md` and `.ru.md`; root `README.md` and `README.ru.md`; delete `docs/PLATFORMS.md`** and fix links to it.
+- [ ] **T28 Write `products/skills/KNOWN_LIMITATIONS.md`:** every `[verify]` mark left in the reference files (file and what is unverified) and every item of SPEC section 12, each with what the user notices if it fails.
+- [ ] **T29 `CLAUDE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`** per SPEC sections 11 and 13: CLAUDE.md gets the practices of section 13 as short working rules and the commands; DECISIONS gets dated entries (scope cuts, rename, channel status, no hooks and why); ROADMAP is rewritten (owner checks, running evals and scenarios, 0.4.0 interviews as the next release, the "Later" list).
+- [ ] **T30 Version 0.3.0:** `plugin.json`, `CHANGELOG.md` entry, `plugin_version` default in `settings.md`.
 
 ## Phase 5 — audit
 
-- [ ] **T29 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
-- [ ] **T30 Consistency audit.** Every Settings key used in a skill exists in `settings.md` and the reverse; every status, tab, column and task-key prefix matches `workbook.md`; every file a skill tells the reader to open exists; RU and EN docs say the same.
-- [ ] **T31 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
+- [ ] **T31 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
+- [ ] **T32 Consistency and authoring audit.** Every Settings key used in a skill exists in `settings.md` and the reverse; every status, tab, column and task-key prefix matches `workbook.md`; every file a skill tells the reader to open exists; no reference file chains to another for a required step; each rule is stated once; one name per thing; descriptions are third person with triggers in both languages; RU and EN docs say the same.
+- [ ] **T33 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
 
 ## Needs owner
 
@@ -60,4 +62,4 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 
 ## Audit
 
-(Filled by T29.)
+(Filled by T31.)

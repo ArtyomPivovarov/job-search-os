@@ -22,7 +22,7 @@ Output the promise only when that statement is true. Never output it to get out 
 
 ## Rules that hold in every iteration
 
-- **Local files and git only.** Never call Gmail, Calendar, Drive, Sheets, Docs, Apollo, browser or scheduling tools. Never send, post, publish or schedule anything. The owner's Google files are off limits. Scenarios are written, not run: `result: not run`.
+- **Local files and git only.** Never call Gmail, Calendar, Drive, Sheets, Docs, Apollo, browser or scheduling tools. Never send, post, publish or schedule anything. The owner's Google files are off limits. Scenarios are written, not run: `result: not run`. Eval cases are written, not run: never call `claude plugin eval`, it spends the owner's money.
 - **Git.** Commit on `v0.3-core` only. Never push, never open a pull request, never create, move or delete a tag, never rewrite history, never switch branches.
 - **Do not edit** `docs/v0.3/SPEC.md`, `docs/v0.3/PROMPT.md`, `scripts/accept-v03`, `.gitignore`, or anything outside this repository. Do not read skills or plugins outside this repository.
 - **Safety invariants** (SPEC section 9) are never weakened to make a task easier or a word limit fit. If a limit and an invariant collide, keep the invariant, mark the task `- [!]` and explain under "Needs owner".

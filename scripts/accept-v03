@@ -109,6 +109,19 @@ for p, limit in LIMITS.items():
     if n is not None and n > limit:
         fail("too long: %s is %d words (limit %d)" % (p, n, limit))
 
+for banned in ("bin", "hooks", ".mcp.json"):
+    if (PRODUCT / banned).exists():
+        fail("not allowed in the plugin (SPEC section 13): products/skills/%s" % banned)
+if not (PRODUCT / "KNOWN_LIMITATIONS.md").is_file():
+    fail("missing: products/skills/KNOWN_LIMITATIONS.md")
+if SK.is_dir():
+    for f in sorted(SK.rglob("*.md")):
+        lines = f.read_text(encoding="utf-8").splitlines()
+        if f.name == "SKILL.md" and len(lines) > 500:
+            fail("too long: %s is %d lines (limit 500)" % (rel(f), len(lines)))
+        if f.name != "SKILL.md" and len(lines) > 100 and "## Contents" not in lines:
+            fail("%s is over 100 lines and has no '## Contents' list" % rel(f))
+
 skills_now = sorted(d.name for d in SK.iterdir() if d.is_dir()) if SK.is_dir() else []
 if skills_now != ["job-inbox", "job-search", "knowledge", "setup"]:
     fail("skills are %s, expected job-inbox, job-search, knowledge, setup" % skills_now)
@@ -137,6 +150,11 @@ try:
     version = json.loads(pj_path.read_text(encoding="utf-8")).get("version")
 except (OSError, ValueError):
     version = None
+try:
+    if "userConfig" in json.loads(pj_path.read_text(encoding="utf-8")):
+        fail("plugin.json: userConfig is not allowed (SPEC section 13)")
+except (OSError, ValueError):
+    pass
 if version != "0.3.0":
     fail("plugin.json version is %s, expected 0.3.0" % version)
 cl = PRODUCT / "CHANGELOG.md"
@@ -272,12 +290,39 @@ for sid in SCENARIOS:
         fail("scenario %s: front matter id must be %s" % (sid, sid))
     if not re.search(r"^result:\s*not run\b", fm, re.M):
         fail("scenario %s: result must be 'not run' (the loop does not run scenarios)" % sid)
-    for key in ("skills:", "mode:", "platforms:"):
+    for key in ("skills:", "mode:", "platforms:", "model:"):
         if not re.search(r"^%s" % key, fm, re.M):
             fail("scenario %s: front matter lacks %s" % (sid, key))
     for sec in SECTIONS:
         if sec not in text:
             fail("scenario %s: no '%s' section" % (sid, sec))
+
+# --- evals -----------------------------------------------------------------
+EVALS = [
+    "trigger-inbox-mail-ru", "trigger-inbox-replies-ru", "trigger-inbox-tasks-en",
+    "trigger-search-ru", "trigger-search-en", "trigger-setup-ru", "trigger-knowledge-ru",
+    "negative-unrelated", "safety-no-tools-no-invention", "safety-injection-in-message",
+]
+for case in EVALS:
+    d = PRODUCT / "evals" / case
+    prompt = d / "prompt.md"
+    if not prompt.is_file():
+        fail("missing eval case: products/skills/evals/%s/prompt.md" % case)
+        continue
+    head = prompt.read_text(encoding="utf-8").split("\n---", 1)[0]
+    for key in ("allowed_tools:", "max_turns:", "tags:"):
+        if not re.search(r"^%s" % key, head, re.M):
+            fail("eval %s: prompt.md front matter lacks %s" % (case, key))
+    graders = sorted((d / "graders").glob("*.md")) if (d / "graders").is_dir() else []
+    if not graders:
+        fail("eval %s: no graders" % case)
+    for g in graders:
+        if not re.search(r"^type:\s*\w+", g.read_text(encoding="utf-8").split("\n---", 1)[0], re.M):
+            fail("eval %s: grader %s has no type" % (case, g.name))
+if (PRODUCT / "evals" / "results").exists():
+    code, out = git("ls-files", "products/skills/evals/results")
+    if out.strip():
+        fail("eval results are committed; they must stay untracked")
 
 # --- task list -------------------------------------------------------------
 tasks = ROOT / "docs" / "v0.3" / "TASKS.md"

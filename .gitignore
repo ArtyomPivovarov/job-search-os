@@ -16,3 +16,6 @@ __pycache__/
 
 # Ralph loop state (local)
 .claude/*.local.md
+
+# Eval results
+products/skills/evals/results/
