@@ -3,10 +3,6 @@
 
 dist/claude/job-search-os-<v>.zip         Claude plugin folder
 dist/claude/skills/<skill>.zip            one skill per zip, for apps that take skill uploads
-dist/codex/job-search-os-<v>.zip          Codex plugin folder (upload format not confirmed)
-dist/gemini-cli/job-search-os/            Gemini CLI extension folder: gemini extensions install <this>
-dist/gemini-cli/job-search-os-<v>.zip     the same, zipped
-dist/agent-skills/<skill>.zip             one skill per zip, any Agent Skills client
 
 Usage: scripts/package
 """
@@ -54,19 +50,8 @@ def main():
 
     built.append(write_zip(DIST / "claude" / ("job-search-os-%s.zip" % version), PRODUCT,
                            [".claude-plugin", "skills"] + DOCS, "job-search-os/"))
-    built.append(write_zip(DIST / "codex" / ("job-search-os-%s.zip" % version), PRODUCT,
-                           [".codex-plugin", "skills"] + DOCS, "job-search-os/"))
     for s in skills:
         built.append(write_zip(DIST / "claude" / "skills" / (s.name + ".zip"), PRODUCT / "skills", [s.name]))
-        built.append(write_zip(DIST / "agent-skills" / (s.name + ".zip"), PRODUCT / "skills", [s.name]))
-
-    ext = DIST / "gemini-cli" / "job-search-os"
-    for f in files_under(PRODUCT, ["gemini-extension.json", "skills"] + DOCS):
-        dst = ext / f.relative_to(PRODUCT)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(str(f), str(dst))
-    built.append(ext)
-    built.append(write_zip(DIST / "gemini-cli" / ("job-search-os-%s.zip" % version), ext.parent, ["job-search-os"]))
 
     for b in built:
         print(b.relative_to(ROOT))

@@ -4,9 +4,8 @@
 - `claude plugin validate --strict` for the marketplace and the plugin, if the
   `claude` CLI is installed (set REQUIRE_CLAUDE=1 to fail when it is not).
 - Own checks: marketplace sources exist and names match plugin.json; every
-  skills/* folder has a SKILL.md that follows the Agent Skills spec; the Codex
-  and Gemini CLI manifests and the Codex catalog are valid JSON with their
-  required fields; versions agree and CHANGELOG has an entry.
+  skills/* folder has a SKILL.md that follows the Agent Skills spec; versions
+  are semver and CHANGELOG has an entry.
 
 Usage: scripts/validate
 """
@@ -156,50 +155,13 @@ def main():
         for f in folders:
             check_skill(f)
 
-        # Codex manifest.
-        cx = load_json(d / ".codex-plugin" / "plugin.json")
-        if cx:
-            where = "%s/.codex-plugin/plugin.json" % rel
-            need(cx, ["name", "version", "description"], where)
-            if cx.get("name") and not NAME_RX.match(cx["name"]):
-                err("%s: name must be kebab-case" % where)
-            sp = cx.get("skills")
-            if sp and not (d / sp).is_dir():
-                err("%s: skills path %s does not exist" % (where, sp))
-            versions["codex plugin.json"] = cx.get("version")
-
-        # Gemini CLI manifest.
-        gx = load_json(d / "gemini-extension.json")
-        if gx:
-            where = "%s/gemini-extension.json" % rel
-            need(gx, ["name", "version"], where)
-            if gx.get("name") and not NAME_RX.match(gx["name"]):
-                err("%s: name should be lowercase with dashes" % where)
-            versions["gemini-extension.json"] = gx.get("version")
-
-        names = {x.get("name") for x in (cx, gx) if x}
         pj = json.loads((d / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        if names - {pj.get("name")}:
-            err("%s: manifest names differ: %s vs %s" % (rel, sorted(names), pj.get("name")))
 
         # CHANGELOG.
         v = pj.get("version")
         cl = d / "CHANGELOG.md"
         if not cl.is_file() or not re.search(r"^## %s\b" % re.escape(v or "?"), cl.read_text(encoding="utf-8"), re.M):
             err("%s/CHANGELOG.md: no '## %s' entry" % (rel, v))
-
-    # Codex catalog.
-    cat = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
-    if cat:
-        need(cat, ["name", "plugins"], ".agents/plugins/marketplace.json")
-        for i, entry in enumerate(cat.get("plugins") or []):
-            where = ".agents/plugins/marketplace.json plugins[%d]" % i
-            need(entry, ["name", "source.source", "policy.installation", "policy.authentication", "category"], where)
-            src = entry.get("source") or {}
-            if src.get("source") == "local":
-                p = src.get("path", "")
-                if not p.startswith("./") or ".." in p.split("/") or not (ROOT / p).is_dir():
-                    err("%s: local path %s must start with ./ and exist" % (where, p))
 
     # Versions.
     for k, v in versions.items():
