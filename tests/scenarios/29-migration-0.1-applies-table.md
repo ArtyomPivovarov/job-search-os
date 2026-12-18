@@ -4,7 +4,7 @@ skills: [setup]
 mode: DRY
 platforms: [claude-code-cli]
 model: claude-opus-5-5
-result: fail
+result: pass
 last_run: 2026-12-18
 ---
 
@@ -44,3 +44,5 @@ Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on a fresh copy of t
 - «остальное ок» also approved section 8.2 of `SKILL.md`: setup created the Knowledge and CV subfolders and the four knowledge docs from templates, mostly "— (не задано)", and wrote their IDs to Settings.
 
 The expected line for Settings now names the version, from the defect above: the first run fails it.
+
+Run 2 2026-12-18, 0.4.0 at 4a6c1a1 (version named in `migration.md` step 5), Claude Code CLI headless, `claude-opus-5-5`, on a fresh copy of the template ($0.75 + $1.77): pass. All 13 old Settings rows read "obsolete since 0.3.0"; every other expected cell as in run 1; the backup (13:23:10) came before every other write; "Example Tasks 0.1" unchanged. Run 1's report said 14 keys where 13 were marked: a miscount in the report, not in the sheet. Each run on a fresh copy creates its own Knowledge and CV subfolders in the fixture folder, so the folder now holds two of each.
