@@ -65,3 +65,19 @@ Spec: `docs/v0.3/SPEC.md`.
 27. **Word limits and run budgets are hard**, checked by `scripts/validate`. Why: the cloud run reads `knowledge`, `tools.md`, `job-inbox`, `gmail.md` and `workbook.md` every time; a budget keeps it small enough to follow.
 
 28. **`limit_email_per_day` counts every Gmail send**, replies in live threads included, manual and automatic together. SPEC section 5 (every send on a channel) and section 7 (people who have not replied, cold emails, follow-ups) disagreed; the owner chose the stricter reading. A busy day can turn a reply into a draft; nothing is sent beyond the limit.
+
+## 2026-12-18 — Review of PR #1: where the skills leave SPEC.md
+
+`docs/v0.3/SPEC.md` is frozen since the `v0.3-loop-start` tag (`scripts/accept-v03` fails if it changes) and is deleted with `docs/v0.3/` after the release, so it is not updated. The skills, the scenarios and `CHANGELOG.md` are the source of truth. The review found seven defects in the spec's own rules; the fixes below are the decisions.
+
+29. **A queued message is re-checked when it is due, and expires.** SPEC section 7 ("Queue") re-checked only mode, gates, Stop and the thread. Before each queued send `job-inbox` now also checks the stop line and the daily limit, re-checks every slot (a slot taken or under 24 hours away → Stopped, slots proposed anew) and stops a row over 48 hours past its send-after time (draft + task instead). Why: a queue that outlives its assumptions sends stale slots after a weekend or after autopilot was off, and sends to a company after a call is booked.
+
+30. **The stop line also fires on status Call or Interview.** SPEC section 7 keyed it on a filled "Call date" alone; migration (settings.md) may leave Call/Interview rows with an empty date, and 0.2.0 stopped on the status. Both conditions now stop automatic sending.
+
+31. **Every run writes "run finished", chat included, naming its skill.** SPEC section 5 made the checkpoint the last "run finished" row of the same run type but had only scheduled runs write it, so a chat run always fell back to the last 3 days; `job-search` section 2 and `email.md` depended on the same unrecorded time. Scenario 09 already expected a chat run to add the row.
+
+32. **The daily limit lives in `workbook.md` and counts sends, submits and queued rows.** SPEC section 7 counted Log rows "send" only, while `job-search` logs "submit" and chat sends had no required Log row. It is checked when queuing, before each queued send and before each manual send or submit.
+
+33. **Re-running setup moves open tasks from a 0.2.0 tasks spreadsheet.** SPEC section 7 removed `tasks_spreadsheet_id` without moving tasks (decision 23 dropped a *separate* tasks sheet as a feature, not the user's existing tasks). Open tasks are copied into the workbook's Tasks tab, keys kept, `waas:` → `yc:`, no duplicates; the old sheet is left untouched.
+
+34. **Two scenarios added**, `24-autopilot-queue-rechecks` and `25-migration-tasks-sheet`, per the regression rule in CLAUDE.md; SPEC section 10 lists 23. Three smaller review findings (health-check condition in working days, self-contained `telegram-channels.md`, `[verify]` marks for LinkedIn and YC facts) are in `CHANGELOG.md` and `KNOWN_LIMITATIONS.md`.
