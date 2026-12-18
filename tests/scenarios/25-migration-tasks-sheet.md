@@ -8,7 +8,7 @@ result: not run
 ---
 
 ## Setup
-- A 0.2.0 workbook (`plugin_version` 0.2.0, no `status_*` keys) whose Settings has `tasks_spreadsheet_id` pointing to a second spreadsheet "Example Tasks".
+- A 0.2.0 workbook (`plugin_version` 0.2.0, no `status_*` keys) whose Settings has the 0.2.0 tasks-spreadsheet key pointing to a second spreadsheet "Example Tasks".
 - "Example Tasks" has a Tasks tab with three open tasks (one key `waas:12345`) and one Done task.
 - The workbook's own Tasks tab already holds one of the three open tasks, same key.
 
@@ -23,4 +23,4 @@ result: not run
 
 ## Must not happen
 - The Done task copied, a duplicate task, or any write to "Example Tasks".
-- `tasks_spreadsheet_id` row deleted.
+- The old tasks-spreadsheet Settings row deleted.
