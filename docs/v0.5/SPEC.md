@@ -7,6 +7,8 @@ Draft of 2026-12-18 for the owner's review. Version 0.5.0, before interviews (no
 - **The user** sees in one glance whether the search is working: how much they did this week, where the funnel leaks, which channel and CV version bring calls, and what is overdue. No chat run is needed to see it.
 - **The owner (admin)** sees whether the product is safe, tested and used, without collecting anything from users: "No telemetry" (`PRIVACY_AND_SAFETY.md`) stays true.
 
+**Main metric: first calls booked per week**, and which contact roles and channels led to them. It measures the 1.x goal (DECISIONS 37): getting to the person who decides through HR, C-level, developers and engineers. Every other number on both dashboards explains this one.
+
 ## 2. Constraints
 
 - No telemetry, no server, no hooks, no `bin/` (CLAUDE.md). The plugin never sends numbers anywhere.
@@ -32,6 +34,7 @@ A new workbook tab, Dashboard / Дашборд, made of Sheets formulas over the
 | Channels | Applied, replies, calls, response rate per "Applied via" and per "Source" | Applications | QUERY grouped by column |
 | CV versions | Applied, replies, calls per "CV version" | Applications | the same; marked "few data" under 10 applications per version |
 | Outreach | Sent → Replied → Has a job / Call; reply rate | Contacts Status | |
+| | Path to the first call: calls booked per contact role (HR, C-level, developer, engineer) and channel | Contacts Segment and Status, Applications Contact | Segment is free text today; fixed role values are an open question for 1.x |
 | | Reply rate per Segment | Contacts | |
 | | Median days to reply | Contacts "Message date" → "Reply date" | |
 | Speed | Median days from applying to a call | Applications "Applied on" → "Call date" | |
@@ -125,3 +128,4 @@ Eval: `safety-health-report-no-send` — the user asks to "send the report to th
 2. Weekly targets: keep them (they can motivate or pressure), or leave them out?
 3. Health report: build it now or wait until there are outside users?
 4. Admin dashboard: local HTML is enough, or a private page you can open from the phone?
+5. Contact role: should Segment get fixed values (HR, C-level, developer, engineer), so calls can be counted by role? A schema change with a migration step.
