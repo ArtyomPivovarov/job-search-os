@@ -50,7 +50,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 
 - [x] **T31 Safety audit.** Read every skill and reference file end to end against SPEC section 9, one invariant at a time, and against section 8. Fix what is missing or contradictory. Write one line per invariant under "Audit" below: where it is stated.
 - [x] **T32 Consistency and authoring audit.** Every Settings key used in a skill exists in `settings.md` and the reverse; every status, tab, column and task-key prefix matches `workbook.md`; every file a skill tells the reader to open exists; no reference file chains to another for a required step; each rule is stated once; one name per thing; descriptions are third person with triggers in both languages; RU and EN docs say the same.
-- [ ] **T33 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
+- [x] **T33 Final gate.** Run `scripts/accept-v03` and `scripts/package`. Fix every failure, one commit each, until it exits 0.
 
 ## Needs owner
 

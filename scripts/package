@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCT = ROOT / "products" / "skills"
 DIST = ROOT / "dist"
-DOCS = ["README.md", "README.ru.md", "TESTING.md", "TESTING.ru.md", "CHANGELOG.md"]
+DOCS = ["README.md", "README.ru.md", "TESTING.md", "TESTING.ru.md", "CHANGELOG.md", "KNOWN_LIMITATIONS.md"]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
