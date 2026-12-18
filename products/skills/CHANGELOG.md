@@ -5,8 +5,11 @@ Semantic versioning, per product. A behaviour change bumps the version.
 ## 0.3.1 — 2026-12-18
 
 ### Changed
-- `setup` works inside a Drive folder the user names («настрой Job Search OS в папке …»): it looks for an existing workbook and creates the `Job Search OS` folder only there; without a named folder, My Drive as before. A workbook elsewhere in Drive is left untouched. Scenario 26.
-- Re-running `setup` writes `plugin_version` from its default in `settings.md` instead of a fixed number.
+- `setup` works inside a Drive folder the user names («настрой Job Search OS в папке …»): it looks for an existing workbook and creates the `Job Search OS` folder only there; without a named folder, it searches all of Drive and creates in My Drive as before. Scenario 26.
+- `knowledge` finding the workbook: a named folder limits the search and skips memory; a folder that is not found or matches several → ask, create nothing (scenario 27); several workbooks → name each and ask.
+- The first dry run after setup uses the new workbook's ID; memory points at it only after the user's yes.
+- Re-running `setup` writes `plugin_version` from its default in `settings.md` instead of a fixed number; the migration names the keys it added and renamed.
+- `scripts/validate` checks that the `plugin_version` default in `settings.md` equals the `plugin.json` version.
 
 ## 0.3.0 — 2026-12-18
 

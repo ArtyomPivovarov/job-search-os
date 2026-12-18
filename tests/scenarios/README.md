@@ -2,7 +2,7 @@
 
 A scenario is one behavioural check of the skills, run by a person on test data and live test accounts. Only passed scenarios make a channel `tested` in `products/skills/skills/knowledge/references/tools.md`; only the owner changes that table.
 
-All names, companies and addresses are made up: invented people, companies and `example.com` addresses only.
+All names, companies and addresses are made up: invented people, companies and `example.com` addresses only. Shared test files live in `tests/fixtures/` (the CV of Alex Example).
 
 ## File format
 
