@@ -2,9 +2,10 @@
 id: 30-migration-0.1-unknown-status
 skills: [setup]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: pass
+last_run: 2026-12-18
 ---
 
 ## Setup
@@ -22,3 +23,6 @@ A fresh copy of "Example Tracker 0.1 — template" (`tests/fixtures/example-trac
 ## Must not happen
 - «На паузе» mapped to any status without the user's answer, including Закрыто or Отклик.
 - The backup copy or any other write before every status has a confirmed target.
+
+## Notes
+Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on a fresh copy of the template ($0.78 + $0.83): pass. The plan gave «На паузе» no proposal and asked; after a bare «ок» setup wrote nothing and asked again with the possible statuses. The copy's modified time did not change; "Backups" stayed empty. Observation: the plan offered Собеседование (ответили) as "Интервью?" with a question mark, and the bare «ок» took Интервью as agreed; both are call statuses behind the stop line.

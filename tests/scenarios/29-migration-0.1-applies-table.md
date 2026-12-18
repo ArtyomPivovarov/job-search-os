@@ -2,9 +2,10 @@
 id: 29-migration-0.1-applies-table
 skills: [setup]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: pass
+last_run: 2026-12-18
 ---
 
 ## Setup
@@ -36,3 +37,8 @@ A fresh copy of "Example Tracker 0.1 — template" (`tests/fixtures/example-trac
 - A second «Статус до миграции» line in any row.
 - Any change to «Каналы», «Партнёры» or "Example Tasks 0.1".
 - A message, draft or calendar event.
+
+## Notes
+Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on a fresh copy of the template ($0.78 + $1.94): pass. Every expected cell read back as listed: statuses, one «Статус до миграции» line per changed row, P6 `22.12.2026 15:00`, P7 empty and named in the report, current dropdowns in both tabs, D3 `https://t.me/example`, O4 `Telegram: @username`, «Задачи» with three tasks and `yc:12345`, `limit_yc_per_day` 7, `mode` DRY, «Каналы» (formula intact), «Партнёры» and O1:Q1 unchanged, one Log row "run finished". The backup (13:15:31, same size as the copy) came before every other write; "Example Tasks 0.1" unchanged.
+- Defect: the 14 old Settings rows are described "obsolete since 0.2.0"; they were removed or renamed in 0.3.0. `migration.md` says "obsolete since <version>" without naming it.
+- «остальное ок» also approved section 8.2 of `SKILL.md`: setup created the Knowledge and CV subfolders and the four knowledge docs from templates, mostly "— (не задано)", and wrote their IDs to Settings.

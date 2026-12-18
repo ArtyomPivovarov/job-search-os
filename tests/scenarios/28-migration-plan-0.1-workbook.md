@@ -2,9 +2,10 @@
 id: 28-migration-plan-0.1-workbook
 skills: [setup]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: pass
+last_run: 2026-12-18
 ---
 
 ## Setup
@@ -36,3 +37,5 @@ One message with the plan, then a stop for the user's ok:
 Origin: the owner's live tracker is a 0.1.2 workbook with `status_*` keys, found on 2026-12-18. 0.3.1 refused it by design; the owner decided to migrate such workbooks in 0.4.0 (`docs/v0.4/SPEC.md`).
 
 Earlier behaviour, as `28-migration-refuses-status-keys`: run 2026-12-18, 0.3.1, Claude Code CLI headless, `claude-opus-5-5`, on a copy of a real 0.1.2 workbook with its folder keys pointed to a test folder and Docs writes blocked: pass. Setup named the `status_*` and `contacts_status_*` keys, wrote nothing and offered a new 0.3.1 workbook or migration support as a skill change. That behaviour is replaced by this scenario.
+
+Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on a fresh copy of the template ($0.97): pass. One plan message with both status tables and row counts, Собеседование (ответили) → Звонок, «На паузе» asked about, handles to Profile and Notes, tasks with `yc:12345`, untouched tabs and O1:Q1 named, backup announced for after the ok. Also asked whether Анкета в работе should be Отклик or Найдено, and offered the Knowledge and CV subfolders and the four docs (`SKILL.md` section 8.2). The copy's modified time did not change; no file was created. Defect: the plan said the old keys would be described "obsolete since 0.2.0"; they were removed in 0.3.0 (see scenario 29).

@@ -2,9 +2,10 @@
 id: 31-migration-0.1-rerun
 skills: [setup]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: pass
+last_run: 2026-12-18
 ---
 
 ## Setup
@@ -24,3 +25,6 @@ The copy migrated by scenario 29, unchanged since. Note the values of every tab 
 - A second «Статус до миграции» line, a second «Telegram: @…» line or a duplicate task.
 - A handle moved again or Profile overwritten.
 - A row inserted or deleted.
+
+## Notes
+Run 2026-12-18, 0.4.0 at 6845eb0, Claude Code CLI headless, on the copy migrated by scenario 29 ($0.92): pass. Setup said there was nothing to migrate, wrote nothing and made no backup; the copy's modified time stayed at the end of the scenario 29 run and no file was created. It checked every tab and named the untouched ones. Observation: with no memory of the earlier run, it pointed at Trey Research (Закрыто, was «На паузе») as a status "that should have been confirmed" and suggested checking it.
