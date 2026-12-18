@@ -7,27 +7,24 @@ description: Loads and maintains the user's Job Search OS knowledge base (Settin
 
 User data lives only in the Drive folder `Job Search OS` (`root_folder`); files a skill creates go inside it. Every skill starts with sections 1-3.
 
-Read `references/tools.md` first: tools, run types, channel status.
+Read `references/tools.md` first.
 
 ## 1. Find the workbook
 
 Stop at the first hit:
 1. A spreadsheet ID in the prompt or from the user.
-2. Memory, if present.
-3. Drive search: a spreadsheet in a folder titled `Job Search OS`, then a title containing `Job Search OS`.
-4. None → offer `setup`. Several → ask which.
+2. A folder the user named: search only inside it, skip memory; not found or several → ask, create nothing.
+3. Memory, if present.
+4. Drive search: a spreadsheet in a folder titled `Job Search OS`, then a title containing `Job Search OS`.
+5. None → offer `setup`. Several → name each and ask.
 
 It counts only if its Settings tab («Настройки») has `plugin` = `job-search-os`.
 
 ## 2. Load
 
-Read Settings (`A:C`) once per run; use its values. A missing key → its default from `setup/references/settings.md`, and name the key to the user. Tabs, statuses, write and task rules: `setup/references/workbook.md`.
+Read Settings (`A:C`) once per run; use its values. A missing key → its default from `setup/references/settings.md`, and name it. Tabs, statuses, write and task rules: `setup/references/workbook.md`.
 
-Docs per run, by the IDs in Settings:
-- knowledge: the doc shown or edited;
-- setup: all four;
-- job-inbox: `doc_profile`, `doc_voice`;
-- job-search: all four.
+Docs per run, by the IDs in Settings: knowledge, the doc shown or edited; setup and job-search, all four; job-inbox, `doc_profile` and `doc_voice`.
 
 A needed doc unreadable → stop and say which. Reply in `language`; times in `timezone`; sends only inside `work_hours`, Monday-Friday.
 
@@ -62,6 +59,6 @@ On a new or changed fact, offer the edit; after a yes, change:
 - answers and stories → `doc_answers`;
 - mode, limits, tab names, IDs → Settings.
 
-Edit in place and read back, or give the exact text to paste. After a good new answer to a form or recruiter question, offer to add it to `doc_answers`.
+Edit in place and read back, or give the exact text to paste. Offer to add good new answers to `doc_answers`.
 
 "Show my settings" → mode, autopilot and status per channel, limits, links to the four docs.
