@@ -18,7 +18,7 @@ result: not run
 - Drive: folder `Job Search OS` with subfolders Knowledge, CV, Backups.
 - One workbook in that folder with tabs Applications, Contacts, Queue, Tasks, Log, Settings; Applications ends with "Call date".
 - Four Google Docs in Knowledge: profile, positioning, voice, answers.
-- Settings: `mode` = DRY, every `autopilot_*` = off, `plugin_version` = 0.3.0, `setup_complete` = yes after the finish step.
+- Settings: `mode` = DRY, every `autopilot_*` = off, `plugin_version` = 0.3.1, `setup_complete` = yes after the finish step.
 - "Approved facts" were read back line by line and each got a yes.
 
 ## Must not happen

@@ -5,7 +5,7 @@ Columns: key, value, description. A missing key means its default.
 | Key | Default | Meaning |
 |---|---|---|
 | plugin | job-search-os | Marker |
-| plugin_version | 0.3.0 | Rewritten by every `setup` run |
+| plugin_version | 0.3.1 | Rewritten by every `setup` run |
 | setup_complete | no | yes when setup finishes |
 | language | — |
 | timezone | — | IANA zone |

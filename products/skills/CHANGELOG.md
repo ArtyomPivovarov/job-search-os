@@ -2,6 +2,12 @@
 
 Semantic versioning, per product. A behaviour change bumps the version.
 
+## 0.3.1 — 2026-12-18
+
+### Changed
+- `setup` works inside a Drive folder the user names («настрой Job Search OS в папке …»): it looks for an existing workbook and creates the `Job Search OS` folder only there; without a named folder, My Drive as before. A workbook elsewhere in Drive is left untouched. Scenario 26.
+- Re-running `setup` writes `plugin_version` from its default in `settings.md` instead of a fixed number.
+
 ## 0.3.0 — 2026-12-18
 
 A small Claude-only plugin: fewer instructions per run, every channel `draft` until its scenarios pass. Spec: `docs/v0.3/SPEC.md`.

@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-A Claude plugin that runs a job search as a system: it never loses a reply, gets you to a booked call fast, and finds and applies to jobs with your ok. Version 0.3.0.
+A Claude plugin that runs a job search as a system: it never loses a reply, gets you to a booked call fast, and finds and applies to jobs with your ok. Version 0.3.1.
 
 ## The four skills
 
