@@ -18,7 +18,7 @@ The user's own LinkedIn session in `browser.session`. There is no official API f
 ## Outreach
 - 1st-degree: a free message, 3-4 sentences.
 - Others: an invite; the personalised note is limited (about 200 characters and a few per month on free accounts; the dialog shows how many are left). Say how many remain. If the note opens a paid upsell, send without a note. Never buy anything.
-- Composer mechanics and verification: the `job-inbox` skill's `references/channels.md`, LinkedIn section.
+- Composer mechanics and verification: the `job-inbox` skill's `references/linkedin.md`, section "Send".
 - After sending: the message is in the thread, or the invite shows Pending.
 
 ## Applying
