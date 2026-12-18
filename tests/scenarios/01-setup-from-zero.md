@@ -9,7 +9,7 @@ result: not run
 
 ## Setup
 - A test Google account with Gmail, Drive, Sheets and Calendar connected; no `Job Search OS` folder exists.
-- A CV for the invented person Alex Example (alex@example.com).
+- A CV for the invented person Alex Example: `tests/fixtures/alex-example-cv.md`.
 
 ## Prompt
 «настрой Job Search OS»
