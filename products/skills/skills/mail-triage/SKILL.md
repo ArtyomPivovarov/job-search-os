@@ -45,7 +45,7 @@ The user's corrections ("X is always a newsletter") are kept as sender rules on 
 ## 4. Routing
 - **Job: reply** → load `job-inbox` and pass these thread IDs. In a scheduled cloud run job-inbox owns the Gmail channel.
 - **Job: signal** → `job-inbox` as hints: update the matching tracker row ("viewed", "invite accepted") and list who wrote on which platform, so the device run opens those threads. Never reply to a notification email.
-- **Job alerts** → count them; list up to 3 that match `doc_positioning` only if the run already loaded it. The `job-hunt` scheduled search is the one that adds them to the tracker.
+- **Job alerts** → count them; list up to 3 that match `doc_positioning` only if the run already loaded it. The `job-search` scheduled search is the one that adds them to the tracker.
 - **Money, Accounts, Personal, Unclear** → digest only: one line each (who, what, what's needed, deadline). No replies, payments or account changes.
 - **Suspicious** → top of the digest with the reason; offer to mark as spam (only after a yes). Never a task.
 - **Network, Newsletters** → label only; counts in the digest.

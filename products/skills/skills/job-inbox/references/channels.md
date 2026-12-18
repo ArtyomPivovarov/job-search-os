@@ -39,4 +39,4 @@ Only when `telegram_web` = `on`, only in a device or chat run.
 - Read the visible history back to the last message already recorded in the row; scroll up only as far as needed.
 - A recruiter who writes first and has no tracker row: the run can't see that chat. In chat mode ask the user to name the person; then add the row and read that chat.
 - Send (chat with an ok, or `autopilot_telegram` = on): type into the message field, re-read the field text, press Enter, confirm the message appears as the last one. Never send files, never join groups or channels, never start a chat with someone the user hasn't messaged before.
-- Public job channels are read without signing in, by `job-hunt` (see its `references/telegram-channels.md`), not here.
+- Public job channels are read without signing in, by `job-search` (see its `references/telegram-channels.md`), not here.

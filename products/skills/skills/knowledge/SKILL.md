@@ -35,7 +35,7 @@ Then read only the docs this run needs (`docs.read` by the IDs in Settings):
 |---|---|
 | mail-triage | none (Settings only) |
 | job-inbox | `doc_profile` (approved facts), `doc_voice` |
-| job-hunt | `doc_positioning`, `doc_profile`, `doc_voice`, `doc_answers` |
+| job-search | `doc_positioning`, `doc_profile`, `doc_voice`, `doc_answers` |
 | task-list | none |
 
 Reply to the user in `language`. Write sheet rows in the workbook's existing language and wording. Times in `timezone`; sends only inside `work_hours` on working days.

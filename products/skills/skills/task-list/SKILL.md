@@ -1,6 +1,6 @@
 ---
 name: task-list
-description: Keep the user's single job-search task list in the workbook's Tasks tab — add tasks from emails, recruiter replies and chat without duplicates, update and close them, and report what's due. Use for "add a task", "what's on my list", "done with X", «добавь задачу», «что у меня по задачам», and inside mail-triage, job-inbox and job-hunt runs.
+description: Keep the user's single job-search task list in the workbook's Tasks tab — add tasks from emails, recruiter replies and chat without duplicates, update and close them, and report what's due. Use for "add a task", "what's on my list", "done with X", «добавь задачу», «что у меня по задачам», and inside mail-triage, job-inbox and job-search runs.
 ---
 
 # Task list: everything the user has to do themselves

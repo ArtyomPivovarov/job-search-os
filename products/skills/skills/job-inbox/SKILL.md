@@ -75,4 +75,4 @@ Then the follow-up plan (Who | Where | When | Why now | Draft), then one approva
 **Scheduled:** drafts that aren't autopilot go next to their rows (Next step / Notes in Applications; Message text + status Draft in Contacts; never over a sent text) and get a task. Then one message: (1) needs you: new tasks, most urgent first; (2) calls confirmed; (3) queued: who, channel, first line, send-after time, "to stop it tick Stop in the Queue tab"; (4) sent; (5) tasks +N, closed M, overdue K; (6) channels skipped and why. Nothing new → no message. End with the "run finished" Log row.
 
 ## 9. Hand-off
-`job-hunt` runs this skill first unless it already ran today in this chat or by schedule.
+`job-search` runs this skill first unless it already ran today in this chat or by schedule.

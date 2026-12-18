@@ -1,5 +1,5 @@
 ---
-name: job-hunt
+name: job-search
 description: Find well-fitting jobs on LinkedIn, hh.ru, YC Work at a Startup and Telegram job channels, skip what the tracker already has, check for warm contacts, tailor the CV, write the cover note and form answers, and submit after the user's ok. Use for "find me jobs", "apply to this", "tailor my CV for…", «найди вакансии», «откликнись», and the scheduled daily search.
 ---
 

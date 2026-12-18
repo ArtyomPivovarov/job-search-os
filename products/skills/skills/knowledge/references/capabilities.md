@@ -15,11 +15,11 @@ If the step is the whole point of the run (no `sheets.read` for any run, no `mai
 
 | ID | What it does | Used in |
 |---|---|---|
-| `mail.search` | Search the user's mailbox with Gmail query syntax and list threads with sender, subject, snippet and category | mail-triage, job-inbox, job-hunt |
+| `mail.search` | Search the user's mailbox with Gmail query syntax and list threads with sender, subject, snippet and category | mail-triage, job-inbox, job-search |
 | `mail.read` | Read a whole thread with all messages, addresses and attachment names | mail-triage, job-inbox |
 | `mail.label` | List and create labels; add and remove labels on threads | mail-triage |
 | `mail.spam` | Mark a thread as spam (only after the user's yes) | mail-triage |
-| `mail.draft` | Create or update a draft, as a reply in a thread or a new message, optionally with a file attached | job-inbox, job-hunt |
+| `mail.draft` | Create or update a draft, as a reply in a thread or a new message, optionally with a file attached | job-inbox, job-search |
 | `mail.send` | Send a reply inside an existing thread, or a draft | job-inbox |
 | `calendar.read` | List events in a period and find free slots inside given hours | job-inbox |
 | `calendar.create` | Create an event with title, time, description and links | job-inbox |
@@ -29,19 +29,19 @@ If the step is the whole point of the run (no `sheets.read` for any run, no `mai
 | `docs.read` | Read a Google Doc's text by ID | knowledge, setup |
 | `docs.edit` | Change a Google Doc's text in place | knowledge |
 | `drive.find` | Search Drive by title, type and parent folder; read file metadata | knowledge, setup |
-| `drive.create` | Create a folder, a spreadsheet, a Google Doc from markdown text, or upload a file (PDF) into a given folder | setup, job-hunt |
+| `drive.create` | Create a folder, a spreadsheet, a Google Doc from markdown text, or upload a file (PDF) into a given folder | setup, job-search |
 | `drive.copy` | Copy a file into a given folder under a new name | setup |
 | `drive.move` | Move a file into another folder (keeps ID and links) | setup |
-| `browser.session` | Open pages in a browser where the user is signed in themselves; read page text; click, type, choose | job-inbox, job-hunt, setup |
-| `browser.upload` | Attach a local file to a form in that browser | job-hunt |
-| `web.fetch` | Read a public web page without signing in | job-hunt |
-| `web.search` | Search the web | job-hunt |
+| `browser.session` | Open pages in a browser where the user is signed in themselves; read page text; click, type, choose | job-inbox, job-search, setup |
+| `browser.upload` | Attach a local file to a form in that browser | job-search |
+| `web.fetch` | Read a public web page without signing in | job-search |
+| `web.search` | Search the web | job-search |
 | `schedule` | Create a recurring task with a prompt. Two kinds: a **cloud run** (no user computer, no browser session) and a **device run** (on the user's computer, with `browser.session`) | setup |
-| `ask.structured` | Ask the user questions with fixed choices in one prompt | setup, job-hunt |
-| `code.exec` | Run commands: extract PDF text, render HTML to PDF in a headless browser, compress PDF, render pages to images | job-hunt |
-| `files.deliver` | Give the user a file (a CV PDF) in the conversation | job-hunt |
+| `ask.structured` | Ask the user questions with fixed choices in one prompt | setup, job-search |
+| `code.exec` | Run commands: extract PDF text, render HTML to PDF in a headless browser, compress PDF, render pages to images | job-search |
+| `files.deliver` | Give the user a file (a CV PDF) in the conversation | job-search |
 | `memory` | Remember a value (the workbook ID) between sessions | knowledge |
-| `skill.invoke` | Load another Job Search OS skill by its name (`knowledge`, `mail-triage`, `job-inbox`, `task-list`, `job-hunt`, `setup`) | all skills |
+| `skill.invoke` | Load another Job Search OS skill by its name (`knowledge`, `mail-triage`, `job-inbox`, `task-list`, `job-search`, `setup`) | all skills |
 
 ## Run types
 - **Chat run:** the user is present and can answer.
