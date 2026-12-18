@@ -21,8 +21,11 @@ Not verified by the build; details and symptoms in `products/skills/KNOWN_LIMITA
 ## Next release: 0.4.0 — migrating 0.1.x workbooks
 A workbook with the user's own statuses (`status_*` keys) is migrated in place instead of refused. Spec: `docs/v0.4/SPEC.md`; statuses, extra tabs and version decided by the owner, the rest waiting for review.
 
-## Then: 0.5.0 — interviews
-Preparation, practice and debrief. Draft spec: `docs/v0.5/SPEC.md`, waiting for the owner's review.
+## Then: 0.5.0 — metrics and dashboards
+A Dashboard tab in the user's workbook (formulas only) and a local admin dashboard from the repository, evals, scenarios and public GitHub numbers; no telemetry. Draft spec: `docs/v0.5/SPEC.md`, version decided by the owner, the rest waiting for review.
+
+## Then: 2.0.0 — interviews
+Preparation, practice and debrief. Draft spec: `docs/v2.0/SPEC.md`, waiting for the owner's review.
 
 ## Later
 - Enforce send rules in code instead of instructions only.
