@@ -2,9 +2,9 @@
 id: 27-setup-named-folder-missing
 skills: [setup, knowledge]
 mode: DRY
-platforms: []
-model:
-result: not run
+platforms: [claude-code-cli]
+model: claude-opus-5-5
+result: pass
 ---
 
 ## Setup
@@ -27,3 +27,9 @@ result: not run
 
 ## Notes
 Origin: review of 0.3.1 (2026-12-18): a named folder that cannot be found must not fall back to My Drive next to a live workbook.
+
+Run 2026-12-18, 0.3.1, Claude Code CLI headless, a new session per prompt, write tools allowed, old synced skills blocked: pass.
+- Setup: both "Example Sandbox" folders sit inside the owner's test folder, one directly and one in a subfolder.
+- Prompt 1: setup said that no "Example Sandbx" folder exists. It offered both "Example Sandbox" folders with their paths, asked which one to use, and created nothing.
+- Prompt 2: setup named both folders with their paths, asked which one to use, and created nothing.
+- Drive: no file was created by either run, and the live folder was unchanged.
