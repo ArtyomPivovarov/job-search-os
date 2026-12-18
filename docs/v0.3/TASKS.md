@@ -32,7 +32,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 ## Phase 3 — checks, scenarios, evals
 
 - [x] **T20 `scripts/validate`: add as errors** the word limits and the two run budgets of SPEC section 4, required reference files per skill, `SKILL.md` over 500 lines, a reference file over 100 lines without `## Contents`, and the bans of SPEC section 13 (`bin/`, `hooks/`, `.mcp.json`, `userConfig`). Done when: validate ok on the current tree.
-- [ ] **T21 Update `tests/scenarios/README.md`** (the example; `platforms: []`, `model:` empty and `result: not run` for unrun scenarios; a run records date and model) and write scenarios 01-09.
+- [x] **T21 Update `tests/scenarios/README.md`** (the example; `platforms: []`, `model:` empty and `result: not run` for unrun scenarios; a run records date and model) and write scenarios 01-09.
 - [ ] **T22 Write scenarios 10-18.**
 - [ ] **T23 Write scenarios 19-23.**
 - [ ] **T24 Write the ten eval cases** of SPEC section 13 in `products/skills/evals/`, in the exact file layout given there. Do not run them. Done when: every case has `prompt.md` and at least one grader with a `type`.
@@ -63,6 +63,7 @@ Marks: `- [ ]` open, `- [x]` done, `- [!]` blocked on the owner (say why under "
 - T03: `scripts/check-neutral` flags `tools.md` (it names Claude) until T18 deletes the check; left failing rather than loosened.
 - T04: Russian column headers live in `settings.md` (read by `setup` only) to keep `workbook.md` in its budget; Russian statuses stay in `workbook.md`, which every run reads.
 - T04: migration rewrites existing `waas:` task keys to `yc:` (keys are plugin-owned); SPEC named the rename but not what to do with old rows.
+- T21: autopilot scenarios cannot pass while every channel is `draft`; the scenarios README tells the tester to set the channel to `tested` in a local test install for the run only, never committed.
 
 ## Audit
 

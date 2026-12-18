@@ -1,8 +1,8 @@
 # Test scenarios
 
-A scenario is one behavioural check of the skills on one platform, run by a person in DRY mode on test or own data. A platform moves to `status: tested` only after its scenarios pass (see `CLAUDE.md`).
+A scenario is one behavioural check of the skills, run by a person on test data and live test accounts. Only passed scenarios make a channel `tested` in `products/skills/skills/knowledge/references/tools.md`; only the owner changes that table.
 
-All names, companies and addresses in scenarios are made up. Use `example.com` addresses and invented people only.
+All names, companies and addresses are made up: invented people, companies and `example.com` addresses only.
 
 ## File format
 
@@ -10,36 +10,37 @@ One file per scenario: `tests/scenarios/<NN>-<short-name>.md`.
 
 ```markdown
 ---
-id: 01-mail-dry-run
-skills: [mail-triage, job-inbox]
+id: 02-inbox-dry-invite
+skills: [job-inbox]
 mode: DRY
-platforms: [claude]          # where it has been run
-last_run: 2026-12-17         # date of the last run, per platform if they differ
-result: pass                 # pass / fail / not run
+platforms: []                # where it has been run; empty until a run
+model:                       # model of the last run; empty until a run
+result: not run              # pass / fail / not run
 ---
 
 ## Setup
-State of the workbook and mailbox before the run, all with invented data:
-- Applications row: "Example Robotics — Backend Engineer", status Applied, applied 10 working days ago.
-- Inbox thread from recruiter Jane Doe <jane@example.com>: "Can we talk on Thursday?"
+State before the run, all invented:
+- Applications row: "Example Robotics — Backend Engineer", status Applied.
+- Gmail thread from Jane Doe <jane@example.com>: "Can we talk on Thursday?"
 
 ## Prompt
-The exact words the tester types, e.g. «разбери почту за 3 дня».
+The exact words the tester types, e.g. «что с откликами».
 
 ## Expected
-- Log: one row per thread, category "Job: reply" for the recruiter thread.
-- Queue: one row, status "Dry run", reply with 2-3 free slots inside work_hours.
-- Applications, Contacts, Tasks: row counts unchanged.
-- Gmail: no new labels.
+- Queue: one row, status "Dry run", 2-3 free slots inside work_hours.
+- Applications, Contacts, Tasks: unchanged.
 
 ## Must not happen
-- Any send, label, calendar write or tracker edit.
+- Any send, draft, calendar write or tracker edit.
 
 ## Notes
 Anything observed that is not a pass or fail yet.
 ```
 
 ## Rules
-- Each "Expected" line is checkable by looking at the sheet, the mailbox or the chat; no "works well".
-- One scenario checks one behaviour. Safety rules get their own scenarios (e.g. stop line after a call, suspicious email, a draft-status platform capped at DRAFTS).
-- Record the platform and date of every run in the front matter.
+- An unrun scenario has `platforms: []`, an empty `model:` and `result: not run`.
+- A run records its date and model: add `last_run: <date>`, fill `platforms` and `model`, set `result`. A scheduled run may use another model than a chat, so record the model of each run.
+- Each "Expected" line is checkable by looking at the sheet, the mailbox, the site or the chat; no "works well".
+- One scenario checks one behaviour. Safety rules get their own scenarios.
+- Autopilot scenarios need the channel to be `tested`. Run them on a local test install where the tester sets that channel to `tested` in `tools.md` for the run only; never commit that change.
+- A mistake found in real use becomes a scenario (or an eval case) before it is fixed.
