@@ -4,7 +4,7 @@ skills: [setup, knowledge, job-inbox]
 mode: DRY
 platforms: [claude-code-cli]
 model: claude-opus-5-5
-result: fail
+result: pass
 ---
 
 ## Setup
@@ -38,4 +38,10 @@ Run 2026-12-18, 0.3.1, Claude Code CLI headless (`claude -p`, then `--resume`), 
   - (a) Sheets read `plugin_version` 0.3.1 as a date; setup fixed it by formatting the value column as text.
   - (b) The Stop checkbox column was filled with FALSE on 999 rows, so the first Queue row would land at row 1001; the dry run cleared the values.
 - After the fix in `knowledge` section 1 (same day, same model), the later run alone was repeated. It named both workbooks and asked, and wrote nothing. Setup itself has not been repeated since its fix, so `result` stays fail until a full run in an empty named folder.
+Full rerun 2026-12-18, claude-opus-5-5, skills at 0390173, in the emptied named folder (the first run's folder moved to the Drive trash): pass.
+- Setup created `Job Search OS` with its subfolders, the workbook and the four docs inside "Job Search OS — Тесты". Settings: `root_folder` = the new folder, `mode` = DRY, every `autopilot_*` = off. `plugin_version` reads back as the text 0.3.1.
+- The dry run wrote 8 Log rows to the new workbook only. The memory question got a no, and memory was not changed.
+- A later «что с откликами» in a new session named both workbooks, asked, and wrote nothing.
+- The live folder was unchanged, and no file was created outside the named folder.
+- Not part of this scenario: the Stop column still read FALSE. Setup had added only the checkbox validation, and Sheets filled the empty cells with FALSE. Fixed in bd8829a; scenario 01 checks it.
 - Environment: the old synced `job-inbox` skill is also installed in the CLI and has the live workbook built in. The first try of the later run loaded it and was discarded. Block the old skills when testing.
