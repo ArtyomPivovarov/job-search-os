@@ -11,6 +11,10 @@ Semantic versioning, per product. A behaviour change bumps the version.
 - Re-running `setup` writes `plugin_version` from its default in `settings.md` instead of a fixed number; the migration names the keys it added and renamed.
 - `scripts/validate` checks that the `plugin_version` default in `settings.md` equals the `plugin.json` version.
 
+### Fixed
+- `knowledge` Drive search runs both queries and keeps every result, so a workbook whose title lacks "Job Search OS" is still found; several → ask, never pick one. Found by the live run of scenario 26.
+- `setup` builds the Stop checkbox as validation only, with no FALSE values, so the first Queue row lands in row 2; Settings values are plain text, so `plugin_version` is not read as a date. Scenario 01.
+
 ## 0.3.0 — 2026-12-18
 
 A small Claude-only plugin: fewer instructions per run, every channel `draft` until its scenarios pass. Spec: `docs/v0.3/SPEC.md`.
