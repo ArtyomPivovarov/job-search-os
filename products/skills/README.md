@@ -2,13 +2,13 @@
 
 [Русская версия](README.ru.md)
 
-A Claude plugin that runs a job search as a system: it never loses a reply, gets you to a booked call fast, and finds and applies to jobs with your ok. Version 0.3.0.
+A Claude plugin that runs a job search as a system: it never loses a reply, gets you to a booked call fast, and finds and applies to jobs with your ok. Version 0.3.1.
 
 ## The four skills
 
 | Skill | What it does |
 |---|---|
-| `setup` | Creates your Drive folder, spreadsheet and four knowledge docs from a short interview; starts in dry-run mode; re-run it after an update |
+| `setup` | Creates your Drive folder, spreadsheet and four knowledge docs from a short interview, in My Drive or in a folder you name («настрой Job Search OS в папке …»); starts in dry-run mode; re-run it after an update |
 | `knowledge` | Reads your settings and docs, applies the mode; edits your facts, targets and voice when you ask |
 | `job-inbox` | Checks replies on Gmail, hh.ru, YC, LinkedIn and Telegram Web, updates the tracker and your task list, drafts replies and follow-ups; on autopilot books calls |
 | `job-search` | Finds jobs (LinkedIn, hh.ru, YC, job-alert emails, Apollo, Telegram channels), drops duplicates, looks for warm contacts, prepares the note and answers, applies after your ok |

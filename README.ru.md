@@ -8,7 +8,7 @@
 
 | Продукт | Что это | Статус |
 |---|---|---|
-| [Навыки](products/skills/README.ru.md) | Плагин для Claude: проверяет ответы в Gmail, hh.ru, YC, LinkedIn и Telegram Web, готовит ответы и follow-up, назначает звонки, ищет вакансии и откликается с вашего «ок», ведёт один список задач. Режимы DRY → DRAFTS → AUTOPILOT, по умолчанию DRY | 0.3.0, только Claude. Каждый канал в статусе draft, пока не пройдены его сценарии |
+| [Навыки](products/skills/README.ru.md) | Плагин для Claude: проверяет ответы в Gmail, hh.ru, YC, LinkedIn и Telegram Web, готовит ответы и follow-up, назначает звонки, ищет вакансии и откликается с вашего «ок», ведёт один список задач. Режимы DRY → DRAFTS → AUTOPILOT, по умолчанию DRY | 0.3.1, только Claude. Каждый канал в статусе draft, пока не пройдены его сценарии |
 
 Установка в Claude Code:
 ```bash

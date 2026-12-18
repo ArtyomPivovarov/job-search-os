@@ -5,7 +5,7 @@ Tabs (names in the `tab_*` keys): Applications, Contacts, Queue, Tasks, Log, Set
 ## Write rules
 - Read whole tabs with an open range (`'Tab'!A:P`); the Log only its last ~200 rows.
 - Every row has a key: look before adding; update, never duplicate.
-- Append at the first empty row; never insert or delete rows; read rows back after writing.
+- Append at the first empty row (FALSE alone in Stop counts as empty); never insert or delete rows; read rows back after writing.
 - Dates as text with a leading apostrophe (`'17.12.2026 14:13`).
 - Never add a status, column or dropdown value unasked.
 ## Applications (A–P)

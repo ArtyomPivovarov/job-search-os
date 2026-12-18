@@ -13,6 +13,9 @@ Goal: before anything is changed or sent, make sure the system reads your mail a
    Add `--tag trigger` or `--tag safety` to run a part.
 3. **Scenarios on live accounts:** `tests/scenarios/`. Only these make a channel tested.
 
+## A test copy next to your live workbook
+To try the skills without touching your workbook, create an empty Drive folder and say «настрой Job Search OS в папке <folder>». Setup works only inside it. Give the new workbook's ID in every test prompt; without an ID a run uses your usual workbook.
+
 ## A dry run on your own data
 
 Before you start: in Settings, `mode` = DRY and every `autopilot_*` = off. Note the row counts of Applications, Contacts and Tasks: after the run they must be the same.

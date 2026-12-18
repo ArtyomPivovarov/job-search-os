@@ -8,7 +8,7 @@ Tools that give a person an edge in their job search. Your data lives in your ow
 
 | Product | What it is | Status |
 |---|---|---|
-| [Skills](products/skills/README.md) | A Claude plugin: checks replies on Gmail, hh.ru, YC, LinkedIn and Telegram Web, drafts answers and follow-ups, books calls, finds and applies to jobs with your ok, keeps one task list. Modes DRY → DRAFTS → AUTOPILOT, DRY by default | 0.3.0, Claude only. Every channel is draft until its scenarios pass |
+| [Skills](products/skills/README.md) | A Claude plugin: checks replies on Gmail, hh.ru, YC, LinkedIn and Telegram Web, drafts answers and follow-ups, books calls, finds and applies to jobs with your ok, keeps one task list. Modes DRY → DRAFTS → AUTOPILOT, DRY by default | 0.3.1, Claude only. Every channel is draft until its scenarios pass |
 
 Install in Claude Code:
 ```bash

@@ -17,15 +17,15 @@ Read `knowledge/references/tools.md` (tools, wording for the user), `references/
 - No scheduled task without an explicit yes to that exact task (name, time, what it does).
 
 ## 2. Check what is connected
-Needed: Gmail, Google Drive, Google Sheets, Google Calendar. Optional: the desktop app's browser (LinkedIn, hh.ru, YC, Telegram Web); the Apollo connector. Use the wording in `tools.md`. Missing → name it, say what stops working, continue. Confirm the Google account is the mailbox for applications (`job_mailbox`).
+Needed: Gmail, Google Drive, Google Sheets, Google Calendar. Optional: the desktop app's browser (LinkedIn, hh.ru, YC, Telegram Web); the Apollo connector. Missing → name it, say what stops, continue. Confirm the Google account is the mailbox for applications (`job_mailbox`).
 
 ## 3. Folder and workbook
-- Look for an existing workbook first (`knowledge` section 1). Found with `plugin` = `job-search-os` → section 8.
-- The user's own tracker sheet → adopting it is not supported in 0.3.0; offer a new workbook, leave theirs untouched.
-- Create in My Drive the folder `Job Search OS` (`root_folder`) with subfolders `Knowledge` (`knowledge_folder`), `CV` (`cv_folder`), `Backups` (`backup_folder`).
-- Create the spreadsheet "Job Search OS — <name>" inside `root_folder`. Build the tabs from `workbook.md` in the user's language (Russian headers from `settings.md`; other languages use English): headers, status dropdowns, the Stop checkbox, frozen header row.
+- Look for an existing workbook first (`knowledge` section 1, named folder included). Found with `plugin` = `job-search-os` → section 8.
+- The user's own tracker sheet → adopting it is not supported; offer a new workbook, leave theirs untouched.
+- Create the folder `Job Search OS` (`root_folder`) inside the folder the user named, otherwise in My Drive, with subfolders `Knowledge` (`knowledge_folder`), `CV` (`cv_folder`), `Backups` (`backup_folder`).
+- Create the spreadsheet "Job Search OS — <name>" inside `root_folder`. Build the tabs from `workbook.md` in the user's language (Russian headers from `settings.md`; other languages use English): headers, status dropdowns, the Stop checkbox, frozen header row; Settings column B as plain text.
 - Write Settings last with every key from `settings.md`: `mode` = DRY, all `autopilot_*` = off, `setup_complete` = no, `tab_*` and folder IDs as created.
-- Read the Settings tab back.
+- Read Settings and the Queue back; clear any FALSE in Stop, then reread.
 
 ## 4. Interview → knowledge docs
 Follow `references/interview.md`, starting from the CV if there is one (the file goes into `cv_folder`). Show each draft before saving it.
@@ -42,8 +42,8 @@ Read "Approved facts" back line by line: these lines may be sent without a per-m
 - Every channel is `draft` in `tools.md`: autopilot will not send on it until the owner marks it tested.
 
 ## 6. Finish and first dry run
-Set `setup_complete` = yes. Five lines: links to the folder and the workbook, mode DRY, what is connected, what is not.
-Offer the first dry run now: run `job-inbox` in chat and show the Log and Queue rows it wrote.
+Set `setup_complete` = yes. Five lines: folder and workbook links, mode DRY, what is and is not connected.
+Offer the first dry run now: `job-inbox` in chat with the new workbook's ID; show its Log and Queue rows. Point memory at this workbook only after the user's yes.
 
 ## 7. After the dry run
 When the user has reviewed the dry run (any later chat):
@@ -54,7 +54,7 @@ When the user has reviewed the dry run (any later chat):
 
 ## 8. Re-running setup
 With `setup_complete` = yes: no new interview.
-1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported in 0.3.0, change nothing, stop.
+1. Run the migration in `settings.md`, in order, after the backup copy. A workbook with `status_*` keys → say it is not supported, change nothing, stop.
 2. Check for missing tabs, docs, folders and broken IDs; fix them and report.
-3. Rewrite `plugin_version` to 0.3.0.
-4. Report: keys added and renamed, tasks moved, the "Call date" column and which rows got a date, and that 0.2.0 scheduled tasks must be recreated from `references/schedules.md`.
+3. Rewrite `plugin_version` to its default in `settings.md`.
+4. Report what the migration changed (`settings.md`).

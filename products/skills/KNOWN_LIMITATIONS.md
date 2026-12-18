@@ -1,4 +1,4 @@
-# Known limitations (0.3.0)
+# Known limitations (0.3.1)
 
 What has not been verified yet, and what you will notice if it fails. The skills are written to hold either way: when a step cannot be done, it is skipped, logged and reported, and nothing is sent in its place.
 

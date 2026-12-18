@@ -2,6 +2,19 @@
 
 Semantic versioning, per product. A behaviour change bumps the version.
 
+## 0.3.1 — 2026-12-18
+
+### Changed
+- `setup` works inside a Drive folder the user names («настрой Job Search OS в папке …»): it looks for an existing workbook and creates the `Job Search OS` folder only there; without a named folder, it searches all of Drive and creates in My Drive as before. Scenario 26.
+- `knowledge` finding the workbook: a named folder limits the search and skips memory; a folder that is not found or matches several → ask, create nothing (scenario 27); several workbooks → name each and ask.
+- The first dry run after setup uses the new workbook's ID; memory points at it only after the user's yes.
+- Re-running `setup` writes `plugin_version` from its default in `settings.md` instead of a fixed number; the migration names the keys it added and renamed.
+- `scripts/validate` checks that the `plugin_version` default in `settings.md` equals the `plugin.json` version.
+
+### Fixed
+- `knowledge` Drive search runs both queries and keeps every result, so a workbook whose title lacks "Job Search OS" is still found; several → ask, never pick one. Found by the live run of scenario 26.
+- `setup` reads the Queue back after building it and clears the FALSE values Sheets puts in new Stop checkboxes, and the write rules count a row with only FALSE in Stop as empty, so the first Queue row lands in row 2; Settings values are plain text, so `plugin_version` is not read as a date. Scenario 01.
+
 ## 0.3.0 — 2026-12-18
 
 A small Claude-only plugin: fewer instructions per run, every channel `draft` until its scenarios pass. Spec: `docs/v0.3/SPEC.md`.
