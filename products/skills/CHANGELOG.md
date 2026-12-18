@@ -13,7 +13,7 @@ Semantic versioning, per product. A behaviour change bumps the version.
 
 ### Fixed
 - `knowledge` Drive search runs both queries and keeps every result, so a workbook whose title lacks "Job Search OS" is still found; several → ask, never pick one. Found by the live run of scenario 26.
-- `setup` builds the Stop checkbox as validation only, with no FALSE values, so the first Queue row lands in row 2; Settings values are plain text, so `plugin_version` is not read as a date. Scenario 01.
+- `setup` clears the Stop column after adding its checkboxes (Sheets fills them with FALSE), and the write rules count a row with only FALSE in Stop as empty, so the first Queue row lands in row 2; Settings values are plain text, so `plugin_version` is not read as a date. Scenario 01.
 
 ## 0.3.0 — 2026-12-18
 
