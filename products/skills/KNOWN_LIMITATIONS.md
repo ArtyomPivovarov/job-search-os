@@ -29,6 +29,12 @@ Facts about sites that can change. Each run that uses one checks it and tells yo
 | `skills/job-inbox/references/yc.md` | The "Applied" marker and closed-job look on a job page | Statuses of YC applications are not updated to Closed |
 | `skills/job-inbox/references/linkedin.md` | The applied-jobs URL and its status lines | "Viewed" and "Closed" statuses from LinkedIn are not picked up |
 | `skills/job-inbox/references/telegram.md` | Opening a chat by `#@<handle>` in the URL | The run falls back to the search box; slower, same result |
+| `skills/job-search/references/linkedin.md` | Job search URL parameters (`f_WT`, `f_TPR`, `geoId`) | The search shows unfiltered jobs; the run asks you to set filters on the page and reuses that URL |
+| `skills/job-search/references/linkedin.md` | Job descriptions missing on `/jobs/view/<id>` pages | Descriptions are read from the search pane instead; slower, same result |
+| `skills/job-search/references/linkedin.md` | Length and monthly count of invite notes on free accounts | An invite goes without a note, and the run says so |
+| `skills/job-search/references/yc.md` | Company list URL filters | The list ignores some filters; more off-target jobs are read and dropped |
+| `skills/job-search/references/yc.md` | The job-link selector on the company list | The run finds no jobs on the list and says so |
+| `skills/job-search/references/yc.md` | The Apply dialog (heading, 50-character box, Send) | Nothing is sent; the run stops before applying and adds a task to apply by hand |
 | `skills/job-search/references/hh.md` | hh.ru search URL parameters | The first search asks you to set filters on the page and save the working URL |
 | `skills/job-search/references/email.md` | Sender addresses of job-alert emails | Some alert emails are missed by the search; fewer jobs from email |
 | `skills/job-search/references/email.md` | Attaching a file to a Gmail draft | As in the table above: you attach the CV yourself |

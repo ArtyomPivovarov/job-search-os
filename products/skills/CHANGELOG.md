@@ -25,6 +25,7 @@ A small Claude-only plugin: fewer instructions per run, every channel `draft` un
 - Applications column "Call date" («Дата звонка»): once filled, or once the status is Call or Interview, nothing more is sent automatically to that company; a queued message is re-checked against this stop line, the daily limit and its slots when it is due, and expires 48 hours after its send-after time.
 - Gmail collection from a checkpoint (the last `job-inbox` "run finished" row of the same run type; every run, chat included, writes one); the Log holds actions only.
 - Daily limits count submits and queued messages as well as sends (rule in `workbook.md`).
+- The health-check line counts working days and appears only once a device run has finished at least once; Telegram job-channel replies follow their own rules in `telegram-channels.md`.
 - Re-running setup moves open tasks from a 0.2.0 `tasks_spreadsheet_id` into the workbook's Tasks tab.
 - Per-channel references for `job-inbox` (`gmail`, `hh`, `yc`, `linkedin`, `telegram`); search sources `email` and `apollo` for `job-search`.
 - `setup/references/settings.md` (every key with its default, migration); task rules in `workbook.md`.

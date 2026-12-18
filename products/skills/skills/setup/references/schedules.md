@@ -39,7 +39,7 @@ End with one short message as the skill describes. If nothing is new, post nothi
 ```
 
 ## Health check
-Every scheduled run ends with a "run finished" Log row. The mail run adds the health-check line from `tools.md` when the channels task exists and its last "run finished" row is older than 2 days (`job-inbox` section 9).
+The mail run warns when the channels run stops finishing; the condition lives in `job-inbox` section 9, the wording in `tools.md`.
 
 ## After an update
 Tasks made under 0.2.0 name skills that no longer exist. Delete them with the user's ok and create these two again.
