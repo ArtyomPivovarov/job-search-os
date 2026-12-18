@@ -31,9 +31,6 @@ jobs:
           REQUIRE_CLAUDE: "1"
         run: python3 scripts/validate
 
-      - name: Check skills are platform-neutral
-        run: python3 scripts/check-neutral
-
       - name: PII scan (patterns only; the denylist stays local)
         run: |
           python3 scripts/pii-scan

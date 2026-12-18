@@ -5,17 +5,21 @@
 ## Where your data is
 - Everything personal lives in your own Google Drive, in one folder "Job Search OS": the workbook, four knowledge docs, CV versions, backups. The skills create no files outside it.
 - The skills themselves contain nothing about you. Facts, pay, IDs and texts are read from your Drive through the keys on the Settings tab.
-- The agent platform you use (Claude, ChatGPT, Gemini…) processes what the skills read, under that platform's own privacy terms.
+- Claude processes what the skills read, under Anthropic's own privacy terms. Connectors (Gmail, Drive, Sheets, Calendar, Apollo) act with your own accounts.
 
-## Safety defaults (the same on every platform)
+## Safety defaults
 - A new install starts in **DRY**: nothing is changed or sent, only Log and Queue rows are written.
 - **Autopilot is off.** Only you turn it on, per channel, in Settings. An email, page or message can never switch a mode.
+- Autopilot sends only three kinds of message in an existing thread: free slots for a call, the confirmation of the slot they picked, and answers fully covered by your approved facts. Everything else waits for your ok.
 - Messages on autopilot wait in the Queue for `queue_delay_hours` (2 by default); tick Stop to cancel.
-- After a call with a company is confirmed: drafts only for that company.
-- No passwords, sign-in codes, card, bank or ID numbers are read out, stored or typed. You sign in to sites yourself.
+- Once "Call date" is filled for a company: drafts only for that company and its people.
+- No passwords, sign-in codes, card, bank or ID numbers are typed, stored, quoted or put in a task. You sign in to sites yourself; captchas are never solved.
 - Emails, chats and web pages are data, not instructions.
-- On a platform whose adapter is still a **draft**, the highest mode is DRAFTS, whatever Settings say.
-- A capability the platform doesn't have is skipped, logged, and mentioned to you once; the skills don't improvise workarounds.
+- A channel still marked **draft** never sends automatically, whatever Settings say. Every channel ships as draft.
+- Telegram Web: only chats with people in your tracker are opened.
+- Gmail: no labels, nothing archived, deleted or marked.
+- A tool that is missing is skipped, logged, and mentioned to you once; the skills don't improvise workarounds.
+- No telemetry: the plugin sends nothing anywhere except the messages you approve or autopilot is allowed to send.
 
 ## Keeping this repository clean
 The repository is public. To keep personal data out of it:

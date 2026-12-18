@@ -4,9 +4,12 @@
 - `claude plugin validate --strict` for the marketplace and the plugin, if the
   `claude` CLI is installed (set REQUIRE_CLAUDE=1 to fail when it is not).
 - Own checks: marketplace sources exist and names match plugin.json; every
-  skills/* folder has a SKILL.md that follows the Agent Skills spec; the Codex
-  and Gemini CLI manifests and the Codex catalog are valid JSON with their
-  required fields; versions agree and CHANGELOG has an entry.
+  skills/* folder has a SKILL.md that follows the Agent Skills spec; versions
+  are semver and CHANGELOG has an entry.
+- 0.3.0 limits (SPEC section 4 and 13): word limits per file, the two run
+  budgets, required reference files per skill, SKILL.md under 500 lines, a
+  reference file over 100 lines starts with `## Contents`, and no `bin/`,
+  `hooks/`, `.mcp.json` or `userConfig` in the plugin.
 
 Usage: scripts/validate
 """
@@ -102,6 +105,80 @@ def check_skill(folder):
         warnings.append("%s/SKILL.md: %d words (project limit ~3000; move details to references/)" % (where, words))
 
 
+# Word limits per file under skills/ (SPEC section 4).
+WORD_LIMITS = {
+    "knowledge/SKILL.md": 600,
+    "knowledge/references/tools.md": 450,
+    "setup/SKILL.md": 900,
+    "setup/references/workbook.md": 650,
+    "setup/references/settings.md": 600,
+    "job-inbox/SKILL.md": 1500,
+    "job-inbox/references/gmail.md": 350,
+    "job-inbox/references/hh.md": 350,
+    "job-inbox/references/yc.md": 350,
+    "job-inbox/references/linkedin.md": 350,
+    "job-inbox/references/telegram.md": 350,
+    "job-search/SKILL.md": 1200,
+    "job-search/references/linkedin.md": 500,
+    "job-search/references/hh.md": 500,
+    "job-search/references/yc.md": 500,
+    "job-search/references/email.md": 500,
+    "job-search/references/apollo.md": 500,
+    "job-search/references/telegram-channels.md": 500,
+    "job-search/references/forms.md": 500,
+}
+REQUIRED = list(WORD_LIMITS) + [
+    "knowledge/templates/profile.md", "knowledge/templates/positioning.md",
+    "knowledge/templates/voice.md", "knowledge/templates/answers.md",
+    "setup/references/interview.md", "setup/references/schedules.md",
+]
+RUN_COMMON = ["knowledge/SKILL.md", "knowledge/references/tools.md",
+              "job-inbox/SKILL.md", "setup/references/workbook.md"]
+RUN_BUDGETS = {
+    "cloud Gmail run": (RUN_COMMON + ["job-inbox/references/gmail.md"], 3500),
+    "device run": (RUN_COMMON + ["job-inbox/references/%s.md" % c
+                                 for c in ("hh", "yc", "linkedin", "telegram")], 4500),
+}
+
+
+def word_count(path):
+    return len(path.read_text(encoding="utf-8").split())
+
+
+def check_limits(plugin_dir):
+    rel = plugin_dir.relative_to(ROOT)
+    sk = plugin_dir / "skills"
+    for p in REQUIRED:
+        if not (sk / p).is_file():
+            err("%s/skills/%s: required file missing" % (rel, p))
+    for p, limit in WORD_LIMITS.items():
+        f = sk / p
+        if f.is_file():
+            n = word_count(f)
+            if n > limit:
+                err("%s/skills/%s: %d words (limit %d)" % (rel, p, n, limit))
+    for name, (files, limit) in RUN_BUDGETS.items():
+        total = sum(word_count(sk / p) for p in files if (sk / p).is_file())
+        if total > limit:
+            err("%s: %s loads %d words (limit %d)" % (rel, name, total, limit))
+    for f in sorted(sk.rglob("*.md")) if sk.is_dir() else []:
+        lines = f.read_text(encoding="utf-8").splitlines()
+        where = f.relative_to(ROOT)
+        if f.name == "SKILL.md" and len(lines) >= 500:
+            err("%s: %d lines (must be under 500)" % (where, len(lines)))
+        if f.name != "SKILL.md" and len(lines) > 100 and "## Contents" not in lines:
+            err("%s: over 100 lines without a '## Contents' list" % where)
+    for banned in ("bin", "hooks", ".mcp.json"):
+        if (plugin_dir / banned).exists():
+            err("%s/%s: not allowed in the plugin" % (rel, banned))
+    pj = plugin_dir / ".claude-plugin" / "plugin.json"
+    try:
+        if "userConfig" in json.loads(pj.read_text(encoding="utf-8")):
+            err("%s: userConfig is not allowed" % pj.relative_to(ROOT))
+    except (OSError, ValueError):
+        pass
+
+
 def run_claude_validate(paths):
     if not shutil.which("claude"):
         msg = "claude CLI not found: skipped `claude plugin validate`"
@@ -155,51 +232,15 @@ def main():
             err("%s/skills: no skills" % rel)
         for f in folders:
             check_skill(f)
+        check_limits(d)
 
-        # Codex manifest.
-        cx = load_json(d / ".codex-plugin" / "plugin.json")
-        if cx:
-            where = "%s/.codex-plugin/plugin.json" % rel
-            need(cx, ["name", "version", "description"], where)
-            if cx.get("name") and not NAME_RX.match(cx["name"]):
-                err("%s: name must be kebab-case" % where)
-            sp = cx.get("skills")
-            if sp and not (d / sp).is_dir():
-                err("%s: skills path %s does not exist" % (where, sp))
-            versions["codex plugin.json"] = cx.get("version")
-
-        # Gemini CLI manifest.
-        gx = load_json(d / "gemini-extension.json")
-        if gx:
-            where = "%s/gemini-extension.json" % rel
-            need(gx, ["name", "version"], where)
-            if gx.get("name") and not NAME_RX.match(gx["name"]):
-                err("%s: name should be lowercase with dashes" % where)
-            versions["gemini-extension.json"] = gx.get("version")
-
-        names = {x.get("name") for x in (cx, gx) if x}
         pj = json.loads((d / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        if names - {pj.get("name")}:
-            err("%s: manifest names differ: %s vs %s" % (rel, sorted(names), pj.get("name")))
 
         # CHANGELOG.
         v = pj.get("version")
         cl = d / "CHANGELOG.md"
         if not cl.is_file() or not re.search(r"^## %s\b" % re.escape(v or "?"), cl.read_text(encoding="utf-8"), re.M):
             err("%s/CHANGELOG.md: no '## %s' entry" % (rel, v))
-
-    # Codex catalog.
-    cat = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
-    if cat:
-        need(cat, ["name", "plugins"], ".agents/plugins/marketplace.json")
-        for i, entry in enumerate(cat.get("plugins") or []):
-            where = ".agents/plugins/marketplace.json plugins[%d]" % i
-            need(entry, ["name", "source.source", "policy.installation", "policy.authentication", "category"], where)
-            src = entry.get("source") or {}
-            if src.get("source") == "local":
-                p = src.get("path", "")
-                if not p.startswith("./") or ".." in p.split("/") or not (ROOT / p).is_dir():
-                    err("%s: local path %s must start with ./ and exist" % (where, p))
 
     # Versions.
     for k, v in versions.items():

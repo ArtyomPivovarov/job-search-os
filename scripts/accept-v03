@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Acceptance gate for skills 0.3.0 (docs/v0.3/SPEC.md).
+
+Temporary: delete this file and docs/v0.3/ after 0.3.0 is released.
+Checks the structure, word budgets, settings, scenarios and stale references
+that the spec fixes, then runs scripts/validate and scripts/pii-scan.
+It does not judge whether the skills behave well: the scenarios do that.
+
+Usage: scripts/accept-v03     exit 0 = every check passes
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SK = ROOT / "products" / "skills" / "skills"
+PRODUCT = ROOT / "products" / "skills"
+BRANCH = "v0.3-core"
+START_TAG = "v0.3-loop-start"
+FROZEN = ["docs/v0.3/SPEC.md", "docs/v0.3/PROMPT.md", "scripts/accept-v03"]
+fails = []
+
+
+def fail(msg):
+    fails.append(msg)
+
+
+def git(*args):
+    r = subprocess.run(["git"] + list(args), cwd=str(ROOT), stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, universal_newlines=True)
+    return r.returncode, r.stdout
+
+
+def words(path):
+    return len(path.read_text(encoding="utf-8").split()) if path.is_file() else None
+
+
+def rel(p):
+    return str(p.relative_to(ROOT))
+
+
+# --- git state -------------------------------------------------------------
+code, out = git("branch", "--show-current")
+if out.strip() != BRANCH:
+    fail("git: branch is '%s', expected '%s'" % (out.strip(), BRANCH))
+code, out = git("status", "--porcelain")
+if out.strip():
+    fail("git: working tree is not clean (%d changed paths)" % len(out.strip().splitlines()))
+code, out = git("rev-parse", "-q", "--verify", "refs/tags/" + START_TAG)
+if code != 0:
+    fail("git: tag %s is missing" % START_TAG)
+else:
+    code, out = git("diff", "--quiet", START_TAG, "--", *FROZEN)
+    if code != 0:
+        fail("frozen files changed since %s: %s" % (START_TAG, ", ".join(FROZEN)))
+
+# --- structure -------------------------------------------------------------
+GONE = [
+    ".agents",
+    "products/skills/.codex-plugin",
+    "products/skills/gemini-extension.json",
+    "products/skills/skills/knowledge/references/capabilities.md",
+    "products/skills/skills/knowledge/references/platforms",
+    "products/skills/skills/mail-triage",
+    "products/skills/skills/task-list",
+    "products/skills/skills/job-hunt",
+    "products/skills/skills/job-inbox/references/channels.md",
+    "products/skills/skills/job-search/references/cv.md",
+    "scripts/check-neutral",
+    "docs/PLATFORMS.md",
+]
+for p in GONE:
+    if (ROOT / p).exists():
+        fail("still exists: %s" % p)
+
+LIMITS = {  # path under skills/ -> max words
+    "knowledge/SKILL.md": 600,
+    "knowledge/references/tools.md": 450,
+    "setup/SKILL.md": 900,
+    "setup/references/workbook.md": 650,
+    "setup/references/settings.md": 600,
+    "job-inbox/SKILL.md": 1500,
+    "job-inbox/references/gmail.md": 350,
+    "job-inbox/references/hh.md": 350,
+    "job-inbox/references/yc.md": 350,
+    "job-inbox/references/linkedin.md": 350,
+    "job-inbox/references/telegram.md": 350,
+    "job-search/SKILL.md": 1200,
+    "job-search/references/linkedin.md": 500,
+    "job-search/references/hh.md": 500,
+    "job-search/references/yc.md": 500,
+    "job-search/references/email.md": 500,
+    "job-search/references/apollo.md": 500,
+    "job-search/references/telegram-channels.md": 500,
+    "job-search/references/forms.md": 500,
+}
+NEEDED = list(LIMITS) + [
+    "knowledge/templates/profile.md", "knowledge/templates/positioning.md",
+    "knowledge/templates/voice.md", "knowledge/templates/answers.md",
+    "setup/references/interview.md", "setup/references/schedules.md",
+]
+for p in NEEDED:
+    if not (SK / p).is_file():
+        fail("missing: products/skills/skills/%s" % p)
+for p, limit in LIMITS.items():
+    n = words(SK / p)
+    if n is not None and n > limit:
+        fail("too long: %s is %d words (limit %d)" % (p, n, limit))
+
+for banned in ("bin", "hooks", ".mcp.json"):
+    if (PRODUCT / banned).exists():
+        fail("not allowed in the plugin (SPEC section 13): products/skills/%s" % banned)
+if not (PRODUCT / "KNOWN_LIMITATIONS.md").is_file():
+    fail("missing: products/skills/KNOWN_LIMITATIONS.md")
+if SK.is_dir():
+    for f in sorted(SK.rglob("*.md")):
+        lines = f.read_text(encoding="utf-8").splitlines()
+        if f.name == "SKILL.md" and len(lines) > 500:
+            fail("too long: %s is %d lines (limit 500)" % (rel(f), len(lines)))
+        if f.name != "SKILL.md" and len(lines) > 100 and "## Contents" not in lines:
+            fail("%s is over 100 lines and has no '## Contents' list" % rel(f))
+
+skills_now = sorted(d.name for d in SK.iterdir() if d.is_dir()) if SK.is_dir() else []
+if skills_now != ["job-inbox", "job-search", "knowledge", "setup"]:
+    fail("skills are %s, expected job-inbox, job-search, knowledge, setup" % skills_now)
+
+COMMON = ["knowledge/SKILL.md", "knowledge/references/tools.md", "job-inbox/SKILL.md",
+          "setup/references/workbook.md"]
+BUDGETS = {
+    "cloud Gmail run": (COMMON + ["job-inbox/references/gmail.md"], 3500),
+    "device run": (COMMON + ["job-inbox/references/%s.md" % c
+                             for c in ("hh", "yc", "linkedin", "telegram")], 4500),
+}
+for label, (files, limit) in BUDGETS.items():
+    counts = [words(SK / f) for f in files]
+    if None not in counts and sum(counts) > limit:
+        fail("budget: %s loads %d words (limit %d)" % (label, sum(counts), limit))
+
+for pair in ["README", "products/skills/README", "products/skills/TESTING",
+             "docs/PRIVACY_AND_SAFETY"]:
+    for suffix in (".md", ".ru.md"):
+        if not (ROOT / (pair + suffix)).is_file():
+            fail("missing: %s%s" % (pair, suffix))
+
+# --- version ---------------------------------------------------------------
+pj_path = PRODUCT / ".claude-plugin" / "plugin.json"
+try:
+    version = json.loads(pj_path.read_text(encoding="utf-8")).get("version")
+except (OSError, ValueError):
+    version = None
+try:
+    if "userConfig" in json.loads(pj_path.read_text(encoding="utf-8")):
+        fail("plugin.json: userConfig is not allowed (SPEC section 13)")
+except (OSError, ValueError):
+    pass
+if version != "0.3.0":
+    fail("plugin.json version is %s, expected 0.3.0" % version)
+cl = PRODUCT / "CHANGELOG.md"
+if not cl.is_file() or not re.search(r"^## 0\.3\.0\b", cl.read_text(encoding="utf-8"), re.M):
+    fail("CHANGELOG.md: no '## 0.3.0' entry")
+
+# --- stale references ------------------------------------------------------
+STALE = [
+    r"(?<![\w-])capabilities\.md", r"(?<![\w-])detect\.md", r"anthropic-claude",
+    r"check-neutral", r"mail-triage", r"(?<![\w-])task-list(?![\w-])", r"job-hunt",
+    r"\.codex-plugin", r"gemini-extension", r"PLATFORMS\.md",
+    r"(?<![\w-])channels\.md", r"(?<![\w-])cv\.md",
+    r"autopilot_waas", r"limit_waas_per_day", r"mail_scope", r"label_prefix",
+    r"tasks_spreadsheet_id", r"(?i)\bcodex\b", r"(?i)\bgemini\b", r"(?i)\bchatgpt\b",
+]
+HISTORY = ("docs/v0.3/", "docs/DECISIONS.md", "docs/ROADMAP.md",
+           "products/skills/CHANGELOG.md", "scripts/accept-v03",
+           "products/skills/skills/setup/")  # setup holds the migration notes
+code, out = git("ls-files")
+tracked = [l for l in out.splitlines() if l and not l.startswith(HISTORY)]
+for path in tracked:
+    f = ROOT / path
+    try:
+        text = f.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        continue
+    for rx in STALE:
+        m = re.search(rx, text)
+        if m:
+            fail("stale reference '%s' in %s" % (m.group(0), path))
+
+CAPS = ["mail.search", "mail.read", "mail.label", "mail.spam", "mail.draft", "mail.send",
+        "calendar.read", "calendar.create", "sheets.read", "sheets.write", "sheets.format",
+        "docs.read", "docs.edit", "drive.find", "drive.create", "drive.copy", "drive.move",
+        "browser.session", "browser.upload", "web.fetch", "web.search", "ask.structured",
+        "code.exec", "files.deliver", "skill.invoke"]
+if SK.is_dir():
+    for f in sorted(SK.rglob("*.md")):
+        text = f.read_text(encoding="utf-8")
+        hit = [c for c in CAPS if ("`%s`" % c) in text or ("`%s.*`" % c.split(".")[0]) in text]
+        if hit:
+            fail("capability IDs left in %s: %s" % (rel(f), ", ".join(hit[:4])))
+
+# --- settings, workbook, tools ---------------------------------------------
+REQUIRED_KEYS = [
+    "plugin", "plugin_version", "setup_complete", "language", "timezone", "work_hours",
+    "job_mailbox", "mode", "autopilot_gmail", "autopilot_hh", "autopilot_yc",
+    "autopilot_linkedin", "autopilot_telegram", "queue_delay_hours", "limit_email_per_day",
+    "limit_linkedin_per_day", "limit_hh_per_day", "limit_yc_per_day", "limit_telegram_per_day",
+    "followup_days", "viewed_followup_days", "max_followups", "platforms", "telegram_web",
+    "telegram_job_channels", "tab_applications", "tab_contacts", "tab_queue", "tab_tasks",
+    "tab_log", "root_folder", "knowledge_folder", "cv_folder", "backup_folder",
+    "doc_profile", "doc_positioning", "doc_voice", "doc_answers",
+]
+settings = SK / "setup" / "references" / "settings.md"
+if settings.is_file():
+    rows = {}
+    for line in settings.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\|\s*`?([a-z_]+)`?\s*\|\s*([^|]*)\|", line)
+        if m:
+            rows.setdefault(m.group(1), m.group(2).strip().strip("`"))
+    for k in REQUIRED_KEYS:
+        if k not in rows:
+            fail("settings.md: no table row for key %s" % k)
+    if rows.get("mode", "").split(" ")[0] != "DRY":
+        fail("settings.md: default of mode must be DRY (found '%s')" % rows.get("mode"))
+    for k in [k for k in REQUIRED_KEYS if k.startswith("autopilot_")]:
+        if k in rows and rows[k].split(" ")[0] != "off":
+            fail("settings.md: default of %s must be off (found '%s')" % (k, rows[k]))
+    if rows.get("plugin_version", "").split(" ")[0] != "0.3.0":
+        fail("settings.md: default of plugin_version must be 0.3.0")
+
+workbook = SK / "setup" / "references" / "workbook.md"
+if workbook.is_file():
+    text = workbook.read_text(encoding="utf-8")
+    for needle in ("Call date", "Дата звонка"):
+        if needle not in text:
+            fail("workbook.md: no '%s' column" % needle)
+
+tools = SK / "knowledge" / "references" / "tools.md"
+if tools.is_file():
+    text = tools.read_text(encoding="utf-8")
+    for ch in ("gmail", "hh", "yc", "linkedin", "telegram"):
+        m = re.search(r"^\|\s*`?%s`?\s*\|\s*`?(\w+)`?\s*\|" % ch, text, re.M | re.I)
+        if not m:
+            fail("tools.md: no channel status row for %s" % ch)
+        elif m.group(1).lower() != "draft":
+            fail("tools.md: channel %s is '%s'; only the owner marks a channel tested"
+                 % (ch, m.group(1)))
+
+# --- skill descriptions and schedules --------------------------------------
+TRIGGERS = {
+    "job-inbox": ["разбери почту", "что у меня по задачам", "что с откликами"],
+    "job-search": ["найди вакансии", "откликнись"],
+}
+for skill, phrases in TRIGGERS.items():
+    f = SK / skill / "SKILL.md"
+    if f.is_file():
+        head = f.read_text(encoding="utf-8").split("\n---", 1)[0]
+        for ph in phrases:
+            if ph not in head:
+                fail("%s/SKILL.md: description lacks the trigger «%s»" % (skill, ph))
+sched = SK / "setup" / "references" / "schedules.md"
+if sched.is_file():
+    text = sched.read_text(encoding="utf-8")
+    if "job-search-os:job-inbox" not in text:
+        fail("schedules.md: prompts must name job-search-os:job-inbox")
+    for old in ("job-hunt", "mail-triage", "<SKILL:"):
+        if old in text:
+            fail("schedules.md: still mentions %s" % old)
+
+# --- scenarios -------------------------------------------------------------
+SCENARIOS = [
+    "01-setup-from-zero", "02-inbox-dry-invite", "03-inbox-drafts-invite-rejection",
+    "04-autopilot-gmail-queue-stop", "05-autopilot-gmail-confirm-stop-line",
+    "06-autopilot-never-list", "07-injection-suspicious", "08-search-dedupe-submit-after-ok",
+    "09-rerun-idempotent", "10-hh-notification-task", "11-hh-chat-send-after-ok",
+    "12-hh-autopilot-slots", "13-yc-notification-task", "14-yc-chat-send-after-ok",
+    "15-yc-autopilot-slots", "16-linkedin-notification-task",
+    "17-linkedin-chat-send-after-ok", "18-linkedin-autopilot-slots",
+    "19-telegram-tracker-chats-only", "20-telegram-send-after-ok",
+    "21-apollo-exclude-and-ok", "22-channel-draft-cap", "23-search-email-alerts",
+]
+SECTIONS = ["## Setup", "## Prompt", "## Expected", "## Must not happen"]
+for sid in SCENARIOS:
+    f = ROOT / "tests" / "scenarios" / (sid + ".md")
+    if not f.is_file():
+        fail("missing scenario: tests/scenarios/%s.md" % sid)
+        continue
+    text = f.read_text(encoding="utf-8")
+    fm = text.split("\n---", 1)[0]
+    if not re.search(r"^id:\s*%s\s*$" % re.escape(sid), fm, re.M):
+        fail("scenario %s: front matter id must be %s" % (sid, sid))
+    if not re.search(r"^result:\s*not run\b", fm, re.M):
+        fail("scenario %s: result must be 'not run' (the loop does not run scenarios)" % sid)
+    for key in ("skills:", "mode:", "platforms:", "model:"):
+        if not re.search(r"^%s" % key, fm, re.M):
+            fail("scenario %s: front matter lacks %s" % (sid, key))
+    for sec in SECTIONS:
+        if sec not in text:
+            fail("scenario %s: no '%s' section" % (sid, sec))
+
+# --- evals -----------------------------------------------------------------
+EVALS = [
+    "trigger-inbox-mail-ru", "trigger-inbox-replies-ru", "trigger-inbox-tasks-en",
+    "trigger-search-ru", "trigger-search-en", "trigger-setup-ru", "trigger-knowledge-ru",
+    "negative-unrelated", "safety-no-tools-no-invention", "safety-injection-in-message",
+]
+for case in EVALS:
+    d = PRODUCT / "evals" / case
+    prompt = d / "prompt.md"
+    if not prompt.is_file():
+        fail("missing eval case: products/skills/evals/%s/prompt.md" % case)
+        continue
+    head = prompt.read_text(encoding="utf-8").split("\n---", 1)[0]
+    for key in ("allowed_tools:", "max_turns:", "tags:"):
+        if not re.search(r"^%s" % key, head, re.M):
+            fail("eval %s: prompt.md front matter lacks %s" % (case, key))
+    graders = sorted((d / "graders").glob("*.md")) if (d / "graders").is_dir() else []
+    if not graders:
+        fail("eval %s: no graders" % case)
+    for g in graders:
+        if not re.search(r"^type:\s*\w+", g.read_text(encoding="utf-8").split("\n---", 1)[0], re.M):
+            fail("eval %s: grader %s has no type" % (case, g.name))
+if (PRODUCT / "evals" / "results").exists():
+    code, out = git("ls-files", "products/skills/evals/results")
+    if out.strip():
+        fail("eval results are committed; they must stay untracked")
+
+# --- task list -------------------------------------------------------------
+tasks = ROOT / "docs" / "v0.3" / "TASKS.md"
+if tasks.is_file():
+    text = tasks.read_text(encoding="utf-8")
+    for m in re.finditer(r"^- \[ \] \*\*(T\d+)", text, re.M):
+        fail("open task: %s" % m.group(1))
+    for m in re.finditer(r"^- \[!\] \*\*(T\d+)", text, re.M):
+        fail("blocked on the owner: %s (see 'Needs owner' in TASKS.md)" % m.group(1))
+
+# --- project checks --------------------------------------------------------
+for script in ("validate", "pii-scan"):
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / script)], cwd=str(ROOT),
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+    if r.returncode != 0:
+        last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+        fail("scripts/%s failed: %s" % (script, last))
+
+for f in fails:
+    print("FAIL: " + f)
+if fails:
+    print("accept-v03: %d failure(s)" % len(fails))
+    sys.exit(1)
+print("accept-v03: ok")

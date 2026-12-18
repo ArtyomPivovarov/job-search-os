@@ -1,7 +1,7 @@
 {
   "name": "job-search-os",
-  "version": "0.2.0",
-  "description": "Job Search OS: find jobs, never lose a reply, answer recruiters fast and keep one tracker and task list. Works from a personal knowledge base in Google Drive; dry-run mode by default.",
+  "version": "0.3.0",
+  "description": "Job Search OS for Claude: never lose a reply, get to a booked call fast, find and apply to jobs with your ok. One tracker and task list in your Google Drive; dry-run mode by default.",
   "author": {
     "name": "Artyom Pivovarov"
   },

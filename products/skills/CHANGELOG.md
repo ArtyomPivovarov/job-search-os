@@ -2,6 +2,44 @@
 
 Semantic versioning, per product. A behaviour change bumps the version.
 
+## 0.3.0 — 2026-12-18
+
+A small Claude-only plugin: fewer instructions per run, every channel `draft` until its scenarios pass. Spec: `docs/v0.3/SPEC.md`.
+
+### Removed
+- Other platforms: the Codex and Gemini manifests, the Codex catalog, the capability vocabulary, the platform adapters, `scripts/check-neutral`.
+- Skills `mail-triage` and `task-list` (folded into `job-inbox`); sorting the whole inbox, Gmail labels, sender rules.
+- Adopting an existing tracker and the `status_*` keys; a separate tasks spreadsheet.
+- The CV rebuild to PDF (`cv.md`), the "second touch", the scheduled daily search.
+- Autopilot follow-ups and any automatic first message.
+- Settings keys `mail_scope`, `label_prefix`, `rule_N`, `tasks_spreadsheet_id`, `status_*`, `contacts_status_*`.
+
+### Renamed
+- Skill `job-hunt` → `job-search`.
+- `autopilot_waas` → `autopilot_yc`, `limit_waas_per_day` → `limit_yc_per_day`, task keys `waas:` → `yc:`.
+
+### Added
+- `knowledge/references/tools.md`: the Claude tool map, run types and the channel status table (gmail, hh, yc, linkedin, telegram, all `draft`).
+- Gates: autopilot needs `mode` = AUTOPILOT, `autopilot_<channel>` = on and a `tested` channel; otherwise DRAFTS and a Log row "mode capped: channel draft".
+- Autopilot sends three message types only: slots for a call, the confirmation of a picked slot, answers covered by approved facts.
+- Applications column "Call date" («Дата звонка»): once filled, or once the status is Call or Interview, nothing more is sent automatically to that company; a queued message is re-checked against this stop line, the daily limit and its slots when it is due, and expires 48 hours after its send-after time.
+- Gmail collection from a checkpoint (the last `job-inbox` "run finished" row of the same run type; every run, chat included, writes one); the Log holds actions only.
+- Daily limits count submits and queued messages as well as sends (rule in `workbook.md`).
+- The health-check line counts working days and appears only once a device run has finished at least once; Telegram job-channel replies follow their own rules in `telegram-channels.md`.
+- Re-running setup moves open tasks from a 0.2.0 `tasks_spreadsheet_id` into the workbook's Tasks tab.
+- Per-channel references for `job-inbox` (`gmail`, `hh`, `yc`, `linkedin`, `telegram`); search sources `email` and `apollo` for `job-search`.
+- `setup/references/settings.md` (every key with its default, migration); task rules in `workbook.md`.
+- Word limits and run budgets checked by `scripts/validate`; 25 scenarios; 10 eval cases; `KNOWN_LIMITATIONS.md`.
+
+### Fixed
+- `plugin_version` default is 0.3.0 and `setup` rewrites it on every re-run.
+- Open statuses are defined (Applied, Viewed, In conversation, Test task).
+- The docs-per-run table matches what each skill reads, and includes `setup`.
+- No search for a personally named tracker in `knowledge`.
+
+### Migration
+Re-run `setup` ("set up Job Search OS"). After a backup copy it adds missing keys with defaults, copies renamed keys' values and marks the old rows obsolete, rewrites `waas:` task keys, appends "Call date" (filled only from dates the rows state) and rewrites `plugin_version`. Recreate scheduled tasks made under 0.2.0 from `setup/references/schedules.md`. A workbook with `status_*` keys (an adopted tracker) is not supported: setup says so and changes nothing.
+
 ## 0.2.0 — 2026-12-17
 
 Portability release. On Claude the behaviour is meant to stay as in 0.1.2; the one new rule is the mode cap on draft platforms, which does not apply to Claude (`status: tested`).

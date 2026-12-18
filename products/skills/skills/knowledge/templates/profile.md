@@ -27,6 +27,7 @@ Only what the user confirmed word for word. Typical lines:
 - Time-zone overlap I can cover:
 - Work authorization / visa needs:
 - CV link that may be sent on request (shareable link, or "not set"):
+- Contact handle that may be shared (for example a messenger handle or a calendar email, or "not set"):
 
 ## Never say
 Things no message may contain (for example: current salary, other offers, an employer that must not be named, personal circumstances).

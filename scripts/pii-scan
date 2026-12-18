@@ -40,7 +40,7 @@ GOOGLE_LINK = re.compile(
 KEY_VALUE = re.compile(
     r"\b([a-z][a-z0-9_]*(?:_id|_folder)|doc_[a-z]+)\b`?\s*(?:\||:|=)\s*[`\"']?([A-Za-z0-9_-]{15,})")
 REPO_SLUG = re.compile(r"\b[\w.-]+/job-search-os\b")
-OWNER_FILES = re.compile(r"(?:^|/)(?:plugin\.json|marketplace\.json|gemini-extension\.json|LICENSE)$")
+OWNER_FILES = re.compile(r"(?:^|/)(?:plugin\.json|marketplace\.json|LICENSE)$")
 OWNER_LINE = re.compile(r"\"name\"\s*:|^\s*Copyright\b")
 
 

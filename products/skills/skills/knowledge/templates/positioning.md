@@ -9,7 +9,7 @@ Role titles in priority order, with level. One line each on why I fit.
 6-10 keyword variants per language I search in.
 
 ## Where I search
-Platforms in use (LinkedIn, hh.ru, YC Work at a Startup, Telegram channels, others) and which matter most.
+Platforms in use (LinkedIn, hh.ru, YC Work at a Startup, job-alert emails, Apollo, Telegram channels, others) and which matter most.
 
 ## Money
 - Floor and target, per market or currency:
@@ -21,6 +21,9 @@ Platforms in use (LinkedIn, hh.ru, YC Work at a Startup, Telegram channels, othe
 - Offices or cities I would work in:
 - Relocation: yes / no / where:
 
+## Funding news
+Regions and segments to watch for recently funded companies (Apollo search), e.g. "EU fintech, seed to Series B".
+
 ## Stop-factors
 Hard no's: stacks, industries, contract forms, locations, working hours.
 
@@ -28,4 +31,4 @@ Hard no's: stacks, industries, contract forms, locations, working hours.
 Size, stage, product type, team, anything that moves a job up the shortlist.
 
 ## CV versions
-Name of each version, the role type it is for, and where the file lives.
+Name of each version, the role type it is for, and its file in the CV folder. `job-search` picks one of these; it does not build new ones.

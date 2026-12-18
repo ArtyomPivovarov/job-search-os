@@ -1,101 +1,81 @@
-# Job Search OS — skills
+# Job Search OS — skills for Claude
 
 [Русская версия](README.ru.md)
 
-A set of agent skills that runs a job search as a system: finds jobs, never loses a reply, answers recruiters fast and keeps everything in one spreadsheet. Version 0.2.0.
+A Claude plugin that runs a job search as a system: it never loses a reply, gets you to a booked call fast, and finds and applies to jobs with your ok. Version 0.3.0.
 
-## What it does
+## The four skills
 
 | Skill | What it does |
 |---|---|
-| `setup` | Set up from zero or adopt your existing tracker: interview, knowledge base, spreadsheet |
-| `knowledge` | Knowledge base: your facts, targets, writing voice, answer bank, settings and run mode; picks the platform adapter |
-| `mail-triage` | Sorts mail into categories, labels it, hands job replies on |
-| `job-inbox` | Checks replies on every channel, updates the tracker, drafts replies and follow-ups; on autopilot answers by itself until a call is booked |
-| `task-list` | One task list: everything that needs you personally |
-| `job-hunt` | Job search (LinkedIn, hh.ru, YC, Telegram channels), duplicate and warm-contact checks, CV, cover note, application |
+| `setup` | Creates your Drive folder, spreadsheet and four knowledge docs from a short interview; starts in dry-run mode; re-run it after an update |
+| `knowledge` | Reads your settings and docs, applies the mode; edits your facts, targets and voice when you ask |
+| `job-inbox` | Checks replies on Gmail, hh.ru, YC, LinkedIn and Telegram Web, updates the tracker and your task list, drafts replies and follow-ups; on autopilot books calls |
+| `job-search` | Finds jobs (LinkedIn, hh.ru, YC, job-alert emails, Apollo, Telegram channels), drops duplicates, looks for warm contacts, prepares the note and answers, applies after your ok |
 
 ## Where your data lives
 
-Nothing personal lives in the skills. Everything of yours is in one **Job Search OS** folder in your Google Drive:
-- a **spreadsheet** with tabs: applications, contacts, send queue, tasks, log, settings;
-- a **Knowledge** folder with four docs: profile and facts, targets, voice and templates, answer bank;
-- a **CV** folder with PDF versions of your CV;
-- a **Backups** folder with spreadsheet backups.
+Nothing personal lives in the plugin. Everything is in one **Job Search OS** folder in your Google Drive: a spreadsheet (applications, contacts, send queue, tasks, log, settings), a Knowledge folder with four docs (profile and approved facts, targets, voice, answers), a CV folder and a Backups folder. The skills create no files outside it.
 
-The skills create no files outside this folder. Change your rate or a phrase in a doc, and every skill works the new way.
+## Channels
+
+| Channel | Status | How |
+|---|---|---|
+| Gmail | draft | Cloud, no computer needed |
+| hh.ru | draft | The Claude desktop app's browser |
+| YC Work at a Startup | draft | The Claude desktop app's browser |
+| LinkedIn | draft | The Claude desktop app's browser; turned on last (account-restriction risk) |
+| Telegram Web | draft | The browser; only chats with people in your tracker |
+
+**draft** means not yet checked by the scenarios in `tests/scenarios/`. A draft channel never sends anything automatically: it works up to DRAFTS. The owner marks a channel tested after its scenarios pass.
 
 ## Modes
 
-- **DRY (dry run)**, the default. Nothing is changed or sent: the agent only writes to the Log what it would do and puts texts in the Queue.
-- **DRAFTS**: updates the tracker and tasks, prepares drafts. You send.
-- **AUTOPILOT**: on channels you turned on yourself, sends replies through the Queue with a delay (2 hours by default). Any message can be stopped with the "Stop" checkbox. After a call with a company is booked, only drafts for that company.
+- **DRY**, the default: nothing is changed or sent. The Log shows what would happen; the Queue shows the texts.
+- **DRAFTS**: updates the tracker and tasks, prepares drafts. You send, or say "ok" for a shown batch.
+- **AUTOPILOT**: on channels you turned on yourself and that are tested, sends only three kinds of message: free slots for a call, the confirmation of the slot they picked, and answers fully covered by your approved facts. Each goes through the Queue with a delay (2 hours by default) and can be stopped with the Stop checkbox. Once a call is booked, that company gets drafts only.
 
-Only you change the mode, in the spreadsheet's Settings. On platforms marked **draft** below, the highest mode is DRAFTS whatever Settings say.
+Only you change the mode, in the spreadsheet's Settings tab.
 
-## Platforms and install
+## Install
 
-| Platform | Status | What works |
-|---|---|---|
-| Claude (Claude Code, Claude apps) | **tested** by the author | Everything, all modes |
-| ChatGPT and Codex | **draft**, not tested | Up to DRAFTS; Google Calendar and several actions not confirmed |
-| Gemini CLI | **draft**, not tested | Up to DRAFTS; Google data only through MCP servers you configure; no browser, no schedule |
-| Other Agent Skills clients | **draft** | Only what the client really has |
+You need Claude with the Gmail, Google Drive, Google Sheets and Google Calendar connectors. For hh.ru, YC, LinkedIn and Telegram Web you need the Claude desktop app: sign in to those sites once yourself in its browser. Claude never types passwords or codes. Apollo is optional and needs the Apollo connector.
 
-Details and sources: [docs/PLATFORMS.md](../../docs/PLATFORMS.md).
-
-### Claude Code (tested)
-In Claude Code:
-```
-/plugin marketplace add ArtyomPivovarov/job-search-os
-/plugin install job-search-os@job-search-os
-```
-Or from a terminal:
+**Claude Code (the checked path):**
 ```bash
 claude plugin marketplace add ArtyomPivovarov/job-search-os
 ```
 ```bash
 claude plugin install job-search-os@job-search-os
 ```
-You need the Gmail, Google Drive, Google Sheets and Google Calendar connectors. For LinkedIn, hh.ru, YC and Telegram Web you need the Claude desktop app on your computer: sign in to those sites once yourself in its browser. Claude never types passwords or codes.
+Inside Claude Code the same works as `/plugin marketplace add ArtyomPivovarov/job-search-os` and `/plugin install job-search-os@job-search-os`.
 
-### Claude apps (desktop, web)
-Adding this GitHub marketplace in the Claude apps' plugin settings was not checked against the docs for this release. `scripts/package` also builds one zip per skill in `dist/claude/skills/` for apps that accept skill uploads (not confirmed).
+**claude.ai (documented, not tried yet):** Customize → Plugins → Add → Add marketplace, with the GitHub repository `ArtyomPivovarov/job-search-os`. The step for the desktop app is not described in the docs.
 
-### ChatGPT and Codex (draft)
+## Update
+
+A marketplace other than the official one does not update by itself by default. Refresh it, then reinstall:
 ```bash
-codex plugin marketplace add ArtyomPivovarov/job-search-os
+claude plugin marketplace update job-search-os
 ```
 ```bash
-codex plugin add job-search-os@job-search-os
+claude plugin install job-search-os@job-search-os
 ```
-or open `/plugins` inside Codex. The local install was checked with Codex CLI 0.146: it lists all six skills. Install in the ChatGPT app from a GitHub repository: not confirmed. You need the Gmail and Google Drive plugins.
+Then say "set up Job Search OS" once more: `setup` migrates your spreadsheet and tells you which scheduled tasks to recreate.
 
-### Gemini CLI (draft)
-Gemini CLI installs extensions from the root of a GitHub repository, and this extension lives in a subfolder, so install from a local clone:
-```bash
-git clone https://github.com/ArtyomPivovarov/job-search-os.git
-```
-```bash
-gemini extensions install ./job-search-os/products/skills
-```
-Not tried: Gemini CLI was not on the test machine. Its docs say that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI (not checked).
+## First three things to say
 
-### Other Agent Skills clients, Gemini app (draft)
-Copy the folders from `skills/` into your client's skills folder (for example `~/.agents/skills/`), or upload the zips from `dist/agent-skills/` where the client accepts them. The Gemini app accepts SKILL.md uploads (Settings → Skills → Upload, web and Mac, per Google's announcement); whether the `references/` files come along is not confirmed.
+1. "Set up Job Search OS" («настрой Job Search OS»). Have your CV ready; it takes 15-20 minutes.
+2. "Check replies" («что с откликами») — the first dry run. Look at the Log and Queue tabs.
+3. "Find me jobs" («найди вакансии»).
 
-## Getting started
-
-1. Install for your platform.
-2. Say "set up Job Search OS" («настрой Job Search OS»). You need your CV and 15-20 minutes of questions.
-3. Do a dry run: "sort my mail" («разбери почту»). Check the Log and Queue tabs.
-4. If everything is right, switch the mode to DRAFTS and ask for the schedule.
-
-How to check: [TESTING.md](TESTING.md).
+How to check that it works: [TESTING.md](TESTING.md). Known limits: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Limits
 
-- LinkedIn and other sites may restrict an account for automated actions. Limits in Settings are deliberately low; turn on autopilot in browser channels last.
-- Scheduled runs of browser channels work only when the computer is on and the agent app is open (Claude: the desktop app).
-- Telegram: only chats with people in the tracker are read. A first message to a stranger is never sent automatically.
+- Every channel ships as draft: no automatic sending until it is tested.
+- Scheduled browser runs work only while the computer is on and the Claude desktop app is open; whether they can use the browser is not verified yet.
+- Sites may restrict accounts for automated actions: the daily limits are low on purpose.
+- Telegram: only chats with people in your tracker are opened; a stranger who wrote first stays invisible until you name them.
+- An existing tracker spreadsheet cannot be adopted in 0.3.0; setup creates a new one.
 - Lines marked [verify] in the reference files have not been checked on the live sites.
