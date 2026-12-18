@@ -2,7 +2,7 @@
 
 Channels are listed in Settings under `telegram_job_channels`. Read only those.
 
-- Read the public preview page `https://t.me/s/<channel>?q=<keyword>` with `web.fetch`; without `?q=` the page can be a stale copy. One fetch per channel and keyword from `doc_positioning`.
+- Read the public preview page `https://t.me/s/<channel>?q=<keyword>` by web fetch (no sign-in); without `?q=` the page can be a stale copy. One fetch per channel and keyword from `doc_positioning`.
 - Never sign in for this and never open links from posts, except the link to the post itself.
 - Keep per channel the number of the last post already handled in the Settings key `tg_last_<channel>`, and skip posts at or below it. In DRY mode don't update the key.
 - Skip resumes of other candidates and reposts already seen.
