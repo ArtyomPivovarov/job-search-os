@@ -43,3 +43,23 @@ Newest last. Each entry: date, decision, why.
 ## 2026-12-18 — Focus on Claude
 
 19. **Only Claude is developed for now; the other platforms' groundwork stays as is.** Owner's choice. The neutral skills, the capability vocabulary and `anthropic-claude.md` cost nothing on Claude, so they stay. The Codex and Gemini manifests, the Codex catalog and the draft adapters `chatgpt.md` and `gemini-cli.md` stay in the repo, unmaintained and marked draft, until the owner reopens other platforms. Skill and adapter changes are checked on Claude only; `scripts/check-neutral` still requires a row per capability in every adapter, so a new capability gets a "Not confirmed" row in the draft adapters.
+
+## 2026-12-18 — Skills 0.3.0: a small Claude-only plugin
+
+Spec: `docs/v0.3/SPEC.md`.
+
+20. **Claude only; the neutrality layer is removed.** The Codex and Gemini manifests, the Codex catalog, the capability vocabulary, the platform adapters and `scripts/check-neutral` are deleted. Skills name Claude tools through one short map, `knowledge/references/tools.md`. Supersedes 2-12 and 19. Owner's decision; why: fewer instructions per run, so rules are followed.
+
+21. **Four skills.** `mail-triage` and `task-list` are folded into `job-inbox` (their triggers move to its description); task rules live once in `setup/references/workbook.md`. Sorting the whole inbox, Gmail labels and sender rules are dropped. Why: one owner per job, and a cloud run that fits its word budget.
+
+22. **`job-hunt` is renamed `job-search`.** Owner's decision, as part of the 0.3.0 scope (SPEC section 2). Scheduled prompts made under 0.2.0 name the old skills and must be recreated.
+
+23. **Out of scope for 0.3.0:** adopting an existing tracker and the `status_*` keys, a separate tasks spreadsheet, the CV rebuild to PDF, the "second touch", the scheduled daily search, autopilot follow-ups and any automatic first message, development of Telegram job channels. Interview preparation is the next release, 0.4.0. Owner's decision (SPEC section 2); they go to the ROADMAP "Later" list.
+
+24. **Autopilot sends three message types only**, in an existing thread where the other side wrote last: slots, the confirmation of a picked slot, answers covered by approved facts. A filled "Call date" stops all automatic sending to that company. Why: the goal is a booked call; everything after it needs the user.
+
+25. **Channel status, all `draft` at release.** `tools.md` lists gmail, hh, yc, linkedin, telegram as `draft` or `tested`; a channel becomes `tested` only after its scenarios pass, and only the owner changes it. A `draft` channel works up to DRAFTS. Why: nothing is called tested until it is.
+
+26. **No hooks, no bundled MCP servers, no `bin/`, no `userConfig`.** Hooks are ignored in the chat app, and a plugin hook would act on every session of the user, not only on job-search work; `bin/` blocks installation in the Claude apps; the apps show no dialog for `userConfig`. Safety rules live in the skills and are checked by scenarios and evals. Enforcing send rules in code stays on the ROADMAP.
+
+27. **Word limits and run budgets are hard**, checked by `scripts/validate`. Why: the cloud run reads `knowledge`, `tools.md`, `job-inbox`, `gmail.md` and `workbook.md` every time; a budget keeps it small enough to follow.
