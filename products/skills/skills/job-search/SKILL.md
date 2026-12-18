@@ -78,7 +78,7 @@ Attaching a file needs `browser.upload`; where the adapter says it isn't availab
 ## 9. Record
 - Right after each verified submit or message: add or update the Applications row (date, company, role, source, link, channel, CV version, contact, status, follow-up date = today + `followup_days` working days), before moving to the next job. Read it back. Log row.
 - New good answers → offer to add them to `doc_answers`.
-- Everything left for the user (attach a file, write an essay, a test task, an ok that didn't come) → Tasks tab through `task-list`.
+- Everything left for the user (attach a file, write an essay, a test task, an ok that didn't come) → Tasks tab per the task rules in `setup/references/workbook.md`.
 
 ## 10. Wrap-up
 Found → duplicates → stop-factors → shortlisted; submitted (which CV); messages sent; rows added or updated; tasks added; open questions.

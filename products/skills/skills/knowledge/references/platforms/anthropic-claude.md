@@ -13,7 +13,7 @@ covers: Claude apps (desktop, web), Cowork, Claude Code
 
 | Capability | How it is done here | Notes and limits | Instead, if missing |
 |---|---|---|---|
-| `mail.search` | Gmail connector: `search_threads` | Use the summary view (sender, subject, snippet, category); page through all results | Gmail connector not connected → name it; mail-triage and the Gmail part of job-inbox stop |
+| `mail.search` | Gmail connector: `search_threads` | Use the summary view (sender, subject, snippet, category); page through all results | Gmail connector not connected → name it; the Gmail part of job-inbox stops |
 | `mail.read` | Gmail connector: `get_thread` | Copy addresses only from `get_thread` | as above |
 | `mail.label` | Gmail connector: `list_labels`, `create_label`, `label_thread`, `unlabel_thread` | | Log the labels that would be set |
 | `mail.spam` | Gmail connector: `mark_thread_spam` | Only after the user's yes | Tell the user to mark it themselves |
@@ -39,7 +39,7 @@ covers: Claude apps (desktop, web), Cowork, Claude Code
 | `code.exec` | Shell / code execution: `pdftotext -layout`, headless Chrome (`--headless=new --no-pdf-header-footer --print-to-pdf=…`), `qpdf --object-streams=generate --recompress-flate` | Tools must be present on the machine | Keep the source CV; list the edits for the user |
 | `files.deliver` | Send or present the file in the conversation | | Upload to `cv_folder` after a yes and give the link |
 | `memory` | Memory, if this session has it | | Use Drive search (`drive.find`) |
-| `skill.invoke` | Load the skill by name; plugin skills are namespaced `job-search-os:<skill>` (e.g. `job-search-os:mail-triage`) | In scheduled prompts write the namespaced name | — |
+| `skill.invoke` | Load the skill by name; plugin skills are namespaced `job-search-os:<skill>` (e.g. `job-search-os:job-inbox`) | In scheduled prompts write the namespaced name | — |
 
 ## Run types
 - Chat run: any Claude app.

@@ -1,6 +1,6 @@
 # Gmail and Calendar
 
-Mailbox: `job_mailbox`. A different connected account → say so, read only, send nothing.
+Mailbox: `job_mailbox`; another account connected → say so, read only, send nothing. Never delete, archive, mark read or mark spam.
 
 ## Search after the checkpoint
 Add `after:<checkpoint date, YYYY/MM/DD>` to each query, page through all results, drop threads with nothing newer than the checkpoint.
@@ -8,7 +8,7 @@ Add `after:<checkpoint date, YYYY/MM/DD>` to each query, page through all result
 - Platforms: `from:(hh.ru OR workatastartup.com OR ycombinator.com OR linkedin.com)`.
 - Tracker: `from:(<domains and names of rows in scope>)`, in batches of about 20.
 - Calendar invites: `filename:ics OR subject:(invitation OR приглашение)`.
-- Job words, primary inbox: `category:primary (interview OR position OR vacancy OR вакансия OR собеседование OR отклик OR интервью)`, plus the same words in the user's other languages.
+- Job words, primary inbox: `category:primary (interview OR position OR vacancy OR вакансия OR собеседование OR отклик OR интервью)`, plus the user's other languages.
 
 Read the whole thread before acting; copy addresses only from it.
 

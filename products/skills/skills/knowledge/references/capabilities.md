@@ -9,16 +9,16 @@ The adapter says "not available" (or the tool isn't there in this session):
 1. Skip the step that needs it. Don't build a workaround the adapter doesn't describe.
 2. Write one Log row: action = the step, result = "skipped: no <capability>". In DRY this is still a Log row.
 3. Tell the user once per run, in one line: what was skipped and what they can do instead (the adapter's "Instead" column).
-If the step is the whole point of the run (no `sheets.read` for any run, no `mail.read` for mail-triage), stop and say why.
+If the step is the whole point of the run (no `sheets.read` for any run, no `mail.read` for job-inbox), stop and say why.
 
 ## Vocabulary
 
 | ID | What it does | Used in |
 |---|---|---|
-| `mail.search` | Search the user's mailbox with Gmail query syntax and list threads with sender, subject, snippet and category | mail-triage, job-inbox, job-search |
-| `mail.read` | Read a whole thread with all messages, addresses and attachment names | mail-triage, job-inbox |
-| `mail.label` | List and create labels; add and remove labels on threads | mail-triage |
-| `mail.spam` | Mark a thread as spam (only after the user's yes) | mail-triage |
+| `mail.search` | Search the user's mailbox with Gmail query syntax and list threads with sender, subject, snippet and category | job-inbox, job-search |
+| `mail.read` | Read a whole thread with all messages, addresses and attachment names | job-inbox |
+| `mail.label` | List and create labels; add and remove labels on threads | job-inbox |
+| `mail.spam` | Mark a thread as spam (only after the user's yes) | job-inbox |
 | `mail.draft` | Create or update a draft, as a reply in a thread or a new message, optionally with a file attached | job-inbox, job-search |
 | `mail.send` | Send a reply inside an existing thread, or a draft | job-inbox |
 | `calendar.read` | List events in a period and find free slots inside given hours | job-inbox |
@@ -41,7 +41,7 @@ If the step is the whole point of the run (no `sheets.read` for any run, no `mai
 | `code.exec` | Run commands: extract PDF text, render HTML to PDF in a headless browser, compress PDF, render pages to images | job-search |
 | `files.deliver` | Give the user a file (a CV PDF) in the conversation | job-search |
 | `memory` | Remember a value (the workbook ID) between sessions | knowledge |
-| `skill.invoke` | Load another Job Search OS skill by its name (`knowledge`, `mail-triage`, `job-inbox`, `task-list`, `job-search`, `setup`) | all skills |
+| `skill.invoke` | Load another Job Search OS skill by its name (`knowledge`, `job-inbox`, `job-search`, `setup`) | all skills |
 
 ## Run types
 - **Chat run:** the user is present and can answer.

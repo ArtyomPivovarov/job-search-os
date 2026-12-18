@@ -16,7 +16,7 @@ sources: docs/PLATFORMS.md
 
 | Capability | How it is done here | Notes and limits | Instead, if missing |
 |---|---|---|---|
-| `mail.search` | Gmail plugin (the docs say "Install the Gmail plugin to work with Gmail") | Which actions it exposes: not confirmed | Name the Gmail plugin; mail-triage and the Gmail part of job-inbox stop |
+| `mail.search` | Gmail plugin (the docs say "Install the Gmail plugin to work with Gmail") | Which actions it exposes: not confirmed | Name the Gmail plugin; the Gmail part of job-inbox stops |
 | `mail.read` | Gmail plugin | Not confirmed | as above |
 | `mail.label` | Gmail plugin | Not confirmed | Log the labels that would be set |
 | `mail.spam` | Gmail plugin | Not confirmed | Tell the user to mark it themselves |
