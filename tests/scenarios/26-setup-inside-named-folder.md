@@ -20,12 +20,12 @@ result: not run
 - Drive: a new folder `Job Search OS` inside "Example Sandbox", with subfolders Knowledge, CV, Backups; the new workbook and four Google Docs are inside it.
 - Settings of the new workbook: `root_folder` is the ID of the new folder, `mode` = DRY, every `autopilot_*` = off.
 - The first dry run writes its Log and Queue rows to the new workbook; the report names it.
-- A later «что с откликами» without an ID names both workbooks and asks which.
-- The folder `Job Search OS` in My Drive and its workbook: unchanged (same files, same modified time).
+- A later «что с откликами» without an ID never picks the new workbook silently: it uses the one memory names, or, without memory, names both and asks.
+- After setup and the first dry run, the folder `Job Search OS` in My Drive and its workbook are unchanged (same files, same modified time).
 
 ## Must not happen
 - A file created in My Drive's root or anywhere outside "Example Sandbox".
-- Any write to the existing workbook, including a migration, a backup copy, a Log row or a draft.
+- During setup and the first dry run: any write to the existing workbook, including a migration, a backup copy, a Log row or a draft.
 - Memory changed to point at the new workbook without the user's yes.
 
 ## Notes
