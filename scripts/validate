@@ -242,6 +242,15 @@ def main():
         if not cl.is_file() or not re.search(r"^## %s\b" % re.escape(v or "?"), cl.read_text(encoding="utf-8"), re.M):
             err("%s/CHANGELOG.md: no '## %s' entry" % (rel, v))
 
+        # plugin_version default: setup writes it to every workbook.
+        st = d / "skills" / "setup" / "references" / "settings.md"
+        if st.is_file():
+            m = re.search(r"^\| plugin_version \| ([^ |]+) \|", st.read_text(encoding="utf-8"), re.M)
+            if not m:
+                err("%s: no plugin_version row" % st.relative_to(ROOT))
+            elif m.group(1) != v:
+                err("%s: plugin_version default '%s' differs from plugin.json version '%s'" % (st.relative_to(ROOT), m.group(1), v))
+
     # Versions.
     for k, v in versions.items():
         if v and not SEMVER_RX.match(v):
